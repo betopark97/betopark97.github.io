@@ -1,0 +1,24 @@
+version = 1
+revision = 5
+requires-python = ">=3.13"
+
+[[package]]
+name = "betopark97-github-io"
+version = "0.1.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "quarto2" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [{ name = "quarto2", specifier = ">=2.0.50" }]
+
+[[package]]
+name = "quarto2"
+version = "2.0.50"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/60/3e9155c69b7b43e5357a470692b7d2e4c2493e07f6ac785cfce90b9d609d/quarto2-2.0.50.tar.gz", hash = "sha256:4eaed107c069d8daa3f1d0c758b9a4f1859c5e5fe0417c8cdf24bfe8c97109fd", size = 8665, upload-time = "2026-12-02T21:10:49.276Z" }

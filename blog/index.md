@@ -8,7 +8,8 @@ sidebar: false
 page-navigation: false
 listing:
   id: blog-posts
-  template: ../assets/ejs/post-card.ejs
+  # Cards, filter pills and counts come from assets/filters/listing-cards.lua.
+  type: metadata
   contents: posts
   sort: "date desc"
   fields: [title, date, reading-time, description, categories]
@@ -31,7 +32,7 @@ Half-formed ideas, worked out in public — notes that grew up enough to share.
 <script>
 (function () {
   // Category filter for the post cards. The pills and each card's `data-cats`
-  // are emitted by assets/ejs/post-card.ejs; Quarto's own filter UI is off, so
+  // are emitted by assets/filters/listing-cards.lua; Quarto's own filter UI is off, so
   // this is the only thing driving visibility.
   var pills = document.querySelectorAll('.post-filter-pill');
   var cards = document.querySelectorAll('.post-card');

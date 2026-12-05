@@ -13,7 +13,7 @@
 
 // The listing is the page's content, so the stock title block ("Blog" + an
 // empty meta grid) is just a header for a header. Keep the H1, drop the meta.
-body:has(.post-list) #title-block-header .quarto-title-meta {
+body:has(.post-list) #title-block-header.quarto-title-block .quarto-title-meta {
   display: none;
 }
 
@@ -208,7 +208,7 @@ body.blog-post #title-block-header.quarto-title-block {
 
 // Flatten Quarto's labelled two-column meta grid ("Published" over the date,
 // "Reading time" over the count) into one mono byline: `2026-06-27 · 7 min`.
-body.blog-post #title-block-header .quarto-title-meta {
+body.blog-post #title-block-header.quarto-title-block .quarto-title-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -232,8 +232,8 @@ body.blog-post #title-block-header .quarto-title-meta {
     color: $ctp-surface2;
   }
 
-  // Folded into the date by assets/filters/reading-time.lua — Quarto has no
-  // slot of its own for it. The separator lives here so the filter stays
+  // Moved into the date line by custom_body.html (reading-time.lua emits it at
+  // the top of the body). The separator lives here so the script stays
   // presentation-free.
   .reading-time::before {
     content: '·';
@@ -405,4 +405,13 @@ body.blog-post #TOC {
     font-size: 0.81rem;
     color: $ctp-overlay1;
   }
+}
+
+// Without JS the reading time stays where reading-time.lua put it, first in
+// the body; give it the byline's look there too.
+body.blog-post main.content > .reading-time {
+  margin-bottom: 1.5rem;
+  font-family: $font-family-monospace;
+  font-size: 0.85rem;
+  color: $ctp-overlay1;
 }

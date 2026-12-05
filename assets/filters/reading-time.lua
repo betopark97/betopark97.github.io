@@ -1,11 +1,14 @@
 --[[
-Appends a "N min read" stat to a blog post's date byline.
+Adds a "N min read" stat to a blog post, shown in the date byline.
 
 Quarto computes reading time for *listing* items only -- there is no
 document-level option -- and the HTML title block renders a fixed set of
-metadata keys, so there is no slot to hang a new one on. Folding it into `date`
-puts it in the one place the template already prints, and blog.scss styles that
-line as a single mono byline, so it reads as `2026-06-27 · 7 min read`.
+metadata keys, so there is no slot to hang a new one on. Quarto 1 let this
+filter fold it into `date`; q2 parses `date` *after* filters run, so extra text
+there makes it reject the date outright. So the count goes first in the body as
+`.reading-time`, and a script in assets/html/custom_body.html moves it into the
+date line, where blog.scss renders `2026-06-27 · 7 min read` as one mono byline
+(without JS it stays a line of its own under the title).
 
 Scoped to blog posts by input path. (The obvious gate -- the `body-classes:
 blog-post` that blog/posts/_metadata.yml already sets -- doesn't work: Quarto
@@ -43,15 +46,10 @@ function Pandoc(doc)
   end
 
   words = 0
-  pandoc.walk_block(pandoc.Div(doc.blocks), wordcount)
+  pandoc.Div(doc.blocks):walk(wordcount)
   local minutes = math.max(1, math.floor(words / WORDS_PER_MINUTE + 0.5))
 
-  -- By the time user filters run, Quarto has already normalised `date` to the
-  -- project's date-format, so stringifying it here preserves the ISO rendering.
-  doc.meta.date = pandoc.MetaInlines({
-    pandoc.Str(pandoc.utils.stringify(doc.meta.date)),
-    pandoc.Space(),
-    pandoc.Span({ pandoc.Str(minutes .. " min read") }, { class = "reading-time" }),
-  })
+  doc.blocks:insert(1, pandoc.Div({ pandoc.Plain({ pandoc.Str(minutes .. " min read") }) },
+    pandoc.Attr("", { "reading-time" })))
   return doc
 end

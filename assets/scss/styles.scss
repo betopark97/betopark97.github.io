@@ -109,8 +109,10 @@
 
 // Make the category's own name (the first sidebar entry, which links its index)
 // a touch larger than the notes listed beneath it.
-.sidebar-menu-container > ul > li.sidebar-item:first-child
-  > .sidebar-item-container > a[href*="/notes/"] .menu-text {
+// Scoped by the notes sidebars' "Notes" back tool, the only sidebars that
+// carry one; q2's relative hrefs no longer contain "/notes/".
+#quarto-sidebar:has(.sidebar-tools-main) .sidebar-menu-container > ul > li.sidebar-item:first-child
+  > .sidebar-item-container > a .menu-text {
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -131,7 +133,7 @@ body:not(:has(.about-entity)) #title-block-header.quarto-title-block.default .de
   display: none;
 }
 
-pre, pre.sourceCode {
+pre:not(.mermaid), pre.sourceCode {
   border: 1px solid $ctp-surface1 !important;
 }
 
@@ -556,8 +558,8 @@ body:has(.hero) #title-block-header {
   }
 }
 
-// The Notes gallery cards (rendered by assets/listings/gallery-card.ejs from
-// the data-driven listing). Mirrors the home .explore-card look and adds a
+// The Notes gallery cards (built by assets/filters/listing-cards.lua from the
+// data-driven listing). Mirrors the home .explore-card look and adds a
 // Bootstrap icon (from each category's `icon:` frontmatter) beside the title.
 .gallery-grid {
   display: grid;
@@ -638,4 +640,120 @@ body:has(.hero) #title-block-header {
   font-size: 0.8em;
   font-style: italic;
   color: $ctp-overlay1;
+}
+
+// q2 renders a mermaid diagram inside <pre class="mermaid">; it sits on the
+// page as in Quarto 1, so the code-block surface and border (here and in
+// catppuccin-mocha.scss) skip it via :not(.mermaid).
+pre.mermaid {
+  background: transparent;
+  border: 0;
+
+  // The diagram's source text sits here until mermaid.min.js swaps in the
+  // SVG after page load, which flashed the raw code for a moment. Mermaid
+  // marks each drawn diagram data-processed; hide the source until then.
+  &:not([data-processed]) {
+    visibility: hidden;
+  }
+}
+
+
+// Quarto 1's `about: template: trestles` layout, rebuilt by hand on the
+// portfolio page because q2 has no about templates yet (Q-5-57). Rules are
+// Quarto 1's own, with its compiled colours mapped back to the palette.
+div.quarto-about-trestles {
+  display: flex;
+  flex-direction: row;
+  padding-top: 3em;
+  padding-bottom: 1em;
+
+  .about-entity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-right: 1em;
+
+    .about-image {
+      object-fit: cover;
+      margin-bottom: 1.5em;
+    }
+    img.rounded { border-radius: 10px; }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: .8em;
+      row-gap: 15px;
+    }
+
+    .about-link {
+      font-size: .8em;
+      padding: .25em .5em;
+      border: solid 1px;
+      border-radius: 4px;
+      color: #fff;
+      text-decoration: none;
+
+      &:hover { color: $ctp-blue; }
+      i.bi { margin-right: .15em; }
+    }
+  }
+
+  .about-contents {
+    flex-basis: 0;
+    flex-grow: 1;
+
+    h2 { border-bottom: none; }
+  }
+
+  @media (min-width: 992px) {
+    .about-entity { flex: 0 0 42%; }
+    .about-contents {
+      border-left: solid 1px $ctp-surface1;
+      padding-left: 1.5em;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+    padding-top: 0;
+
+    .about-entity .about-links {
+      flex-direction: column;
+      row-gap: 1em;
+      width: 100%;
+      padding-bottom: 1.5em;
+    }
+    .about-entity .about-link {
+      font-size: 1.1em;
+      padding: .5em;
+      text-align: center;
+      border-radius: 6px;
+    }
+  }
+}
+
+// The name and description live in the entity column instead.
+body:has(.quarto-about-trestles) #title-block-header {
+  display: none;
+}
+
+// Keep one grid across a sidebar section. q2 adds `fullcontent` to any page
+// without a table of contents (section index pages, short notes) and switches
+// it to a grid with no right margin column, so the sidebar and body jumped
+// sideways when moving between pages of the same section. Quarto 1 kept the
+// empty margin column. These are q2's own `body.floating .page-columns`
+// templates, copied verbatim; re-copy them if a q2 upgrade changes the grid.
+@media (min-width: 992px) {
+  body.nav-sidebar.floating.fullcontent .page-columns {
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 5fr [page-start] minmax(25px, 50px) [page-start-inset] minmax(50px, 150px) [body-start-outset] minmax(25px, 50px) [body-start] 1.5em [body-content-start] minmax(500px, calc(800px - 3em)) [body-content-end] 1.5em [body-end] minmax(25px, 50px) [body-end-outset] minmax(50px, 150px) [page-end-inset] minmax(25px, 50px) [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  body.nav-sidebar.floating.fullcontent .page-columns {
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 5fr [page-start page-start-inset body-start-outset body-start] 1.5em [body-content-start] minmax(500px, calc(750px - 3em)) [body-content-end] 1.5em [body-end] 50px [body-end-outset] minmax(75px, 150px) [page-end-inset] 25px [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
+  }
 }

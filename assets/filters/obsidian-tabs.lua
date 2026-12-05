@@ -89,7 +89,9 @@ function CodeBlock(elem)
     })))
 
     local body = trim(table.concat(tab.body, "\n"))
-    local parsed = pandoc.read(body, "markdown+autolink_bare_uris+hard_line_breaks")
+    -- q2 ignores reader extensions; line breaks and bare URLs come from
+    -- obsidian-dialect.lua, which runs after this filter.
+    local parsed = pandoc.read(body, "markdown")
     for _, b in ipairs(parsed.blocks) do
       table.insert(blocks, b)
     end
