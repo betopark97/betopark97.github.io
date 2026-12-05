@@ -24,7 +24,8 @@ one thing Obsidian models differently (`tags`) and normalises blanks:
   - `tags` -> `categories` (block- or inline-style; each tag becomes a value).
   - empty OPTIONAL scalars (e.g. a blank `description:`/`image:`) are dropped,
     so a null value can't trip Quarto's schema.
-  - everything else (`date`, `draft: true`, …) passes through verbatim.
+  - `draft: true` posts are SKIPPED, like drafts in sync_notes.py.
+  - everything else (`date`, `description`, …) passes through verbatim.
 
 Configuration
 -------------
@@ -225,6 +226,10 @@ def check_dividers(path: Path) -> list[str]:
     return issues
 
 
+def is_draft(fm: dict) -> bool:
+    return str(fm.get("draft", "")).lower() == "true"
+
+
 def sync_posts(posts_src: Path) -> list[tuple[str, str, list[str]]]:
     """Translate every publishable post from the vault into blog/posts/, prune
     posts with no vault counterpart, and return (filename, date, categories)
@@ -239,6 +244,12 @@ def sync_posts(posts_src: Path) -> list[tuple[str, str, list[str]]]:
         missing = [k for k in REQUIRED if not fm.get(k)]
         if missing:
             log(f"skipping blog/posts/{src.name} (missing required: {', '.join(missing)})")
+            continue
+        # A draft stays out of the mirror altogether, as in sync_notes.py: the
+        # listing and the sidebar are built from the mirror, so a mirrored draft
+        # shows up as a card and a link to a blank page.
+        if is_draft(fm):
+            log(f"skipping blog/posts/{src.name} (draft: true)")
             continue
         text = translate(src.read_text())
         out_name = src.name
@@ -371,6 +382,8 @@ def validate_vault(posts_src: Path) -> list:
         title = fm.get("title", "")
         if title and any(ord(c) > 127 for c in title):
             issues.append("'title' contains non-ASCII (emoji?) — keep titles plain")
+        if is_draft(fm):
+            issues.append("draft: true (stays off the site until published)")
         issues.extend(check_dividers(src))
         results.append((src.name, issues))
     return results
