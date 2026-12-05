@@ -1,116 +1,26 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<html>
+<head>
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="quarto-rust-2.0.50">
+<meta name="description" content="Git and GitHub merge strategies, their effects on commit history, and why local branches diverge.">
 <title>Merge Strategies – Roberto Park</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-</style>
-
-
-<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<link rel="stylesheet" href="../../../site_libs/bootstrap/bootstrap-icons.css">
+<link rel="stylesheet" href="../../../site_libs/quarto/quarto-theme-30c9c9731def02fa.css">
 <meta name="quarto:offset" content="../../../">
-<link href="../../../notes/002-devops/001-git-github/004-ci-cd.html" rel="next">
-<link href="../../../notes/002-devops/001-git-github/002-workflow.html" rel="prev">
-<link href="../../../assets/img/logos/logo.svg" rel="icon" type="image/svg+xml">
-<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-6288ef87881d3479a395bedf400db7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
+<script id="quarto-search-options" type="application/json">{"bundle":"site_libs/quarto-search/pagefind/","collapse-after":3,"copy-button":false,"federate":[],"keyboard-shortcut":["f","/","s"],"language":{"search-clear-button-title":"Clear","search-copy-link-title":"Copy link to search","search-detached-cancel-button-title":"Cancel","search-hide-matches-text":"Hide additional matches","search-label":"Search","search-matching-documents-text":"matching documents","search-more-match-text":"more match in this document","search-more-matches-text":"more matches in this document","search-no-results-text":"No results","search-submit-button-title":"Submit","search-text-placeholder":""},"limit":50,"location":"navbar","panel-placement":"end","show-item-context":false,"type":"overlay"}</script>
+<script src="../../../site_libs/anchor/anchor.min.js"></script>
+<script src="../../../site_libs/quarto/bootstrap.bundle.min.js"></script>
+<script src="../../../site_libs/quarto/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto/code-annotations.js"></script>
+<script src="../../../site_libs/quarto/code-copy-init.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-toc/quarto-toc.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<script src="../../../site_libs/quarto/tabsets.js"></script>
 <!-- The Iconify web component used to be loaded here for the gallery cards and
      sidebar. Both now render artwork baked in at sync time (see
      assets/js/sidebar-icons.js), so nothing on the site constructs an
@@ -129,7 +39,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
      The `?hash` must match the one in site_libs/bootstrap/bootstrap-icons.css
      or the browser fetches the font twice; re-check it after a Quarto upgrade
      (a "preloaded but not used" console warning is the tell). -->
-<link rel="preload" as="font" type="font/woff" crossorigin="" href="../../../site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
+<link rel="preload" as="font" type="font/woff" crossorigin
+      href="/site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
 
 <!-- Sidebar icon artwork, baked in by scripts/sync_notes.py and injected by
      custom_body.html. Deliberately a blocking <script> in the head rather than
@@ -137,7 +48,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
      before the injector runs (and before first paint) or the icons pop in late
      and shove every label sideways. One file, fetched and HTTP-cached once,
      instead of ~35KB repeated in every rendered page. -->
-<script src="../../../assets/js/sidebar-icons.js"></script>
+<script src="/assets/js/sidebar-icons.js"></script>
 
 <!-- Analytics -- production host only.
 
@@ -180,529 +91,684 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     window.gtag('config', 'G-VL4M0BGJWE');
   })();
 </script>
-<script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
-
-
+<link rel="icon" href="../../../assets/img/logos/logo.svg" type="image/svg+xml">
 </head>
-
 <body class="nav-sidebar floating nav-fixed quarto-light">
-
+<a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">bp-pkm</span>
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/betopark97"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../portfolio.html"> 
-<span class="menu-text">Portfolio</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../projects/projects.html"> 
-<span class="menu-text">Projects</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../../../notes/index.html" aria-current="page"> 
-<span class="menu-text">Notes</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../blog/index.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-</div>
-      </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../notes/002-devops/001-git-github/index.html">Git &amp; GitHub</a></li><li class="breadcrumb-item"><a href="../../../notes/002-devops/001-git-github/003-merge-strategies.html">Merge Strategies</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
+<header id="quarto-header" class="headroom fixed-top">
+<nav class="navbar navbar-expand-lg bg-light" data-bs-theme="light" aria-label="Site">
+  <div class="navbar-container container-fluid">
+    <div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../../"><span class="navbar-title">bp-pkm</span></a></div>
+    <div id="quarto-search" class="" title="Search"></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a href="../../../index.html" class="nav-link"><span class="menu-text">Home</span></a></li>
+    <li class="nav-item"><a href="../../../portfolio.html" class="nav-link"><span class="menu-text">Portfolio</span></a></li>
+    <li class="nav-item"><a href="../../../projects/projects.html" class="nav-link"><span class="menu-text">Projects</span></a></li>
+    <li class="nav-item"><a href="../../index.html" class="nav-link"><span class="menu-text">Notes</span></a></li>
+    <li class="nav-item"><a href="../../../blog/index.html" class="nav-link"><span class="menu-text">Blog</span></a></li>
+      </ul>
     </div>
-  </nav>
+  </div>
+</nav>
+<nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <div class="container-fluid d-flex">
+    <button type="button" class="quarto-btn-toggle btn" role="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation">
+      <i class="bi bi-layout-text-sidebar-reverse"></i>
+    </button>
+    <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Git &amp; GitHub</a></li><li class="breadcrumb-item"><a href="003-merge-strategies.html">Merge Strategies</a></li></ol></nav>
+    <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }"></a>
+  </div>
+</nav>
 </header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-        <div class="sidebar-tools-main">
-    <a href="../../../notes/index.html" title="Notes" class="quarto-navigation-tool px-1" aria-label="Notes"><i class="bi bi-arrow-left-circle"></i></a>
-</div>
-    <div class="sidebar-menu-container"> 
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation sidebar-floating overflow-auto" aria-label="Section">
+
+      <div class="sidebar-tools-main">
+        <a href="../../index.html" title="Notes" aria-label="Notes" class="quarto-navigation-tool px-1"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i></a>
+      </div>
+      <div class="sidebar-menu-container">
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">DevOps</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../../notes/002-devops/001-git-github/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Git &amp; GitHub</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/001-setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Setup</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/002-workflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Workflow</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/003-merge-strategies.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Merge Strategies</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/004-ci-cd.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">CI/CD</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/005-conventions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/001-git-github/006-multiple-accounts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Multiple Accounts</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../../notes/002-devops/002-project-init/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Project Init</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/002-project-init/001-setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Setup</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../notes/002-devops/003-observability-monitoring/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Observability &amp; Monitoring</span></a>
-  </div>
-</li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">DevOps</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-1-label">Git &amp; GitHub</span></a>
+          <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Git &amp; GitHub">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="002-workflow.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Workflow</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="003-merge-strategies.html" class="sidebar-item-text sidebar-link active"><span class="menu-text">Merge Strategies</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="004-ci-cd.html" class="sidebar-item-text sidebar-link"><span class="menu-text">CI/CD</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="005-conventions.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Conventions</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="006-multiple-accounts.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Multiple Accounts</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="007-agent-identity.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Agent Identity</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../002-project-init/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-2-label">Project Init</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Project Init">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../002-project-init/001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../003-observability-monitoring/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Observability &amp; Monitoring</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-4-label">Testing and Release Verification</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Testing and Release Verification">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/001-test-types.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Test Types</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/002-test-design.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Test Design</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/003-quality-assurance-and-acceptance.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Quality Assurance &amp; Acceptance</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/004-ci-cd.html" class="sidebar-item-text sidebar-link"><span class="menu-text">CI/CD</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/005-release-verification.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Release Verification</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-testing-and-release-verification/006-backup-restore-and-rollback.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Backup, Restore &amp; Rollback</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-5-label">Application Environments</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Application Environments">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/001-environment-roles.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Environment Roles</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/002-resource-isolation.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Resource Isolation</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/003-testing-boundaries.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Testing Boundaries</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/004-release-promotion.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Release Promotion</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
     </ul>
-    </div>
+  </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#the-one-git-has-that-github-does-not" id="toc-the-one-git-has-that-github-does-not" class="nav-link active" data-scroll-target="#the-one-git-has-that-github-does-not">The one Git has that GitHub does not</a></li>
-  <li><a href="#the-three-github-offers" id="toc-the-three-github-offers" class="nav-link" data-scroll-target="#the-three-github-offers">The three GitHub offers</a>
-  <ul class="collapse">
-  <li><a href="#merge-commit" id="toc-merge-commit" class="nav-link" data-scroll-target="#merge-commit">Merge commit</a></li>
-  <li><a href="#squash-and-merge" id="toc-squash-and-merge" class="nav-link" data-scroll-target="#squash-and-merge">Squash and merge</a></li>
-  <li><a href="#rebase-and-merge" id="toc-rebase-and-merge" class="nav-link" data-scroll-target="#rebase-and-merge">Rebase and merge</a></li>
-  </ul></li>
-  <li><a href="#side-by-side" id="toc-side-by-side" class="nav-link" data-scroll-target="#side-by-side">Side by side</a></li>
-  <li><a href="#what-a-rewrite-does-to-your-local-branch" id="toc-what-a-rewrite-does-to-your-local-branch" class="nav-link" data-scroll-target="#what-a-rewrite-does-to-your-local-branch">What a rewrite does to your local branch</a></li>
-  <li><a href="#anything-derived-from-a-commit-date" id="toc-anything-derived-from-a-commit-date" class="nav-link" data-scroll-target="#anything-derived-from-a-commit-date">Anything derived from a commit date</a></li>
-  <li><a href="#what-i-do-here" id="toc-what-i-do-here" class="nav-link" data-scroll-target="#what-i-do-here">What I do here</a></li>
-  <li><a href="#enforcing-the-choice" id="toc-enforcing-the-choice" class="nav-link" data-scroll-target="#enforcing-the-choice">Enforcing the choice</a></li>
-  </ul>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<nav id="TOC" role="doc-toc" class="toc-active" aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li>
+<a href="#the-one-git-has-that-github-does-not" class="nav-link active" data-scroll-target="#the-one-git-has-that-github-does-not">
+The one Git has that GitHub does not
+</a>
+</li>
+<li>
+<a href="#pulling-the-same-choice-from-the-other-side" class="nav-link" data-scroll-target="#pulling-the-same-choice-from-the-other-side">
+Pulling: the same choice, from the other side
+</a>
+</li>
+<li>
+<a href="#the-three-github-offers" class="nav-link" data-scroll-target="#the-three-github-offers">
+The three GitHub offers
+</a>
+<ul>
+<li>
+<a href="#merge-commit" class="nav-link" data-scroll-target="#merge-commit">
+Merge commit
+</a>
+</li>
+<li>
+<a href="#squash-and-merge" class="nav-link" data-scroll-target="#squash-and-merge">
+Squash and merge
+</a>
+</li>
+<li>
+<a href="#rebase-and-merge" class="nav-link" data-scroll-target="#rebase-and-merge">
+Rebase and merge
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#side-by-side" class="nav-link" data-scroll-target="#side-by-side">
+Side by side
+</a>
+</li>
+<li>
+<a href="#what-a-rewrite-does-to-your-local-branch" class="nav-link" data-scroll-target="#what-a-rewrite-does-to-your-local-branch">
+What a rewrite does to your local branch
+</a>
+</li>
+<li>
+<a href="#anything-derived-from-a-commit-date" class="nav-link" data-scroll-target="#anything-derived-from-a-commit-date">
+Anything derived from a commit date
+</a>
+</li>
+<li>
+<a href="#what-i-do-here" class="nav-link" data-scroll-target="#what-i-do-here">
+What I do here
+</a>
+</li>
+<li>
+<a href="#enforcing-the-choice" class="nav-link" data-scroll-target="#enforcing-the-choice">
+Enforcing the choice
+</a>
+</li>
+</ul>
 </nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
+</div>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../notes/002-devops/001-git-github/index.html">Git &amp; GitHub</a></li><li class="breadcrumb-item"><a href="../../../notes/002-devops/001-git-github/003-merge-strategies.html">Merge Strategies</a></li></ol></nav>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Git &amp; GitHub</a></li><li class="breadcrumb-item"><a href="003-merge-strategies.html">Merge Strategies</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Merge Strategies</h1>
 </div>
-
-
-
+<div>
+<div class="description">
+Git and GitHub merge strategies, their effects on commit history, and why local branches diverge.
+</div>
+</div>
 <div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
+</div>
 
 </header>
 
 
-<p>Three buttons sit on a GitHub pull request, and they do genuinely different<br>
-things to history. Picking one is a decision you make once per repository, so it<br>
-is worth understanding what each leaves behind.</p>
-<section id="the-one-git-has-that-github-does-not" class="level2">
+<p>Three buttons sit on a GitHub pull request, and they do genuinely different<br />things to history. Picking one is a decision you make once per repository, so it<br />is worth understanding what each leaves behind.</p>
+<section id="the-one-git-has-that-github-does-not" class="section level2">
 <h2 class="anchored" data-anchor-id="the-one-git-has-that-github-does-not">The one Git has that GitHub does not</h2>
-<p>A <strong>fast-forward</strong> creates nothing. <code>main</code> is just a pointer, and if every commit<br>
-on <code>main</code> is already an ancestor of the branch, merging means sliding that<br>
-pointer forward.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">gitGraph
-    commit id: "A"
-    commit id: "B"
+<p>A <strong>fast-forward</strong> creates nothing. <code>main</code> is just a pointer, and if every commit<br />on <code>main</code> is already an ancestor of the branch, merging means sliding that<br />pointer forward.</p>
+<pre class="mermaid">
+gitGraph
+    commit id: &quot;A&quot;
+    commit id: &quot;B&quot;
     branch feature
     checkout feature
-    commit id: "C"
-    commit id: "D"
+    commit id: &quot;C&quot;
+    commit id: &quot;D&quot;
     checkout main
-    merge feature id: "pointer moves"
+    merge feature id: &quot;pointer moves&quot;
 </pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>git checkout main &amp;&amp; git merge --ff-only feature</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb2"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb2-1"><a href="#cb2-1"></a>git checkout main &amp;&amp; git merge --ff-only feature</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p><code>C</code> and <code>D</code> keep their exact SHAs, author dates, committer dates and signatures.<br>
-<code>main</code> and <code>feature</code> end up pointing at the identical commit. If <code>main</code> has moved<br>
-on at all, git refuses rather than inventing anything — that refusal is the<br>
-feature.</p>
-<div class="callout callout-style-default callout-titled" data-callout="important">
+</div>
+<p><code>C</code> and <code>D</code> keep their exact SHAs, author dates, committer dates and signatures.<br /><code>main</code> and <code>feature</code> end up pointing at the identical commit. If <code>main</code> has moved<br />on at all, git refuses rather than inventing anything — that refusal is the<br />feature.</p>
+<div class="callout callout-style-default callout-important callout-titled" data-callout="important">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Important
+<span class="screen-reader-only">Important</span>Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>GitHub has no fast-forward button.</strong> Not in the merge UI, not in <code>gh pr merge</code>. A true fast-forward can only be done locally and pushed. Every GitHub<br>
-merge strategy creates new commits.</p>
+<p><strong>GitHub has no fast-forward button.</strong> Not in the merge UI, not in <code>gh pr merge</code>. A true fast-forward can only be done locally and pushed. Every GitHub<br />merge strategy creates new commits.</p>
 </div>
 </div>
 </section>
-<section id="the-three-github-offers" class="level2">
-<h2 class="anchored" data-anchor-id="the-three-github-offers">The three GitHub offers</h2>
-<section id="merge-commit" class="level3">
-<h3 class="anchored" data-anchor-id="merge-commit">Merge commit</h3>
-<p>Keeps every commit and adds one more that joins the two lines.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">gitGraph
-    commit id: "A"
-    branch feature
-    checkout feature
-    commit id: "C"
-    commit id: "D"
-    checkout main
-    commit id: "B"
-    merge feature id: "merge commit"
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>History is a truthful record of what happened in parallel, and it is a thicket<br>
-to read. <code>git log --graph</code> becomes necessary rather than optional. Common on<br>
-older repositories and on release-branch models.</p>
-</section>
-<section id="squash-and-merge" class="level3">
-<h3 class="anchored" data-anchor-id="squash-and-merge">Squash and merge</h3>
-<p>Collapses the whole branch into one new commit on <code>main</code>.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">gitGraph
-    commit id: "A"
-    commit id: "B"
-    commit id: "squashed PR"
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>One commit per pull request. The branch’s individual commits are discarded —<br>
-they survive only on the closed PR page. <strong>This is the most common default at<br>
-companies</strong>, because it makes <code>main</code> a clean list of shipped changes and it<br>
-means nobody has to care how messy a branch was mid-review.</p>
-<p>The consequence worth internalising: the <strong>PR title and body become the commit<br>
-message</strong>. Writing a good PR description is not politeness, it is the permanent<br>
-record.</p>
-</section>
-<section id="rebase-and-merge" class="level3">
-<h3 class="anchored" data-anchor-id="rebase-and-merge">Rebase and merge</h3>
-<p>Replays each commit from the branch onto the tip of <code>main</code>, one at a time.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">gitGraph
-    commit id: "A"
-    commit id: "B"
-    commit id: "C'"
-    commit id: "D'"
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Linear like a fast-forward, and every commit survives individually. But <code>C'</code> and<br>
-<code>D'</code> are <strong>copies</strong>: same content, new SHAs, new committer dates. The originals<br>
-are left orphaned on your local branch.</p>
-</section>
-</section>
-<section id="side-by-side" class="level2">
-<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
+<section id="pulling-the-same-choice-from-the-other-side" class="section level2">
+<h2 class="anchored" data-anchor-id="pulling-the-same-choice-from-the-other-side">Pulling: the same choice, from the other side</h2>
+<p><code>git pull</code> is two steps: <code>git fetch</code> downloads the remote’s commits, then git<br />joins them into your branch. That join is the same choice as above, made in the<br />other direction. You are not putting your work into <code>main</code>; you are bringing<br /><code>origin/main</code> into your local copy.</p>
 <div class="table-responsive">
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th><code>--ff-only</code> (local only)</th>
-<th>Merge commit</th>
-<th>Squash</th>
-<th>Rebase</th>
+<th>Your side
+</th>
+<th>Their side
+</th>
+<th>What the join does
+</th>
+<th>Name for it
+</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>New commits created</td>
-<td>none</td>
-<td>one</td>
-<td>one</td>
-<td>one per commit</td>
+<td>No new commits
+</td>
+<td>New commits
+</td>
+<td>Slides the pointer forward
+</td>
+<td><strong>fast-forward</strong>
+</td>
 </tr>
 <tr class="even">
-<td>Original SHAs</td>
-<td>preserved</td>
-<td>preserved</td>
-<td>discarded</td>
-<td><strong>rewritten</strong></td>
+<td>New commits
+</td>
+<td>New commits
+</td>
+<td>Replays yours on top of theirs
+</td>
+<td><strong>rebase</strong>
+</td>
 </tr>
 <tr class="odd">
-<td>Author date</td>
-<td>preserved</td>
-<td>preserved</td>
-<td>new</td>
-<td>preserved</td>
-</tr>
-<tr class="even">
-<td>Committer date</td>
-<td>preserved</td>
-<td>preserved</td>
-<td>new</td>
-<td><strong>rewritten to merge time</strong></td>
-</tr>
-<tr class="odd">
-<td>GPG signatures</td>
-<td>preserved</td>
-<td>preserved</td>
-<td>lost</td>
-<td>broken or re-signed</td>
-</tr>
-<tr class="even">
-<td>History shape</td>
-<td>linear</td>
-<td>branching</td>
-<td>linear</td>
-<td>linear</td>
-</tr>
-<tr class="odd">
-<td>Individual commits kept</td>
-<td>yes</td>
-<td>yes</td>
-<td><strong>no</strong></td>
-<td>yes</td>
-</tr>
-<tr class="even">
-<td>Works when <code>main</code> moved on</td>
-<td><strong>no</strong></td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
+<td>New commits
+</td>
+<td>New commits
+</td>
+<td>Ties both together with a new commit
+</td>
+<td><strong>merge</strong>
+</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>That last row is the whole reason GitHub omits fast-forward. On a shared<br>
-repository <code>main</code> almost always has commits your branch does not, so the one<br>
-operation that never works is a poor button.</p>
-</section>
-<section id="what-a-rewrite-does-to-your-local-branch" class="level2">
-<h2 class="anchored" data-anchor-id="what-a-rewrite-does-to-your-local-branch">What a rewrite does to your local branch</h2>
-<p>After a rebase or squash merge, your local branch and <code>main</code> hold <strong>identical<br>
-content under different commits</strong>. Git reports this as divergence:</p>
+<p>On a local <code>main</code> that only ever receives work through pull requests, the first<br />row is the only one that should happen. Say <strong>“pull main”</strong> for it. Say<br /><strong>“rebase onto main”</strong> when a feature branch needs the latest <code>main</code><br />underneath it.</p>
+<p>Out of the box, plain <code>git pull</code> on a split branch falls back to a merge commit.<br />Make it refuse instead:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>$ git diff dev origin/main          # empty — content is the same</span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>$ git rev-list --count origin/main..dev   # 41</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>$ git rev-list --count dev..origin/main   # 41</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb3"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb3-1"><a href="#cb3-1"></a>git config --global pull.ff only</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>Forty-one commits “ahead” and forty-one “behind” with no actual difference. Each<br>
-of your commits has a twin on <code>main</code> that git cannot recognise as the same<br>
-thing.</p>
-<div class="callout callout-style-default callout-titled" data-callout="warning">
+</div>
+<p><strong>Allowed</strong></p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb4"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb4-1"><a href="#cb4-1"></a>git checkout main &amp;&amp; git pull                  # fast-forward, or refuse</span>
+<span id="cb4-2"><a href="#cb4-2"></a>git checkout feature &amp;&amp; git pull --rebase origin main</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p><strong>Not allowed</strong></p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb5"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb5-1"><a href="#cb5-1"></a>git pull --no-rebase                           # merge commit on your side</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>A refused <code>pull</code> on <code>main</code> means you committed to <code>main</code> directly. Move those<br />commits to a branch, then <code>git reset --hard origin/main</code>.</p>
+</section>
+<section id="the-three-github-offers" class="section level2">
+<h2 class="anchored" data-anchor-id="the-three-github-offers">The three GitHub offers</h2>
+<section id="merge-commit" class="section level3">
+<h3 class="anchored" data-anchor-id="merge-commit">Merge commit</h3>
+<p>Keeps every commit and adds one more that joins the two lines.</p>
+<pre class="mermaid">
+gitGraph
+    commit id: &quot;A&quot;
+    branch feature
+    checkout feature
+    commit id: &quot;C&quot;
+    commit id: &quot;D&quot;
+    checkout main
+    commit id: &quot;B&quot;
+    merge feature id: &quot;merge commit&quot;
+</pre>
+<p>History is a truthful record of what happened in parallel, and it is a thicket<br />to read. <code>git log --graph</code> becomes necessary rather than optional. Common on<br />older repositories and on release-branch models.</p>
+</section>
+<section id="squash-and-merge" class="section level3">
+<h3 class="anchored" data-anchor-id="squash-and-merge">Squash and merge</h3>
+<p>Collapses the whole branch into one new commit on <code>main</code>.</p>
+<pre class="mermaid">
+gitGraph
+    commit id: &quot;A&quot;
+    commit id: &quot;B&quot;
+    commit id: &quot;squashed PR&quot;
+</pre>
+<p>One commit per pull request. The branch’s individual commits are discarded —<br />they survive only on the closed PR page. <strong>This is the most common default at<br />companies</strong>, because it makes <code>main</code> a clean list of shipped changes and it<br />means nobody has to care how messy a branch was mid-review.</p>
+<p>The consequence worth internalising: the <strong>PR title and body become the commit<br />message</strong>. Writing a good PR description is not politeness, it is the permanent<br />record.</p>
+</section>
+<section id="rebase-and-merge" class="section level3">
+<h3 class="anchored" data-anchor-id="rebase-and-merge">Rebase and merge</h3>
+<p>Replays each commit from the branch onto the tip of <code>main</code>, one at a time.</p>
+<pre class="mermaid">
+gitGraph
+    commit id: &quot;A&quot;
+    commit id: &quot;B&quot;
+    commit id: &quot;C&#x27;&quot;
+    commit id: &quot;D&#x27;&quot;
+</pre>
+<p>Linear like a fast-forward, and every commit survives individually. But <code>C&#39;</code> and<br /><code>D&#39;</code> are <strong>copies</strong>: same content, new SHAs, new committer dates. The originals<br />are left orphaned on your local branch.</p>
+</section>
+</section>
+<section id="side-by-side" class="section level2">
+<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>
+</th>
+<th><code>--ff-only</code> (local only)
+</th>
+<th>Merge commit
+</th>
+<th>Squash
+</th>
+<th>Rebase
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New commits created
+</td>
+<td>none
+</td>
+<td>one
+</td>
+<td>one
+</td>
+<td>one per commit
+</td>
+</tr>
+<tr class="even">
+<td>Original SHAs
+</td>
+<td>preserved
+</td>
+<td>preserved
+</td>
+<td>discarded
+</td>
+<td><strong>rewritten</strong>
+</td>
+</tr>
+<tr class="odd">
+<td>Author date
+</td>
+<td>preserved
+</td>
+<td>preserved
+</td>
+<td>new
+</td>
+<td>preserved
+</td>
+</tr>
+<tr class="even">
+<td>Committer date
+</td>
+<td>preserved
+</td>
+<td>preserved
+</td>
+<td>new
+</td>
+<td><strong>rewritten to merge time</strong>
+</td>
+</tr>
+<tr class="odd">
+<td>GPG signatures
+</td>
+<td>preserved
+</td>
+<td>preserved
+</td>
+<td>lost
+</td>
+<td>broken or re-signed
+</td>
+</tr>
+<tr class="even">
+<td>History shape
+</td>
+<td>linear
+</td>
+<td>branching
+</td>
+<td>linear
+</td>
+<td>linear
+</td>
+</tr>
+<tr class="odd">
+<td>Individual commits kept
+</td>
+<td>yes
+</td>
+<td>yes
+</td>
+<td><strong>no</strong>
+</td>
+<td>yes
+</td>
+</tr>
+<tr class="even">
+<td>Works when <code>main</code> moved on
+</td>
+<td><strong>no</strong>
+</td>
+<td>yes
+</td>
+<td>yes
+</td>
+<td>yes
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>That last row is the whole reason GitHub omits fast-forward. On a shared<br />repository <code>main</code> almost always has commits your branch does not, so the one<br />operation that never works is a poor button.</p>
+</section>
+<section id="what-a-rewrite-does-to-your-local-branch" class="section level2">
+<h2 class="anchored" data-anchor-id="what-a-rewrite-does-to-your-local-branch">What a rewrite does to your local branch</h2>
+<p>After a rebase or squash merge, your local branch and <code>main</code> hold <strong>identical<br />content under different commits</strong>. Git reports this as divergence:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb9"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb9-1"><a href="#cb9-1"></a>$ git diff dev origin/main          # empty — content is the same</span>
+<span id="cb9-2"><a href="#cb9-2"></a>$ git rev-list --count origin/main..dev   # 41</span>
+<span id="cb9-3"><a href="#cb9-3"></a>$ git rev-list --count dev..origin/main   # 41</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>Forty-one commits “ahead” and forty-one “behind” with no actual difference. Each<br />of your commits has a twin on <code>main</code> that git cannot recognise as the same<br />thing.</p>
+<div class="callout callout-style-default callout-warning callout-titled" data-callout="warning">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Never <code>git merge</code> to fix this.</strong> Merging replays all your originals on top of<br>
-their own copies and duplicates the entire branch.</p>
+<p><strong>Never <code>git merge</code> to fix this.</strong> Merging replays all your originals on top of<br />their own copies and duplicates the entire branch.</p>
 </div>
 </div>
 <p><strong>Allowed</strong></p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>git checkout dev &amp;&amp; git reset --hard origin/main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb10"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb10-1"><a href="#cb10-1"></a>git checkout dev &amp;&amp; git reset --hard origin/main</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p><strong>Not allowed</strong></p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>git checkout dev &amp;&amp; git merge origin/main     # duplicates every commit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb11"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb11-1"><a href="#cb11-1"></a>git checkout dev &amp;&amp; git merge origin/main     # duplicates every commit</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>The cleaner habit avoids the problem entirely: <strong>let the branch die at the<br>
-merge.</strong> Branch per change, delete it after, branch again from a fresh <code>main</code>.<br>
-Divergence cannot happen to a branch that no longer exists.</p>
+</div>
+<p>The cleaner habit avoids the problem entirely: <strong>let the branch die at the<br />merge.</strong> Branch per change, delete it after, branch again from a fresh <code>main</code>.<br />Divergence cannot happen to a branch that no longer exists.</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>git checkout main &amp;&amp; git pull</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>git checkout -b fix/some-thing</span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a># work, commit, push, open PR, merge in the browser</span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>git checkout main &amp;&amp; git pull</span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>git branch -d fix/some-thing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb12"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb12-1"><a href="#cb12-1"></a>git checkout main &amp;&amp; git pull</span>
+<span id="cb12-2"><a href="#cb12-2"></a>git checkout -b fix/some-thing</span>
+<span id="cb12-3"><a href="#cb12-3"></a># work, commit, push, open PR, merge in the browser</span>
+<span id="cb12-4"><a href="#cb12-4"></a>git checkout main &amp;&amp; git pull</span>
+<span id="cb12-5"><a href="#cb12-5"></a>git branch -d fix/some-thing</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>Set <strong>Automatically delete head branches</strong> in repository settings and GitHub<br>
-deletes the remote side for you.</p>
+</div>
+<p>Set <strong>Automatically delete head branches</strong> in repository settings and GitHub<br />deletes the remote side for you.</p>
 </section>
-<section id="anything-derived-from-a-commit-date" class="level2">
+<section id="anything-derived-from-a-commit-date" class="section level2">
 <h2 class="anchored" data-anchor-id="anything-derived-from-a-commit-date">Anything derived from a commit date</h2>
 <p>A rewrite moves the <strong>committer</strong> date and leaves the <strong>author</strong> date alone.</p>
 <div class="table-responsive">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Format</th>
-<th>Meaning</th>
-<th>Survives a rebase</th>
+<th>Format
+</th>
+<th>Meaning
+</th>
+<th>Survives a rebase
+</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>%aI</code></td>
-<td>when the change was written</td>
-<td><strong>yes</strong></td>
+<td><code>%aI</code>
+</td>
+<td>when the change was written
+</td>
+<td><strong>yes</strong>
+</td>
 </tr>
 <tr class="even">
-<td><code>%cI</code></td>
-<td>when the commit object was last created</td>
-<td>no</td>
+<td><code>%cI</code>
+</td>
+<td>when the commit object was last created
+</td>
+<td>no
+</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Any script reading <code>git log -1 --format=%cI</code> will see every commit in a merged<br>
-PR change timestamp at merge time. Use <code>%aI</code> unless you specifically want to<br>
-know when it landed.</p>
+<p>Any script reading <code>git log -1 --format=%cI</code> will see every commit in a merged<br />PR change timestamp at merge time. Use <code>%aI</code> unless you specifically want to<br />know when it landed.</p>
 </section>
-<section id="what-i-do-here" class="level2">
+<section id="what-i-do-here" class="section level2">
 <h2 class="anchored" data-anchor-id="what-i-do-here">What I do here</h2>
-<p>Repository settings restrict this to <strong>rebase only</strong> — merge commits and squash<br>
-are switched off, so the wrong button cannot be clicked by accident.</p>
-<p>Rebase over squash because commits here are written to stand alone, and squash<br>
-would flatten a deliberately separated set into one. Rebase over a local<br>
-fast-forward because merging in the browser is what collaboration looks like,<br>
-and the practice is worth more than exact SHAs on a personal repository.</p>
-<p>The accepted costs: SHAs are rewritten, the local branch needs <code>reset --hard</code><br>
-after each merge, and anything reading <code>%cI</code> churns once per merge.</p>
+<p>Repository settings restrict this to <strong>rebase only</strong> — merge commits and squash<br />are switched off, so the wrong button cannot be clicked by accident.</p>
+<p>Rebase over squash because commits here are written to stand alone, and squash<br />would flatten a deliberately separated set into one. Rebase over a local<br />fast-forward because merging in the browser is what collaboration looks like,<br />and the practice is worth more than exact SHAs on a personal repository.</p>
+<p>The accepted costs: SHAs are rewritten, the local branch needs <code>reset --hard</code><br />after each merge, and anything reading <code>%cI</code> churns once per merge.</p>
 </section>
-<section id="enforcing-the-choice" class="level2">
+<section id="enforcing-the-choice" class="section level2">
 <h2 class="anchored" data-anchor-id="enforcing-the-choice">Enforcing the choice</h2>
 <p>Repository settings, so the decision is structural rather than remembered:</p>
 <ul>
-<li><code>Settings → General → Pull Requests</code> — uncheck <strong>Allow merge commits</strong> and<br>
-<strong>Allow squash merging</strong>, check <strong>Automatically delete head branches</strong>.</li>
-<li><code>Settings → Rules → Rulesets</code> on <code>main</code> — <strong>Require a pull request before<br>
-merging</strong> and <strong>Require linear history</strong>. This is what stops a habitual push<br>
-straight to <code>main</code>.</li>
+<li><code>Settings → General → Pull Requests</code> — uncheck <strong>Allow merge commits</strong> and<br /><strong>Allow squash merging</strong>, check <strong>Automatically delete head branches</strong>.</li>
+<li><code>Settings → Rules → Rulesets</code> on <code>main</code> — <strong>Require a pull request before<br />merging</strong> and <strong>Require linear history</strong>. This is what stops a habitual push<br />straight to <code>main</code>.</li>
 </ul>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>gh api -X PATCH repos/OWNER/REPO \</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  -F allow_merge_commit=false -F allow_squash_merge=false \</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  -F allow_rebase_merge=true  -F delete_branch_on_merge=true</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb13"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb13-1"><a href="#cb13-1"></a>gh api -X PATCH repos/OWNER/REPO \</span>
+<span id="cb13-2"><a href="#cb13-2"></a>  -F allow_merge_commit=false -F allow_squash_merge=false \</span>
+<span id="cb13-3"><a href="#cb13-3"></a>  -F allow_rebase_merge=true  -F delete_branch_on_merge=true</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<hr>
-<p><span class="note-modified">Last modified: 2026-09-06</span></p>
-
-
+</div>
+<hr />
+<p><span class="note-modified">Last modified: 2026-12-04</span></p>
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+    <a href="002-workflow.html" class="pagination-link" aria-label="Workflow">
+      <i class="bi bi-arrow-left-short"></i>
+      <span class="nav-page-text">Workflow</span>
+    </a>
+  </div>
+  <div class="nav-page nav-page-next">
+    <a href="004-ci-cd.html" class="pagination-link" aria-label="CI/CD">
+      <span class="nav-page-text">CI/CD</span>
+      <i class="bi bi-arrow-right-short"></i>
+    </a>
+  </div>
+</nav>
+</div>
 <!-- Cmd/Ctrl + Shift + F to open Quarto search -->
 <script>
   document.addEventListener('keydown', function (e) {
@@ -769,7 +835,7 @@ straight to <code>main</code>.</li>
   (function () {
     var MAP = window.__SIDEBAR_ICONS__ || {};
     var SVGS = window.__ICON_SVGS__ || {};
-    // Gallery cards (assets/ejs/gallery-card.ejs) name their icon in
+    // Gallery cards (assets/filters/listing-cards.lua) name their icon in
     // data-icon and are filled from the same baked artwork, for the same
     // reason: the cards are the whole content of notes/index.md, so a late
     // icon is the most visible thing on the page.
@@ -784,7 +850,9 @@ straight to <code>main</code>.</li>
         '.sidebar-menu-container .sidebar-item-container > .sidebar-link'
       );
       links.forEach(function (link) {
-        var href = link.getAttribute('href') || '';
+        // Resolved path, not the attribute: q2 writes short relative hrefs
+        // (`001-rbac.html`, `../index.html`) that carry no folder segment.
+        var href = link.pathname || '';
         var li = link.closest('li');
         var isSection = !!(li && li.classList.contains('sidebar-item-section'));
         // A folder key (trailing slash) is the icon for a subsection and must
@@ -819,6 +887,25 @@ straight to <code>main</code>.</li>
   })();
 </script>
 
+<!-- Mark the navbar item for the current site section. q2 marks one active
+     only when the page's sidebar links it, and the notes sidebars leave out
+     notes/index.md on purpose (so the gallery renders full-width), so "Notes"
+     never lit up. Longest folder prefix of the item's href wins; root-level
+     items (Home, Portfolio) are left to q2's exact-page match. -->
+<script>
+  (function () {
+    var here = location.pathname, best = null, bestDir = '';
+    document.querySelectorAll('.navbar-nav a.nav-link[href]').forEach(function (a) {
+      if (a.host !== location.host) return;
+      var dir = a.pathname.replace(/[^/]*$/, '');
+      if (dir !== '/' && here.indexOf(dir) === 0 && dir.length > bestDir.length) {
+        best = a; bestDir = dir;
+      }
+    });
+    if (best) { best.classList.add('active'); best.setAttribute('aria-current', 'page'); }
+  })();
+</script>
+
 <!-- Fill <span class="time-since" data-start="YYYY-MM" [data-end="YYYY-MM"]> with "(Xy Ymo)" -->
 <script>
   (function () {
@@ -844,441 +931,58 @@ straight to <code>main</code>.</li>
     });
   })();
 </script>
-<script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/betopark97\.github\.io\/");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../../../notes/002-devops/001-git-github/002-workflow.html" class="pagination-link" aria-label="Workflow">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Workflow</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../../../notes/002-devops/001-git-github/004-ci-cd.html" class="pagination-link" aria-label="CI/CD">
-        <span class="nav-page-text">CI/CD</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
-</div> <!-- /content -->
+
+<!-- Blog post reading time: reading-time.lua emits it first in the body,
+     because q2 rejects extra text in `date`. Move it into the date line, where
+     blog.scss draws "2026-06-27 · 7 min read" as one byline. -->
+<script>
+  (function () {
+    var rt = document.querySelector('main.content > .reading-time');
+    var date = document.querySelector('#title-block-header p.date');
+    if (!rt || !date) return;
+    var span = document.createElement('span');
+    span.className = 'reading-time';
+    span.textContent = rt.textContent.trim();
+    date.append(' ', span);
+    rt.remove();
+  })();
+</script>
+<!-- quarto-mermaid-js -->
+<script src="../../../site_libs/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  mermaid.initialize({ startOnLoad: false, themeCSS: ".label text{fill:var(--mermaid-fg-color)}.node circle,.node ellipse,.node path,.node polygon,.node rect{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}[data-look=neo].node circle,[data-look=neo].node ellipse,[data-look=neo].node path,[data-look=neo].node polygon,[data-look=neo].node rect{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}marker{fill:var(--mermaid-edge-color)!important}.edgeLabel .label rect{fill:#0000}.label{color:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.label foreignObject{line-height:normal;overflow:visible}.label div .edgeLabel{color:var(--mermaid-label-fg-color)}.edgeLabel,.edgeLabel rect,.label div .edgeLabel{background-color:var(--mermaid-label-bg-color)}.edgeLabel,.edgeLabel rect{fill:var(--mermaid-label-bg-color);color:var(--mermaid-edge-color)}.edgePath .path,.flowchart-link{stroke:var(--mermaid-edge-color)}.edgePath .arrowheadPath{fill:var(--mermaid-edge-color);stroke:none}.cluster rect{fill:var(--mermaid-fg-color--lightest);stroke:var(--mermaid-fg-color--lighter)}.cluster span{color:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}defs #flowchart-circleEnd,defs #flowchart-circleStart,defs #flowchart-crossEnd,defs #flowchart-crossStart,defs #flowchart-pointEnd,defs #flowchart-pointStart{stroke:none}g.classGroup line,g.classGroup rect{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}g.classGroup text{fill:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.classLabel .box{fill:var(--mermaid-label-bg-color);background-color:var(--mermaid-label-bg-color);opacity:1}.classLabel .label{fill:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.node .divider{stroke:var(--mermaid-node-fg-color)}.relation{stroke:var(--mermaid-edge-color)}.cardinality{fill:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.cardinality text{fill:inherit!important}defs #classDiagram-compositionEnd,defs #classDiagram-compositionStart,defs #classDiagram-dependencyEnd,defs #classDiagram-dependencyStart,defs #classDiagram-extensionEnd,defs #classDiagram-extensionStart{fill:var(--mermaid-edge-color)!important;stroke:var(--mermaid-edge-color)!important}defs #classDiagram-aggregationEnd,defs #classDiagram-aggregationStart{fill:var(--mermaid-label-bg-color)!important;stroke:var(--mermaid-edge-color)!important}g.stateGroup rect{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}g.stateGroup .state-title{fill:var(--mermaid-label-fg-color)!important;font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}g.stateGroup .composit{fill:var(--mermaid-label-bg-color)}.nodeLabel{color:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.node circle.state-end,.node circle.state-start,.start-state{fill:var(--mermaid-edge-color);stroke:none}.end-state-inner,.end-state-outer{fill:var(--mermaid-edge-color)}.end-state-inner,.node circle.state-end{stroke:var(--mermaid-label-bg-color)}.transition{stroke:var(--mermaid-edge-color)}[id^=state-fork] rect,[id^=state-join] rect{fill:var(--mermaid-edge-color)!important;stroke:none!important}.statediagram-cluster.statediagram-cluster .inner{fill:var(--mermaid-bg-color)}.statediagram-cluster rect{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}.statediagram-state rect.divider{fill:var(--mermaid-fg-color--lightest);stroke:var(--mermaid-fg-color--lighter)}defs #statediagram-barbEnd{stroke:var(--mermaid-edge-color)}.entityBox{fill:var(--mermaid-label-bg-color);stroke:var(--mermaid-node-fg-color)}.entityLabel{fill:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}.relationshipLabelBox{fill:var(--mermaid-label-bg-color);fill-opacity:1;background-color:var(--mermaid-label-bg-color);opacity:1}.relationshipLabel{fill:var(--mermaid-label-fg-color)}.relationshipLine{stroke:var(--mermaid-edge-color)}defs #ONE_OR_MORE_END *,defs #ONE_OR_MORE_START *,defs #ONLY_ONE_END *,defs #ONLY_ONE_START *,defs #ZERO_OR_MORE_END *,defs #ZERO_OR_MORE_START *,defs #ZERO_OR_ONE_END *,defs #ZERO_OR_ONE_START *{stroke:var(--mermaid-edge-color)!important}.actor,defs #ZERO_OR_MORE_END circle,defs #ZERO_OR_MORE_START circle{fill:var(--mermaid-label-bg-color)}.actor{stroke:var(--mermaid-node-fg-color)}text.actor>tspan{fill:var(--mermaid-label-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}line{stroke:var(--mermaid-fg-color--lighter)}.messageLine0,.messageLine1{stroke:var(--mermaid-edge-color)}.loopText>tspan,.messageText,.noteText>tspan{fill:var(--mermaid-edge-color);stroke:none;font-family:var(--mermaid-font-family)!important;font-weight:var(--mermaid-font-weight)!important}.noteText>tspan{fill:#000}#arrowhead path{fill:var(--mermaid-edge-color);stroke:none}.loopLine{stroke:var(--mermaid-node-fg-color)}.labelBox,.loopLine{fill:var(--mermaid-node-bg-color)}.labelBox{stroke:none}.labelText,.labelText>span{fill:var(--mermaid-node-fg-color);font-family:var(--mermaid-font-family);font-weight:var(--mermaid-font-weight)}[data-look=neo].cluster path,[data-look=neo].cluster rect{fill:var(--mermaid-fg-color--lightest);stroke:var(--mermaid-fg-color--lighter)}[data-look=neo][data-color-id].cluster:not(.swimlane) path,[data-look=neo][data-color-id].cluster:not(.swimlane) rect{fill:var(--mermaid-fg-color--lightest);stroke:var(--mermaid-fg-color--lighter)}.cluster-label .nodeLabel,.cluster-label .nodeLabel p{color:var(--mermaid-label-fg-color)}.nodeLabel p{color:inherit}rect.actor[data-look=neo]{fill:var(--mermaid-label-bg-color)!important;stroke:var(--mermaid-node-fg-color)!important}.actor-line{stroke:var(--mermaid-fg-color--lighter)}marker[id$=-arrowhead] path,marker[id*=barbEnd] path{fill:var(--mermaid-edge-color);stroke:var(--mermaid-edge-color)}[data-look=neo][data-color-id].node circle,[data-look=neo][data-color-id].node ellipse,[data-look=neo][data-color-id].node path,[data-look=neo][data-color-id].node polygon,[data-look=neo][data-color-id].node rect,[data-look=neo][data-color-id].node .outer-path path{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}[data-look=neo][data-color-id].node .divider path{stroke:var(--mermaid-node-fg-color)}[data-look=neo][data-color-id].statediagram-cluster rect.outer,[data-look=neo][data-color-id].statediagram-cluster rect.divider{fill:var(--mermaid-node-bg-color);stroke:var(--mermaid-node-fg-color)}[data-look=neo][data-color-id].statediagram-cluster rect.inner{stroke:var(--mermaid-node-fg-color)}[data-look=neo][data-color-id].statediagram-cluster .outer path[stroke=none],[data-look=neo][data-color-id].statediagram-cluster .divider path[stroke=none]{fill:var(--mermaid-node-bg-color)}[data-look=neo][data-color-id].statediagram-cluster .outer path[fill=none],[data-look=neo][data-color-id].statediagram-cluster .divider path[fill=none]{stroke:var(--mermaid-node-fg-color)}.marker,.marker.cross{fill:var(--mermaid-edge-color);stroke:var(--mermaid-edge-color)!important}.labelBkg,.edgeLabel[data-look=neo],.edgeLabel[data-look=neo] p,.edgeLabel[data-look=neo] rect{background-color:var(--mermaid-label-bg-color);fill:var(--mermaid-label-bg-color);opacity:1}.edgeLabel p,.edgeLabel .label text{color:var(--mermaid-edge-color);fill:var(--mermaid-edge-color)}" });
+  const run = () => mermaid.run({ querySelector: 'pre.mermaid' });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- quarto-anchor-sections -->
+<script>
+window.document.addEventListener("DOMContentLoaded", function (event) {
+const anchorJS = new window.AnchorJS();
+anchorJS.options = {
+placement: 'right',
+icon: '\ue9cb'
+};
+anchorJS.add('.anchored');
+});
+</script>
 <footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>Copyright 2024, Roberto Park</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    </div>
+  <div class="container-fluid">
+    <div class="nav-footer">
+    <div class="nav-footer-left">Copyright 2024, Roberto Park</div>
+    <div class="nav-footer-center"></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/betopark97">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
+        <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+    </div>
     </div>
   </div>
 </footer>
-
-
-
-
-</body></html>
+</body>
+</html>

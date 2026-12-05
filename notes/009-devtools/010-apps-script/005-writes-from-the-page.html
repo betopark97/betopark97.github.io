@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="quarto-rust-2.0.50">
+<meta name="description" content="Responsive Apps Script page writes that handle failures and out-of-order replies.">
+<title>Writes from the Page – Roberto Park</title>
+<link rel="stylesheet" href="../../../site_libs/bootstrap/bootstrap-icons.css">
+<link rel="stylesheet" href="../../../site_libs/quarto/quarto-theme-30c9c9731def02fa.css">
+<meta name="quarto:offset" content="../../../">
+<script id="quarto-search-options" type="application/json">{"bundle":"site_libs/quarto-search/pagefind/","collapse-after":3,"copy-button":false,"federate":[],"keyboard-shortcut":["f","/","s"],"language":{"search-clear-button-title":"Clear","search-copy-link-title":"Copy link to search","search-detached-cancel-button-title":"Cancel","search-hide-matches-text":"Hide additional matches","search-label":"Search","search-matching-documents-text":"matching documents","search-more-match-text":"more match in this document","search-more-matches-text":"more matches in this document","search-no-results-text":"No results","search-submit-button-title":"Submit","search-text-placeholder":""},"limit":50,"location":"navbar","panel-placement":"end","show-item-context":false,"type":"overlay"}</script>
+<script src="../../../site_libs/anchor/anchor.min.js"></script>
+<script src="../../../site_libs/quarto/bootstrap.bundle.min.js"></script>
+<script src="../../../site_libs/quarto/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto/code-annotations.js"></script>
+<script src="../../../site_libs/quarto/code-copy-init.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-toc/quarto-toc.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<script src="../../../site_libs/quarto/tabsets.js"></script>
+<!-- The Iconify web component used to be loaded here for the gallery cards and
+     sidebar. Both now render artwork baked in at sync time (see
+     assets/js/sidebar-icons.js), so nothing on the site constructs an
+     <iconify-icon> any more and the CDN script — render-blocking, third-party,
+     on every page — was removed. Iconify is still where the artwork comes
+     from; scripts/sync_notes.py just fetches it once at build instead. -->
+
+<!-- Bootstrap Icons webfont, fetched up front. Every `bi` glyph on the site --
+     the navbar's GitHub mark, the sidebar's collapse chevrons and "back to
+     Notes" arrow, code-block copy buttons -- is a character in this font, and
+     it ships `font-display: block`, meaning those glyphs render as *nothing*
+     until it arrives. The browser only discovers it midway through parsing
+     bootstrap-icons.css, so it starts ~200ms in and the icons blink into
+     existence afterwards. Preloading moves the fetch to the head of the queue.
+
+     The `?hash` must match the one in site_libs/bootstrap/bootstrap-icons.css
+     or the browser fetches the font twice; re-check it after a Quarto upgrade
+     (a "preloaded but not used" console warning is the tell). -->
+<link rel="preload" as="font" type="font/woff" crossorigin
+      href="/site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
+
+<!-- Sidebar icon artwork, baked in by scripts/sync_notes.py and injected by
+     custom_body.html. Deliberately a blocking <script> in the head rather than
+     inline or deferred: the sidebar is above the fold, so the map has to exist
+     before the injector runs (and before first paint) or the icons pop in late
+     and shove every label sideways. One file, fetched and HTTP-cached once,
+     instead of ~35KB repeated in every rendered page. -->
+<script src="/assets/js/sidebar-icons.js"></script>
+
+<!-- Analytics -- production host only.
+
+     The tag is gated on the hostname because `make preview` serves the very
+     same rendered pages from localhost, and an ungated tag counts every dev
+     session as a real visit. The check is deliberately at run time rather than
+     build time: CI publishes the identical `_site/` output that gets built
+     locally, so a build-time flag would require the two builds to differ. One
+     artifact, correct in both places.
+
+     SCOPE -- this excludes *dev* traffic only. Browsing the live site from my
+     own phone or laptop still registers, since the hostname matches there.
+     Accepted deliberately: that reads as one returning user rather than as
+     inflated traffic, so the reports still answer "does anyone else read this".
+
+     A GTM container (GTM-5J63Z9M7) used to load alongside this. Its published
+     config -- readable at googletagmanager.com/gtm.js?id=GTM-5J63Z9M7 -- held
+     zero tags and zero triggers, so it shipped 116KB gzipped on every pageview
+     to run nothing. Removed. If tag-management without a redeploy is ever
+     wanted, paste the snippet back from the GTM console. -->
+<script>
+  (function () {
+    if (location.hostname !== 'betopark97.github.io') return;
+
+    // Google tag (gtag.js). `gtag` is assigned onto window rather than declared
+    // as a bare `function gtag()`: a function declaration nested inside a block
+    // has inconsistent scoping across engines, and GA's own code looks the
+    // helper up as a global. Called back as `window.gtag` for the same reason --
+    // the unqualified name only resolves because `window` happens to be the
+    // global object, which is true but not worth depending on.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-VL4M0BGJWE';
+    document.head.appendChild(tag);
+
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-VL4M0BGJWE');
+  })();
+</script>
+<link rel="icon" href="../../../assets/img/logos/logo.svg" type="image/svg+xml">
+</head>
+<body class="nav-sidebar floating nav-fixed quarto-light">
+<a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<header id="quarto-header" class="headroom fixed-top">
+<nav class="navbar navbar-expand-lg bg-light" data-bs-theme="light" aria-label="Site">
+  <div class="navbar-container container-fluid">
+    <div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../../"><span class="navbar-title">bp-pkm</span></a></div>
+    <div id="quarto-search" class="" title="Search"></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a href="../../../index.html" class="nav-link"><span class="menu-text">Home</span></a></li>
+    <li class="nav-item"><a href="../../../portfolio.html" class="nav-link"><span class="menu-text">Portfolio</span></a></li>
+    <li class="nav-item"><a href="../../../projects/projects.html" class="nav-link"><span class="menu-text">Projects</span></a></li>
+    <li class="nav-item"><a href="../../index.html" class="nav-link"><span class="menu-text">Notes</span></a></li>
+    <li class="nav-item"><a href="../../../blog/index.html" class="nav-link"><span class="menu-text">Blog</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <div class="container-fluid d-flex">
+    <button type="button" class="quarto-btn-toggle btn" role="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation">
+      <i class="bi bi-layout-text-sidebar-reverse"></i>
+    </button>
+    <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Apps Script</a></li><li class="breadcrumb-item"><a href="005-writes-from-the-page.html">Writes from the Page</a></li></ol></nav>
+    <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }"></a>
+  </div>
+</nav>
+</header>
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation sidebar-floating overflow-auto" aria-label="Section">
+
+      <div class="sidebar-tools-main">
+        <a href="../../index.html" title="Notes" aria-label="Notes" class="quarto-navigation-tool px-1"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i></a>
+      </div>
+      <div class="sidebar-menu-container">
+    <ul class="list-unstyled mt-1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">DevTools</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-kitty-terminal.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Kitty Terminal</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../002-vs-code.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Visual Studio Code</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../003-dbeaver.html" class="sidebar-item-text sidebar-link"><span class="menu-text">DBeaver</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../004-obsidian.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Obsidian</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../005-todoist.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Todoist</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-raycast.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Raycast</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../007-discord.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Discord</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../008-marimo.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Marimo</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-9-label">Quarto</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Quarto">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/001-project-config.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Project Config</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/002-format-and-dialect.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Format and Dialect</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/003-theming.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Theming</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/004-navigation.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Navigation</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/005-listings.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Listings</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/006-lua-filters.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Lua Filters</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/007-diagrams.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Diagrams</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/008-directory-metadata.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Directory Metadata</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../009-quarto/009-publishing.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Publishing</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-10-label">Apps Script</span></a>
+          <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true" aria-label="Toggle section: Apps Script">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="002-project-structure.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Project Structure</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="003-environments-and-deploys.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Environments and Deploys</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="004-sheets-as-a-database.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Sheets as a Database</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="005-writes-from-the-page.html" class="sidebar-item-text sidebar-link active"><span class="menu-text">Writes from the Page</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../011-herdr/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-11-label">herdr</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: herdr">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../011-herdr/001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../011-herdr/002-app-and-core.html" class="sidebar-item-text sidebar-link"><span class="menu-text">App and Core</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../011-herdr/003-customizing.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Customizing</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<nav id="TOC" role="doc-toc" class="toc-active" aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li>
+<a href="#the-three-failures" class="nav-link active" data-scroll-target="#the-three-failures">
+The Three Failures
+</a>
+</li>
+<li>
+<a href="#the-pattern" class="nav-link" data-scroll-target="#the-pattern">
+The Pattern
+</a>
+</li>
+<li>
+<a href="#allowed-not-allowed" class="nav-link" data-scroll-target="#allowed-not-allowed">
+Allowed / Not Allowed
+</a>
+</li>
+<li>
+<a href="#computing-the-optimistic-value" class="nav-link" data-scroll-target="#computing-the-optimistic-value">
+Computing the Optimistic Value
+</a>
+</li>
+<li>
+<a href="#checking-it" class="nav-link" data-scroll-target="#checking-it">
+Checking It
+</a>
+</li>
+</ul>
+</nav>
+</div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Apps Script</a></li><li class="breadcrumb-item"><a href="005-writes-from-the-page.html">Writes from the Page</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Writes from the Page</h1>
+</div>
+<div>
+<div class="description">
+Responsive Apps Script page writes that handle failures and out-of-order replies.
+</div>
+</div>
+<div class="quarto-title-meta">
+</div>
+
+</header>
+
+
+<p>A <code>google.script.run</code> call takes one to several seconds. A button that waits for it before changing feels broken; a button that changes at once but then trusts every answer flickers. This page is the pattern for any control that changes a value in the sheet: a toggle, a +/− stepper, a status button, Undo.</p>
+<section id="the-three-failures" class="section level2">
+<h2 class="anchored" data-anchor-id="the-three-failures">The Three Failures</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Symptom
+</th>
+<th>Cause
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The tap does nothing for a second, then the value changes
+</td>
+<td>the page waits for the server before showing the change
+</td>
+</tr>
+<tr class="even">
+<td>After quick taps the value flips back and forth, then settles
+</td>
+<td>every answer replaces the value when it arrives; the first answer is for a tap the user has already moved past
+</td>
+</tr>
+<tr class="odd">
+<td>The sheet ends on a different value than the page
+</td>
+<td>Apps Script runs calls <strong>in parallel</strong>, so the second tap’s write can land before the first’s
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The third one is silent data corruption, not a cosmetic flicker: tap on, off quickly, and the sheet can end on while the page says off. An Undo sent while its change is still saving hits the same race.</p>
+</section>
+<section id="the-pattern" class="section level2">
+<h2 class="anchored" data-anchor-id="the-pattern">The Pattern</h2>
+<ol type="1">
+<li><strong>Show the change at once</strong> (optimistic update).</li>
+<li><strong>Queue the saves</strong>: one at a time, in the order tapped.</li>
+<li><strong>Show only the last answer</strong> per row: count the saves still waiting, and apply an answer only when it is the last one.</li>
+<li><strong>On failure, put the row back</strong> and say so in a toast.</li>
+</ol>
+<div class="term" data-title="ts">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb1"><pre class="sourceCode numberSource ts"><code class="sourceCode ts"><span id="cb1-1"><a href="#cb1-1"></a><span class="hl-comment">// Module level, outside the component, so it survives re-renders.</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="hl-keyword">let</span> <span class="hl-variable">saving</span>: <span class="hl-type">Promise</span><span class="hl-operator">&lt;</span><span class="hl-type-builtin">unknown</span><span class="hl-operator">&gt;</span> <span class="hl-operator">=</span> <span class="hl-constructor">Promise</span><span class="hl-punctuation-delimiter">.</span><span class="hl-function-method">resolve</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">)</span></span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="hl-comment">// Saves still waiting on the server, per row.</span></span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="hl-keyword">const</span> <span class="hl-variable">pending</span>: <span class="hl-type">Record</span><span class="hl-operator">&lt;</span><span class="hl-type-builtin">string</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-type-builtin">number</span><span class="hl-operator">&gt;</span> <span class="hl-operator">=</span> <span class="hl-punctuation-bracket">{</span><span class="hl-punctuation-bracket">}</span></span>
+<span id="cb1-5"><a href="#cb1-5"></a></span>
+<span id="cb1-6"><a href="#cb1-6"></a><span class="hl-keyword">const</span> <span class="hl-function">save</span> <span class="hl-operator">=</span> <span class="hl-punctuation-bracket">(</span><span class="hl-variable">before</span>: <span class="hl-type">Item</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-variable">next</span>: <span class="hl-type">Item</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-punctuation-bracket">{</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>  <span class="hl-function">put</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">next</span><span class="hl-punctuation-bracket">)</span> <span class="hl-comment">// 1. at once</span></span>
+<span id="cb1-8"><a href="#cb1-8"></a>  <span class="hl-variable">pending</span><span class="hl-punctuation-bracket">[</span><span class="hl-variable">before</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span><span class="hl-punctuation-bracket">]</span> <span class="hl-operator">=</span> <span class="hl-punctuation-bracket">(</span><span class="hl-variable">pending</span><span class="hl-punctuation-bracket">[</span><span class="hl-variable">before</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span><span class="hl-punctuation-bracket">]</span> <span class="hl-operator">??</span> <span class="hl-number">0</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">+</span> <span class="hl-number">1</span></span>
+<span id="cb1-9"><a href="#cb1-9"></a>  <span class="hl-comment">// 2. One save at a time, in order: Apps Script runs calls in parallel.</span></span>
+<span id="cb1-10"><a href="#cb1-10"></a>  <span class="hl-comment">// 3. Only the last answer is shown: an earlier one would put back a value</span></span>
+<span id="cb1-11"><a href="#cb1-11"></a>  <span class="hl-comment">//    the page has since moved past.</span></span>
+<span id="cb1-12"><a href="#cb1-12"></a>  <span class="hl-variable">saving</span> <span class="hl-operator">=</span> <span class="hl-variable">saving</span><span class="hl-punctuation-delimiter">.</span><span class="hl-function-method">then</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13"></a>    <span class="hl-function">call</span><span class="hl-punctuation-bracket">(</span><span class="hl-string">&#39;setItemActive&#39;</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-variable">before</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-variable">next</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">active</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-delimiter">.</span><span class="hl-function-method">then</span><span class="hl-punctuation-bracket">(</span></span>
+<span id="cb1-14"><a href="#cb1-14"></a>      <span class="hl-punctuation-bracket">(</span><span class="hl-variable">row</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-punctuation-bracket">{</span></span>
+<span id="cb1-15"><a href="#cb1-15"></a>        <span class="hl-keyword">if</span> <span class="hl-punctuation-bracket">(</span><span class="hl-operator">--</span><span class="hl-variable">pending</span><span class="hl-punctuation-bracket">[</span><span class="hl-variable">before</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span><span class="hl-punctuation-bracket">]</span> <span class="hl-operator">===</span> <span class="hl-number">0</span><span class="hl-punctuation-bracket">)</span> <span class="hl-function">put</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">row</span><span class="hl-punctuation-bracket">)</span></span>
+<span id="cb1-16"><a href="#cb1-16"></a>      <span class="hl-punctuation-bracket">}</span><span class="hl-punctuation-delimiter">,</span></span>
+<span id="cb1-17"><a href="#cb1-17"></a>      <span class="hl-punctuation-bracket">(</span><span class="hl-variable">e</span>: <span class="hl-type">Error</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-punctuation-bracket">{</span></span>
+<span id="cb1-18"><a href="#cb1-18"></a>        <span class="hl-variable">pending</span><span class="hl-punctuation-bracket">[</span><span class="hl-variable">before</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span><span class="hl-punctuation-bracket">]</span><span class="hl-operator">--</span></span>
+<span id="cb1-19"><a href="#cb1-19"></a>        <span class="hl-function">put</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">before</span><span class="hl-punctuation-bracket">)</span> <span class="hl-comment">// 4.</span></span>
+<span id="cb1-20"><a href="#cb1-20"></a>        <span class="hl-function">say</span><span class="hl-punctuation-bracket">(</span><span class="hl-string">`Not saved: </span><span class="hl-punctuation-special">${</span><span class="hl-variable">e</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">message</span><span class="hl-punctuation-special">}</span><span class="hl-string">`</span><span class="hl-punctuation-bracket">)</span></span>
+<span id="cb1-21"><a href="#cb1-21"></a>      <span class="hl-punctuation-bracket">}</span><span class="hl-punctuation-delimiter">,</span></span>
+<span id="cb1-22"><a href="#cb1-22"></a>    <span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-delimiter">,</span></span>
+<span id="cb1-23"><a href="#cb1-23"></a>  <span class="hl-punctuation-bracket">)</span></span>
+<span id="cb1-24"><a href="#cb1-24"></a><span class="hl-punctuation-bracket">}</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p><code>put</code> replaces one row in React state by id:</p>
+<div class="term" data-title="ts">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb2"><pre class="sourceCode numberSource ts"><code class="sourceCode ts"><span id="cb2-1"><a href="#cb2-1"></a><span class="hl-keyword">const</span> <span class="hl-function">put</span> <span class="hl-operator">=</span> <span class="hl-punctuation-bracket">(</span><span class="hl-variable">next</span>: <span class="hl-type">Item</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-function">setItems</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">all</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-variable">all</span><span class="hl-punctuation-delimiter">.</span><span class="hl-function-method">map</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">x</span><span class="hl-punctuation-bracket">)</span> <span class="hl-operator">=&gt;</span> <span class="hl-punctuation-bracket">(</span><span class="hl-variable">x</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span> <span class="hl-operator">===</span> <span class="hl-variable">next</span><span class="hl-punctuation-delimiter">.</span><span class="hl-property">id</span> ? <span class="hl-variable">next</span> : <span class="hl-variable">x</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-bracket">)</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<ul>
+<li>Always use the functional <code>setItems((all) =&gt; …)</code> form: the answer arrives after other taps have changed the list.</li>
+<li>The chain must never reject, or every later save is skipped. Both handlers above return normally, so it never does.</li>
+<li>One <code>saving</code> chain for the whole app is fine; the saves are small. A chain per table also works.</li>
+</ul>
+</section>
+<section id="allowed-not-allowed" class="section level2">
+<h2 class="anchored" data-anchor-id="allowed-not-allowed">Allowed / Not Allowed</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Allowed
+</th>
+<th>Not Allowed
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Changing the value in state before the call
+</td>
+<td><code>await call(...)</code> and then changing the value
+</td>
+</tr>
+<tr class="even">
+<td>Applying an answer only when <code>pending[id]</code> drops to 0
+</td>
+<td><code>.then(put)</code> straight on every answer
+</td>
+</tr>
+<tr class="odd">
+<td>Queuing saves on one promise chain
+</td>
+<td>Firing <code>call()</code> per tap and letting them race
+</td>
+</tr>
+<tr class="even">
+<td>Sending the change (<code>{ active: true }</code>) and letting the server stamp derived fields
+</td>
+<td>Sending the whole row, which overwrites columns another save just wrote
+</td>
+</tr>
+<tr class="odd">
+<td>An Undo that goes through the same <code>save</code>
+</td>
+<td>An Undo with its own call path, outside the queue
+</td>
+</tr>
+<tr class="even">
+<td>A toast for the change, and “Not saved: …” on failure
+</td>
+<td>Silently putting the value back
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="computing-the-optimistic-value" class="section level2">
+<h2 class="anchored" data-anchor-id="computing-the-optimistic-value">Computing the Optimistic Value</h2>
+<p>When the change is more than a flip — a status that stamps <code>last_touched</code>, a step that moves a progress date — the page and the server both apply the same rule. Keep it in one pure function on the page, tested, and mirror it in the server function with a comment naming the other, so a change to one is a change to both:</p>
+<div class="term" data-title="ts">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb3"><pre class="sourceCode numberSource ts"><code class="sourceCode ts"><span id="cb3-1"><a href="#cb3-1"></a><span class="hl-function">replace</span><span class="hl-punctuation-bracket">(</span><span class="hl-function">applyChange</span><span class="hl-punctuation-bracket">(</span><span class="hl-variable">before</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-variable">change</span><span class="hl-punctuation-delimiter">,</span> <span class="hl-keyword">new</span> <span class="hl-constructor">Date</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-delimiter">.</span><span class="hl-function-method">toISOString</span><span class="hl-punctuation-bracket">(</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-bracket">)</span><span class="hl-punctuation-bracket">)</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>The server’s answer is still the source of truth: rule 3 replaces the optimistic row with what was actually written.</p>
+</section>
+<section id="checking-it" class="section level2">
+<h2 class="anchored" data-anchor-id="checking-it">Checking It</h2>
+<p>The stubs that <code>npm run dev</code> uses answer at once, so this bug never shows locally. Check on <code>/dev</code>:</p>
+<ol type="1">
+<li>Tap the control three times quickly.</li>
+<li>The value must move with each tap and then stay put — no flip back.</li>
+<li>Read the cell in the dev spreadsheet: it must match the page.</li>
+<li>Put the value back.</li>
+</ol>
+<hr />
+<p><span class="note-modified">Last modified: 2026-12-04</span></p>
+</section>
+
+</main>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+    <a href="004-sheets-as-a-database.html" class="pagination-link" aria-label="Sheets as a Database">
+      <i class="bi bi-arrow-left-short"></i>
+      <span class="nav-page-text">Sheets as a Database</span>
+    </a>
+  </div>
+  <div class="nav-page nav-page-next">
+    <a href="../011-herdr/index.html" class="pagination-link" aria-label="herdr">
+      <span class="nav-page-text">herdr</span>
+      <i class="bi bi-arrow-right-short"></i>
+    </a>
+  </div>
+</nav>
+</div>
+<!-- Cmd/Ctrl + Shift + F to open Quarto search -->
+<script>
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'F' || e.key === 'f')) {
+      var btn = document.querySelector('#quarto-search .aa-DetachedSearchButton')
+             || document.querySelector('#quarto-search button')
+             || document.querySelector('#quarto-search');
+      if (btn) {
+        e.preventDefault();
+        btn.click();
+      }
+    }
+  });
+</script>
+
+<!-- Content-tab switcher for .doc-tabs blocks (assets/filters/obsidian-tabs.lua) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.doc-tabs').forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('.doc-tabs__tab'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.doc-tabs__panel'));
+      function activate(i) {
+        tabs.forEach(function (t, j) {
+          var on = j === i;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].classList.toggle('is-active', on);
+          panels[j].hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { activate(i); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var n = (i + d + tabs.length) % tabs.length;
+          tabs[n].focus();
+          activate(n);
+        });
+      });
+    });
+  });
+</script>
+
+<!-- Sidebar item icons. The map (URL path segment -> inline SVG markup) lives
+     in assets/js/sidebar-icons.js, regenerated by scripts/sync_notes.py from
+     each item's `icon:` frontmatter (subsection folders via their index.md,
+     leaf notes via their own) with the artwork baked in; the injector below is
+     static. Quarto's auto-sidebar has no per-item template hook, so we inject
+     the SVG into each matching item. Matching is by path segment (present in
+     the href both before and after Quarto's on-load href rewrite); when
+     several keys match one href — e.g. a note nested in an iconed subsection —
+     the longest (most specific) key wins.
+
+     Timing matters here: the map is loaded by a blocking <script> in the head
+     and this injector runs synchronously (the sidebar markup precedes it in
+     the document), so the icons are in place before the first paint. The
+     previous <iconify-icon> version resolved its artwork over the network
+     ~400ms after insertion, which shifted every iconed label sideways once it
+     landed. -->
+<script>
+  (function () {
+    var MAP = window.__SIDEBAR_ICONS__ || {};
+    var SVGS = window.__ICON_SVGS__ || {};
+    // Gallery cards (assets/filters/listing-cards.lua) name their icon in
+    // data-icon and are filled from the same baked artwork, for the same
+    // reason: the cards are the whole content of notes/index.md, so a late
+    // icon is the most visible thing on the page.
+    function injectCards() {
+      document.querySelectorAll('.gallery-card-icon[data-icon]').forEach(function (slot) {
+        var svg = SVGS[slot.getAttribute('data-icon')];
+        if (svg && !slot.firstChild) slot.innerHTML = svg;
+      });
+    }
+    function inject() {
+      var links = document.querySelectorAll(
+        '.sidebar-menu-container .sidebar-item-container > .sidebar-link'
+      );
+      links.forEach(function (link) {
+        // Resolved path, not the attribute: q2 writes short relative hrefs
+        // (`001-rbac.html`, `../index.html`) that carry no folder segment.
+        var href = link.pathname || '';
+        var li = link.closest('li');
+        var isSection = !!(li && li.classList.contains('sidebar-item-section'));
+        // A folder key (trailing slash) is the icon for a subsection and must
+        // land ONLY on that subsection's collapsible header row — its slash-
+        // terminated segment is also a substring of every child note's href,
+        // so without this gate the folder icon would leak onto every file in
+        // it. A leaf key (no trailing slash) is a single note's own icon and
+        // must land ONLY on a plain (non-section) row. The one exception is a
+        // folder holding nothing but its index.md: Quarto draws it as a plain
+        // row linking to the folder itself, so its folder key applies there.
+        var best = null;
+        for (var seg in MAP) {
+          var isFolderKey = seg.charAt(seg.length - 1) === '/';
+          var isOwnFolder = isFolderKey && !isSection &&
+            /\/(index\.html)?$/.test(href) && href.replace(/index\.html$/, '').slice(-seg.length) === seg;
+          if (isFolderKey !== isSection && !isOwnFolder) continue;
+          if (href.indexOf(seg) !== -1 && (best === null || seg.length > best.length)) {
+            best = seg;
+          }
+        }
+        if (best === null) return;
+        var svg = SVGS[MAP[best]];
+        var menu = link.querySelector('.menu-text');
+        if (svg && menu && !menu.querySelector('svg.sidebar-section-icon')) {
+          menu.insertAdjacentHTML('afterbegin', svg);
+          menu.firstElementChild.setAttribute('class', 'sidebar-section-icon');
+        }
+      });
+    }
+    inject();
+    injectCards();
+  })();
+</script>
+
+<!-- Mark the navbar item for the current site section. q2 marks one active
+     only when the page's sidebar links it, and the notes sidebars leave out
+     notes/index.md on purpose (so the gallery renders full-width), so "Notes"
+     never lit up. Longest folder prefix of the item's href wins; root-level
+     items (Home, Portfolio) are left to q2's exact-page match. -->
+<script>
+  (function () {
+    var here = location.pathname, best = null, bestDir = '';
+    document.querySelectorAll('.navbar-nav a.nav-link[href]').forEach(function (a) {
+      if (a.host !== location.host) return;
+      var dir = a.pathname.replace(/[^/]*$/, '');
+      if (dir !== '/' && here.indexOf(dir) === 0 && dir.length > bestDir.length) {
+        best = a; bestDir = dir;
+      }
+    });
+    if (best) { best.classList.add('active'); best.setAttribute('aria-current', 'page'); }
+  })();
+</script>
+
+<!-- Fill <span class="time-since" data-start="YYYY-MM" [data-end="YYYY-MM"]> with "(Xy Ymo)" -->
+<script>
+  (function () {
+    function parseYM(s) {
+      if (!s) return null;
+      var parts = s.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, 1);
+    }
+    function fmt(years, months) {
+      if (years === 0 && months === 0) return '(<1mo)';
+      if (years === 0) return '(' + months + 'mo)';
+      if (months === 0) return '(' + years + 'y)';
+      return '(' + years + 'y ' + months + 'mo)';
+    }
+    document.querySelectorAll('.time-since').forEach(function (el) {
+      var start = parseYM(el.dataset.start);
+      if (!start) return;
+      var end = parseYM(el.dataset.end) || new Date();
+      var months = (end.getFullYear() - start.getFullYear()) * 12
+                 + (end.getMonth() - start.getMonth());
+      if (months < 0) months = 0;
+      el.textContent = fmt(Math.floor(months / 12), months % 12);
+    });
+  })();
+</script>
+
+<!-- Blog post reading time: reading-time.lua emits it first in the body,
+     because q2 rejects extra text in `date`. Move it into the date line, where
+     blog.scss draws "2026-06-27 · 7 min read" as one byline. -->
+<script>
+  (function () {
+    var rt = document.querySelector('main.content > .reading-time');
+    var date = document.querySelector('#title-block-header p.date');
+    if (!rt || !date) return;
+    var span = document.createElement('span');
+    span.className = 'reading-time';
+    span.textContent = rt.textContent.trim();
+    date.append(' ', span);
+    rt.remove();
+  })();
+</script>
+<!-- quarto-anchor-sections -->
+<script>
+window.document.addEventListener("DOMContentLoaded", function (event) {
+const anchorJS = new window.AnchorJS();
+anchorJS.options = {
+placement: 'right',
+icon: '\ue9cb'
+};
+anchorJS.add('.anchored');
+});
+</script>
+<footer class="footer">
+  <div class="container-fluid">
+    <div class="nav-footer">
+    <div class="nav-footer-left">Copyright 2024, Roberto Park</div>
+    <div class="nav-footer-center"></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+        <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

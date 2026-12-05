@@ -1,123 +1,233 @@
 # Roberto Park
 
-## Pages
+## Projects
 
-- [My Projects](https://betopark97.github.io/projects/projects.llms.md)
-- [Roberto Park](https://betopark97.github.io/portfolio.llms.md)
-- [Homelab](https://betopark97.github.io/notes/010-homelab/index.llms.md)
-- [Software Requirements](https://betopark97.github.io/notes/010-homelab/003-software-requirements.llms.md)
-- [Preface](https://betopark97.github.io/notes/010-homelab/001-preface.llms.md)
-- [Quarto](https://betopark97.github.io/notes/009-devtools/009-quarto/index.llms.md)
-- [Directory Metadata](https://betopark97.github.io/notes/009-devtools/009-quarto/008-directory-metadata.llms.md)
-- [Listings](https://betopark97.github.io/notes/009-devtools/009-quarto/005-listings.llms.md)
-- [Theming](https://betopark97.github.io/notes/009-devtools/009-quarto/003-theming.llms.md)
-- [Project Config](https://betopark97.github.io/notes/009-devtools/009-quarto/001-project-config.llms.md)
-- [Discord](https://betopark97.github.io/notes/009-devtools/007-discord.llms.md)
-- [Todoist](https://betopark97.github.io/notes/009-devtools/005-todoist.llms.md)
-- [DBeaver](https://betopark97.github.io/notes/009-devtools/003-dbeaver.llms.md)
-- [Kitty Terminal](https://betopark97.github.io/notes/009-devtools/001-kitty-terminal.llms.md)
-- [Networking](https://betopark97.github.io/notes/008-domain-knowledge/004-networking/index.llms.md)
-- [Ads](https://betopark97.github.io/notes/008-domain-knowledge/003-ads.llms.md)
-- [SCM](https://betopark97.github.io/notes/008-domain-knowledge/001-scm/index.llms.md)
-- [Costs](https://betopark97.github.io/notes/008-domain-knowledge/001-scm/003-costs.llms.md)
-- [Definition](https://betopark97.github.io/notes/008-domain-knowledge/001-scm/001-definition.llms.md)
-- [AI Harness](https://betopark97.github.io/notes/007-ai-engineering/001-ai-harness/index.llms.md)
-- [Machine Learning](https://betopark97.github.io/notes/006-machine-learning/index.llms.md)
-- [Business Intelligence](https://betopark97.github.io/notes/005-business-intelligence/index.llms.md)
-- [Frontend](https://betopark97.github.io/notes/005-business-intelligence/005-frontend/index.llms.md)
-- [Visualization](https://betopark97.github.io/notes/005-business-intelligence/003-visualization.llms.md)
-- [Intro](https://betopark97.github.io/notes/005-business-intelligence/001-intro.llms.md)
-- [Polars](https://betopark97.github.io/notes/004-data-analysis/005-polars/index.llms.md)
-- [Google Analytics](https://betopark97.github.io/notes/004-data-analysis/004-google-analytics/index.llms.md)
-- [Excluding Your Own Traffic](https://betopark97.github.io/notes/004-data-analysis/004-google-analytics/002-excluding-your-own-traffic.llms.md)
-- [Data Engineering](https://betopark97.github.io/notes/003-data-engineering/index.llms.md)
-- [PostgreSQL](https://betopark97.github.io/notes/003-data-engineering/009-postgresql/index.llms.md)
-- [Prefect](https://betopark97.github.io/notes/003-data-engineering/008-prefect/index.llms.md)
-- [Setup](https://betopark97.github.io/notes/003-data-engineering/007-ducklake/001-setup.llms.md)
-- [Directory Structure](https://betopark97.github.io/notes/003-data-engineering/006-fastapi/002-directory-structure.llms.md)
-- [dbt](https://betopark97.github.io/notes/003-data-engineering/005-dbt/index.llms.md)
-- [CI/CD](https://betopark97.github.io/notes/003-data-engineering/005-dbt/014-ci-cd.llms.md)
-- [Workflow](https://betopark97.github.io/notes/003-data-engineering/005-dbt/012-workflow.llms.md)
-- [Tests](https://betopark97.github.io/notes/003-data-engineering/005-dbt/010-tests.llms.md)
-- [Marts](https://betopark97.github.io/notes/003-data-engineering/005-dbt/008-marts.llms.md)
-- [Staging](https://betopark97.github.io/notes/003-data-engineering/005-dbt/006-staging.llms.md)
-- [Styling](https://betopark97.github.io/notes/003-data-engineering/005-dbt/004-styling.llms.md)
-- [Project Structure](https://betopark97.github.io/notes/003-data-engineering/005-dbt/002-project-structure.llms.md)
-- [dlt](https://betopark97.github.io/notes/003-data-engineering/004-dlt/index.llms.md)
-- [Workflow](https://betopark97.github.io/notes/003-data-engineering/004-dlt/005-workflow.llms.md)
-- [Normalization](https://betopark97.github.io/notes/003-data-engineering/004-dlt/003-normalization.llms.md)
-- [Setup](https://betopark97.github.io/notes/003-data-engineering/004-dlt/001-setup.llms.md)
-- [AI & ML](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/005-ai-ml.llms.md)
-- [Create Snippets](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/003-create-snippets.llms.md)
-- [Data Modeling](https://betopark97.github.io/notes/003-data-engineering/002-data-modeling/index.llms.md)
-- [Introduction](https://betopark97.github.io/notes/003-data-engineering/002-data-modeling/001-intro.llms.md)
-- [DevOps](https://betopark97.github.io/notes/002-devops/index.llms.md)
-- [Project Init](https://betopark97.github.io/notes/002-devops/002-project-init/index.llms.md)
-- [Git & GitHub](https://betopark97.github.io/notes/002-devops/001-git-github/index.llms.md)
-- [Conventions](https://betopark97.github.io/notes/002-devops/001-git-github/005-conventions.llms.md)
-- [Setup](https://betopark97.github.io/notes/002-devops/001-git-github/001-setup.llms.md)
-- [herdr](https://betopark97.github.io/notes/001-terminal/005-herdr.llms.md)
-- [Homebrew](https://betopark97.github.io/notes/001-terminal/002-homebrew.llms.md)
-- [Roberto Park](https://betopark97.github.io/index.llms.md)
-- [Diagrams](https://betopark97.github.io/notes/009-devtools/009-quarto/007-diagrams.llms.md)
-- [Merge Strategies](https://betopark97.github.io/notes/002-devops/001-git-github/003-merge-strategies.llms.md)
-- [Chezmoi](https://betopark97.github.io/notes/001-terminal/004-chezmoi.llms.md)
-- [Workflow](https://betopark97.github.io/notes/002-devops/001-git-github/002-workflow.llms.md)
-- [RBAC](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/001-rbac.llms.md)
-- [Blog](https://betopark97.github.io/blog/index.llms.md)
-- [Personal Knowledge Management](https://betopark97.github.io/blog/posts/personal-knowledge-management.llms.md)
-- [zsh](https://betopark97.github.io/notes/001-terminal/001-zsh.llms.md)
-- [uv](https://betopark97.github.io/notes/001-terminal/003-uv.llms.md)
-- [Terminal](https://betopark97.github.io/notes/001-terminal/index.llms.md)
-- [CI/CD](https://betopark97.github.io/notes/002-devops/001-git-github/004-ci-cd.llms.md)
-- [Multiple Accounts](https://betopark97.github.io/notes/002-devops/001-git-github/006-multiple-accounts.llms.md)
-- [Setup](https://betopark97.github.io/notes/002-devops/002-project-init/001-setup.llms.md)
-- [Observability & Monitoring](https://betopark97.github.io/notes/002-devops/003-observability-monitoring/index.llms.md)
-- [Data Architecture](https://betopark97.github.io/notes/003-data-engineering/001-data-architecture/index.llms.md)
-- [Types of Mart Tables](https://betopark97.github.io/notes/003-data-engineering/002-data-modeling/002-types-of-mart-tables.llms.md)
-- [Authentication](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/002-authentication.llms.md)
-- [Native Platform Services](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/004-native-platform-services.llms.md)
-- [Snowflake](https://betopark97.github.io/notes/003-data-engineering/003-snowflake/index.llms.md)
-- [Conventions](https://betopark97.github.io/notes/003-data-engineering/004-dlt/002-conventions.llms.md)
-- [Sources](https://betopark97.github.io/notes/003-data-engineering/004-dlt/004-sources.llms.md)
-- [REST APIs](https://betopark97.github.io/notes/003-data-engineering/004-dlt/006-rest-apis.llms.md)
-- [Setup](https://betopark97.github.io/notes/003-data-engineering/005-dbt/001-setup.llms.md)
-- [Naming](https://betopark97.github.io/notes/003-data-engineering/005-dbt/003-naming.llms.md)
-- [Layers](https://betopark97.github.io/notes/003-data-engineering/005-dbt/005-layers.llms.md)
-- [Intermediate](https://betopark97.github.io/notes/003-data-engineering/005-dbt/007-intermediate.llms.md)
-- [Materializations & Build Time](https://betopark97.github.io/notes/003-data-engineering/005-dbt/009-materializations.llms.md)
-- [Documentation](https://betopark97.github.io/notes/003-data-engineering/005-dbt/011-documentation.llms.md)
-- [Node Selection](https://betopark97.github.io/notes/003-data-engineering/005-dbt/013-node-selection.llms.md)
-- [Orchestration](https://betopark97.github.io/notes/003-data-engineering/005-dbt/015-orchestration.llms.md)
-- [Setup](https://betopark97.github.io/notes/003-data-engineering/006-fastapi/001-setup.llms.md)
-- [FastAPI](https://betopark97.github.io/notes/003-data-engineering/006-fastapi/index.llms.md)
-- [DuckLake](https://betopark97.github.io/notes/003-data-engineering/007-ducklake/index.llms.md)
-- [Setup](https://betopark97.github.io/notes/003-data-engineering/009-postgresql/001-setup.llms.md)
-- [Dagster](https://betopark97.github.io/notes/003-data-engineering/010-dagster/index.llms.md)
-- [Installation](https://betopark97.github.io/notes/004-data-analysis/004-google-analytics/001-installation.llms.md)
-- [Auditing a Container](https://betopark97.github.io/notes/004-data-analysis/004-google-analytics/003-auditing-a-container.llms.md)
-- [Porting from pandas](https://betopark97.github.io/notes/004-data-analysis/005-polars/001-porting-from-pandas.llms.md)
-- [Data Analysis](https://betopark97.github.io/notes/004-data-analysis/index.llms.md)
-- [UI / UX](https://betopark97.github.io/notes/005-business-intelligence/002-ui-ux.llms.md)
-- [Streamlit](https://betopark97.github.io/notes/005-business-intelligence/004-streamlit.llms.md)
-- [Performance](https://betopark97.github.io/notes/005-business-intelligence/006-performance.llms.md)
-- [MLflow](https://betopark97.github.io/notes/006-machine-learning/001-mlflow.llms.md)
-- [Setup](https://betopark97.github.io/notes/007-ai-engineering/001-ai-harness/001-setup.llms.md)
-- [AI Engineering](https://betopark97.github.io/notes/007-ai-engineering/index.llms.md)
-- [SCOR DS](https://betopark97.github.io/notes/008-domain-knowledge/001-scm/002-scor-ds.llms.md)
-- [Systems](https://betopark97.github.io/notes/008-domain-knowledge/001-scm/004-systems.llms.md)
-- [Accounting](https://betopark97.github.io/notes/008-domain-knowledge/002-accounting.llms.md)
-- [HTTP to HTTPS](https://betopark97.github.io/notes/008-domain-knowledge/004-networking/001-http-to-https.llms.md)
-- [Domain Knowledge](https://betopark97.github.io/notes/008-domain-knowledge/index.llms.md)
-- [Visual Studio Code](https://betopark97.github.io/notes/009-devtools/002-vs-code.llms.md)
-- [Obsidian](https://betopark97.github.io/notes/009-devtools/004-obsidian.llms.md)
-- [Raycast](https://betopark97.github.io/notes/009-devtools/006-raycast.llms.md)
-- [Marimo](https://betopark97.github.io/notes/009-devtools/008-marimo.llms.md)
-- [Format and Dialect](https://betopark97.github.io/notes/009-devtools/009-quarto/002-format-and-dialect.llms.md)
-- [Navigation](https://betopark97.github.io/notes/009-devtools/009-quarto/004-navigation.llms.md)
-- [Lua Filters](https://betopark97.github.io/notes/009-devtools/009-quarto/006-lua-filters.llms.md)
-- [Publishing](https://betopark97.github.io/notes/009-devtools/009-quarto/009-publishing.llms.md)
-- [DevTools](https://betopark97.github.io/notes/009-devtools/index.llms.md)
-- [Hardware Requirements](https://betopark97.github.io/notes/010-homelab/002-hardware-requirements.llms.md)
-- [Setup](https://betopark97.github.io/notes/010-homelab/004-setup.llms.md)
-- [Notes](https://betopark97.github.io/notes/index.llms.md)
+- [My Projects](projects/projects.md)
+- [My Quarto Presentation](projects/charon-analysis/final_deliverable.md)
+
+## Blog
+
+- [Blog](blog/index.md)
+
+## Terminal
+
+- [Terminal](notes/001-terminal/index.md): The local shell environment: zsh, packages, Python tooling and dotfiles.
+- [zsh](notes/001-terminal/001-zsh.md): zsh startup files for environment variables, PATH, aliases, and prompt settings on macOS.
+- [Homebrew](notes/001-terminal/002-homebrew/index.md): Installing and upgrading command-line tools and Mac apps, and how macOS treats what Homebrew downloads.
+- [Concepts](notes/001-terminal/002-homebrew/001-concepts.md): Homebrew formulae, casks, taps, and where each type of package is installed.
+- [Setup](notes/001-terminal/002-homebrew/002-setup.md): Homebrew installation and verification on a new Mac.
+- [Everyday Commands](notes/001-terminal/002-homebrew/003-everyday-commands.md): Everyday Homebrew commands for listing, installing, updating, and upgrading packages.
+- [Brewfile](notes/001-terminal/002-homebrew/004-brewfile.md): Backing up installed Homebrew packages in a Brewfile and restoring them on another Mac.
+- [Gatekeeper and Quarantine](notes/001-terminal/002-homebrew/005-gatekeeper-and-quarantine.md): How macOS Gatekeeper and quarantine affect Homebrew casks after installation or upgrade.
+- [uv](notes/001-terminal/003-uv.md): Starting a Python project with uv and managing its environment and dependencies.
+- [Chezmoi](notes/001-terminal/004-chezmoi.md): Tracking and syncing dotfiles with chezmoi while preserving local changes.
+
+## DevOps
+
+- [DevOps](notes/002-devops/index.md): Shipping code reliably: version control, project setup, cloud credentials and monitoring.
+- [Git & GitHub](notes/002-devops/001-git-github/index.md): Version control with Git, and the pull-request flow GitHub builds on it.
+- [Setup](notes/002-devops/001-git-github/001-setup.md): Git setup on a new machine, including SSH authentication and a GitHub connection check.
+- [Workflow](notes/002-devops/001-git-github/002-workflow.md): GitHub Flow from a new branch through a reviewed and merged pull request.
+- [Merge Strategies](notes/002-devops/001-git-github/003-merge-strategies.md): Git and GitHub merge strategies, their effects on commit history, and why local branches diverge.
+- [CI/CD](notes/002-devops/001-git-github/004-ci-cd.md): Automated checks and delivery after changes land on GitHub.
+- [Conventions](notes/002-devops/001-git-github/005-conventions.md): Branch naming conventions that make the purpose of a Git change clear.
+- [Multiple Accounts](notes/002-devops/001-git-github/006-multiple-accounts.md): Separate SSH keys and commit identities for multiple GitHub accounts on one machine.
+- [Agent Identity](notes/002-devops/001-git-github/007-agent-identity.md): A scoped GitHub App identity for pushing an agent’s branches and opening draft pull requests.
+- [Project Init](notes/002-devops/002-project-init/index.md): Starting a new repository: naming, layout, dev packages and pre-commit hooks.
+- [Setup](notes/002-devops/002-project-init/001-setup.md): Starting a repository locally with uv or from GitHub, and setting up the initial development tools.
+- [Observability & Monitoring](notes/002-devops/003-observability-monitoring/index.md): Logs, metrics and traces: seeing what a system did and how healthy it is.
+- [Testing and Release Verification](notes/002-devops/005-testing-and-release-verification/index.md): Choose tests, collect release evidence, and prove recovery without depending on a specific tool.
+- [Test Types](notes/002-devops/005-testing-and-release-verification/001-test-types.md): Test types and the role each plays in verifying a change.
+- [Test Design](notes/002-devops/005-testing-and-release-verification/002-test-design.md): Test design that ties a specific behavior to evidence that it works.
+- [Quality Assurance & Acceptance](notes/002-devops/005-testing-and-release-verification/003-quality-assurance-and-acceptance.md): The roles of quality assurance and user acceptance in deciding whether a change is ready.
+- [CI/CD](notes/002-devops/005-testing-and-release-verification/004-ci-cd.md): The checks and release gates that belong in a CI/CD pipeline.
+- [Release Verification](notes/002-devops/005-testing-and-release-verification/005-release-verification.md): Evidence to collect before and after a release to confirm it works as intended.
+- [Backup, Restore & Rollback](notes/002-devops/005-testing-and-release-verification/006-backup-restore-and-rollback.md): Verification of restore and rollback procedures before relying on them in a release.
+- [Application Environments](notes/002-devops/006-application-environments/index.md): Separate development, CI test, and production environments when building and releasing an application.
+- [Environment Roles](notes/002-devops/006-application-environments/001-environment-roles.md): Define what development, CI test, and production are for and how long each should live.
+- [Resource Isolation](notes/002-devops/006-application-environments/002-resource-isolation.md): Keep service instances, writable state, credentials, and routes separate across environments and projects.
+- [Testing Boundaries](notes/002-devops/006-application-environments/003-testing-boundaries.md): Place repeatable checks in CI/CD, human acceptance in dev, and live verification after promotion.
+- [Release Promotion](notes/002-devops/006-application-environments/004-release-promotion.md): Gate production changes on dev acceptance and merged source, then verify the release without replacing production state.
+
+## Data Engineering
+
+- [Data Engineering](notes/003-data-engineering/index.md): Building data platforms: architecture, modeling, and the tools that load, transform and orchestrate data.
+- [Data Architecture](notes/003-data-engineering/001-data-architecture/index.md): The rough shape of a data platform, sketched before building and refined by iterating.
+- [Data Modeling](notes/003-data-engineering/002-data-modeling/index.md): Modeling a warehouse for analytics, centred on Kimball’s facts and dimensions.
+- [Introduction](notes/003-data-engineering/002-data-modeling/001-intro.md): An introduction to Data Vault, dimensional modeling, and normalized relational modeling.
+- [Types of Mart Tables](notes/003-data-engineering/002-data-modeling/002-types-of-mart-tables.md): Fact and dimension table types used in analytics marts.
+- [Snowflake](notes/003-data-engineering/003-snowflake/index.md): The Snowflake warehouse: roles, authentication, native services and AI.
+- [RBAC](notes/003-data-engineering/003-snowflake/001-rbac.md): Snowflake’s system, team, and automation roles and the grants that tie them together.
+- [Authentication](notes/003-data-engineering/003-snowflake/002-authentication.md): Snowflake key-pair authentication for automated pipelines and service accounts.
+- [Create Snippets](notes/003-data-engineering/003-snowflake/003-create-snippets.md): Snowflake SQL snippets for creating users, service email recipients, roles, and agents.
+- [Native Platform Services](notes/003-data-engineering/003-snowflake/004-native-platform-services.md): Native Snowflake services for integration, transformation, governance, and intelligence.
+- [AI & ML](notes/003-data-engineering/003-snowflake/005-ai-ml.md): An overview of Snowflake’s native AI and ML services and how they fit together.
+- [dlt](notes/003-data-engineering/004-dlt/index.md): Loading data from APIs and other sources into the warehouse with Python.
+- [Setup](notes/003-data-engineering/004-dlt/001-setup.md): Installing dlt and the dependencies needed for a destination.
+- [Conventions](notes/003-data-engineering/004-dlt/002-conventions.md): A dlt project layout for sources, pipelines, configuration, secrets, and environments.
+- [Normalization](notes/003-data-engineering/004-dlt/003-normalization.md): How dlt flattens nested objects, splits arrays into linked tables, and limits nesting.
+- [Sources](notes/003-data-engineering/004-dlt/004-sources.md): Connecting Google Sheets as a data source in dlt.
+- [Workflow](notes/003-data-engineering/004-dlt/005-workflow.md): dlt CLI commands for inspecting and running a pipeline with the intended settings.
+- [REST APIs](notes/003-data-engineering/004-dlt/006-rest-apis.md): REST API ingestion in dlt, including authentication and requests that depend on another endpoint.
+- [Naming](notes/003-data-engineering/004-dlt/007-naming.md): Naming conventions for dlt files, pipeline objects, runtime variables, and Make targets.
+- [Reload Windows](notes/003-data-engineering/004-dlt/008-reload-windows.md): Selecting dlt write dispositions and rolling reload windows to match the source.
+- [Errors and Retries](notes/003-data-engineering/004-dlt/009-errors-and-retries.md): Retry boundaries in dlt feeds and the failures that should stop a run.
+- [Feed Anatomy](notes/003-data-engineering/004-dlt/010-feed-anatomy.md): The structure of a dlt feed spec and how a pipeline resolves it into a load.
+- [dbt](notes/003-data-engineering/005-dbt/index.md): Transforming warehouse data in SQL with dbt Core: project layout, layers, tests and runs.
+- [Setup](notes/003-data-engineering/005-dbt/001-setup.md): Installing and verifying dbt Core, choosing an adapter, and adding useful packages.
+- [Project Structure](notes/003-data-engineering/005-dbt/002-project-structure.md): dbt project layout, configuration files, environment variables, and seeds.
+- [Naming](notes/003-data-engineering/005-dbt/003-naming.md): dbt naming conventions for directories, databases, models, metadata, and tests.
+- [Styling](notes/003-data-engineering/005-dbt/004-styling.md): SQL, Jinja, and YAML style conventions across dbt models.
+- [Layers](notes/003-data-engineering/005-dbt/005-layers.md): Responsibilities and boundaries of the staging, intermediate, and mart layers in dbt.
+- [Staging](notes/003-data-engineering/005-dbt/006-staging.md): Standardizing raw source fields in dbt staging without introducing business logic.
+- [Intermediate](notes/003-data-engineering/005-dbt/007-intermediate.md): Transformations, materializations, and checks in dbt’s intermediate layer.
+- [Marts](notes/003-data-engineering/005-dbt/008-marts.md): Business-facing facts and dimensions in dbt marts, with tests and contracts.
+- [Materializations & Build Time](notes/003-data-engineering/005-dbt/009-materializations.md): dbt materialization choices, incremental models, and ways to keep warehouse builds fast.
+- [Tests](notes/003-data-engineering/005-dbt/010-tests.md): Generic and singular dbt tests and where they belong in the workflow.
+- [Documentation](notes/003-data-engineering/005-dbt/011-documentation.md): What dbt documentation captures and how to generate and preview it.
+- [Workflow](notes/003-data-engineering/005-dbt/012-workflow.md): dbt command and flag conventions for local development and linting.
+- [Node Selection](notes/003-data-engineering/005-dbt/013-node-selection.md): Selecting and previewing dbt nodes with graph operators, saved selectors, state comparison, and defer.
+- [CI/CD](notes/003-data-engineering/005-dbt/014-ci-cd.md): Slim CI as an approach to checking dbt changes in pull requests.
+- [Orchestration](notes/003-data-engineering/005-dbt/015-orchestration.md): Scheduled dbt runs with Airflow or Prefect, including target and node selection.
+- [FastAPI](notes/003-data-engineering/006-fastapi/index.md): The backend that serves a data platform’s APIs.
+- [Setup](notes/003-data-engineering/006-fastapi/001-setup.md): Initial project setup for FastAPI.
+- [Directory Structure](notes/003-data-engineering/006-fastapi/002-directory-structure.md): FastAPI project layouts organized by technical layer or by domain.
+- [DuckLake](notes/003-data-engineering/007-ducklake/index.md): A lakehouse format that keeps its catalog in SQL instead of metadata files.
+- [Setup](notes/003-data-engineering/007-ducklake/001-setup.md): Initial setup for DuckLake.
+- [Prefect](notes/003-data-engineering/008-prefect/index.md): Orchestrating and monitoring Python data pipelines.
+- [Principles](notes/003-data-engineering/008-prefect/001-principles.md): The core monitoring responsibilities of a data pipeline, independent of the orchestration tool.
+- [Setup](notes/003-data-engineering/008-prefect/002-setup.md): A self-hosted Prefect server, database, and worker running in Docker Compose.
+- [Project Structure](notes/003-data-engineering/008-prefect/003-project-structure.md): A separate Prefect orchestration project alongside the pipelines it runs.
+- [Naming](notes/003-data-engineering/008-prefect/004-naming.md): Consistent names for feeds, deployments, and flows in Prefect.
+- [Deployments](notes/003-data-engineering/008-prefect/005-deployments.md): Declaring and registering Prefect deployments, chaining feeds, and limiting concurrency.
+- [Flow Defaults](notes/003-data-engineering/008-prefect/006-flow-defaults.md): Standard Prefect flow settings for timeouts, retries, alerts, and load checks.
+- [Notifications](notes/003-data-engineering/008-prefect/007-notifications.md): Prefect notification triggers and the run details a webhook message should include.
+- [Stale Feeds](notes/003-data-engineering/008-prefect/008-stale-feeds.md): Detecting stale feeds when a scheduled Prefect run never starts.
+- [Tests](notes/003-data-engineering/008-prefect/009-tests.md): Offline orchestration tests against a temporary Prefect API.
+- [Workflow](notes/003-data-engineering/008-prefect/010-workflow.md): Prefect commands for inspecting runs, registering deployments, and adding feeds.
+- [PostgreSQL](notes/003-data-engineering/009-postgresql/index.md): Running a PostgreSQL server on Ubuntu without sudo.
+- [Setup](notes/003-data-engineering/009-postgresql/001-setup.md): Initializing, starting, and connecting to PostgreSQL on Ubuntu without sudo.
+- [Dagster](notes/003-data-engineering/010-dagster/index.md): Orchestration built around data assets rather than tasks.
+
+## Data Analysis
+
+- [Data Analysis](notes/004-data-analysis/index.md): Exploring and interpreting data to find insights a decision can rest on.
+- [Google Analytics](notes/004-data-analysis/004-google-analytics/index.md): Event-based web analytics with GA4: installing it, and keeping your own visits out.
+- [Installation](notes/004-data-analysis/004-google-analytics/001-installation.md): Installing GA4 directly or through Google Tag Manager without counting pageviews twice.
+- [Excluding Your Own Traffic](notes/004-data-analysis/004-google-analytics/002-excluding-your-own-traffic.md): Filtering development and personal traffic from GA4 while retaining real visitor data.
+- [Auditing a Container](notes/004-data-analysis/004-google-analytics/003-auditing-a-container.md): Auditing the tags fired by a published Google Tag Manager container without console access.
+- [Polars](notes/004-data-analysis/005-polars/index.md): Columnar DataFrames with a lazy API, the default over pandas.
+- [Porting from pandas](notes/004-data-analysis/005-polars/001-porting-from-pandas.md): Porting pandas workflows to Polars while checking that the results still match.
+
+## Business Intelligence
+
+- [Business Intelligence](notes/005-business-intelligence/index.md): Dashboards and reporting: design, visualization and the apps that serve them.
+- [Intro](notes/005-business-intelligence/001-intro.md): The decisions a BI dashboard should support and the role of Streamlit in delivering it.
+- [UI / UX](notes/005-business-intelligence/002-ui-ux.md): Dashboard structure, navigation, and filters that make results easier to find and interpret.
+- [Visualization](notes/005-business-intelligence/003-visualization.md): Chart choices that answer stakeholder questions without cluttering a dashboard.
+- [Streamlit](notes/005-business-intelligence/004-streamlit.md): Multipage Streamlit dashboard structure, access checks, filters, and caching.
+- [Frontend](notes/005-business-intelligence/005-frontend/index.md): A map of the JavaScript ecosystem for someone coming from Python.
+- [Performance](notes/005-business-intelligence/006-performance.md): Diagnosing dashboard bottlenecks in query, transfer, and rendering time.
+
+## Machine Learning
+
+- [Machine Learning](notes/006-machine-learning/index.md): Training models that learn patterns from data, and tracking the experiments behind them.
+- [MLflow](notes/006-machine-learning/001-mlflow.md): Experiment tracking for machine learning with MLflow.
+
+## AI Engineering
+
+- [AI Engineering](notes/007-ai-engineering/index.md): Setting up coding agents and working with them from scope to merge.
+- [AI Harness](notes/007-ai-engineering/001-ai-harness/index.md): Coding agents such as Claude Code, and the instruction, skill and hook files that shape them.
+- [Setup](notes/007-ai-engineering/001-ai-harness/001-setup.md): Skills and hooks to keep in a coding agent’s .agents directory.
+- [Working With AI](notes/007-ai-engineering/002-working-with-ai/index.md): How I scope, delegate, verify, and review work with AI agents.
+- [Coding Workflow](notes/007-ai-engineering/002-working-with-ai/001-coding-workflow.md): Handoffs, decisions, and verification checkpoints in an AI-assisted coding workflow.
+
+## Domain Knowledge
+
+- [Domain Knowledge](notes/008-domain-knowledge/index.md): Context from outside engineering that the work depends on: supply chains, accounting, ads, networking, theatrical distribution and color theory.
+- [SCM](notes/008-domain-knowledge/001-scm/index.md): Supply chain management from planning and sourcing to logistics, and the data behind it.
+- [Definition](notes/008-domain-knowledge/001-scm/001-definition.md): The scope of supply chain management across planning, sourcing, manufacturing, and logistics.
+- [SCOR DS](notes/008-domain-knowledge/001-scm/002-scor-ds.md): Mapping SCOR DS processes to supply chain data marts and dashboard metrics.
+- [Costs](notes/008-domain-knowledge/001-scm/003-costs.md): Supply chain costs from manufacturing through delivery and returns.
+- [Systems](notes/008-domain-knowledge/001-scm/004-systems.md): The data held by different supply chain systems and where an ERP alone falls short.
+- [Accounting](notes/008-domain-knowledge/002-accounting.md): Inventory costs that become cost of goods sold versus costs expensed as incurred.
+- [Ads](notes/008-domain-knowledge/003-ads.md): Google Ads calculations for engagement, video views, and conversion costs and value.
+- [Networking](notes/008-domain-knowledge/004-networking/index.md): How traffic reaches a service: DNS, ports, TLS and reverse proxies.
+- [HTTP to HTTPS](notes/008-domain-knowledge/004-networking/001-http-to-https.md): Serving a Dockerized app through an HTTPS reverse proxy with renewable TLS certificates.
+- [Theater](notes/008-domain-knowledge/005-theater/index.md): How theatrical film releases work in Korea: the parties, how ticket revenue is split, which numbers to read, and what a release takes.
+- [Industry Roles](notes/008-domain-knowledge/005-theater/001-industry-roles.md): The parties in Korean theatrical distribution and how films, ticket data, and money move between them.
+- [Settlement](notes/008-domain-knowledge/005-theater/002-settlement.md): How Korean ticket revenue becomes a producer’s settlement after levies, fees, discounts, and advances.
+- [Box-Office Metrics](notes/008-domain-knowledge/005-theater/003-box-office-metrics.md): Korean box-office metrics for assessing film performance and how long it might keep its screens.
+- [Release Process](notes/008-domain-knowledge/005-theater/004-release-process.md): The Korean theatrical release process from ratings and screening copies to booking and marketing.
+- [Color Theory](notes/008-domain-knowledge/006-color-theory/index.md): Color on screens: how colors are specified, combined and checked for contrast, and how palettes are built for interfaces, charts and pixel art.
+- [Color Dimensions](notes/008-domain-knowledge/006-color-theory/001-color-dimensions.md): Hue, lightness, and chroma, including the role of perceived lightness in contrast.
+- [Color Models](notes/008-domain-knowledge/006-color-theory/002-color-models.md): CSS color formats and how palette choices translate between sRGB and Display P3.
+- [Harmony](notes/008-domain-knowledge/006-color-theory/003-harmony.md): Combining hues by angle without changing perceived lightness.
+- [Contrast and Accessibility](notes/008-domain-knowledge/006-color-theory/004-contrast-and-accessibility.md): Checking contrast in text and interfaces and avoiding color as the only cue.
+- [UI Palettes](notes/008-domain-knowledge/006-color-theory/005-ui-palettes.md): Using Material 3 tone palettes and semantic tokens to turn one brand color into light and dark themes.
+- [Data Visualization](notes/008-domain-knowledge/006-color-theory/006-data-visualization.md): Choosing accessible chart color scales that do not rely on hue alone.
+- [Pixel Art](notes/008-domain-knowledge/006-color-theory/007-pixel-art.md): Limited palettes for pixel art, including hue-shifted ramps and dithering.
+- [Pixel Art](notes/008-domain-knowledge/007-pixel-art/index.md): Draw readable sprites and prepare them for small interfaces.
+- [Silhouette and Readability](notes/008-domain-knowledge/007-pixel-art/001-silhouette-and-readability.md): Making sprite silhouettes and poses readable at their intended display size.
+- [Aseprite](notes/008-domain-knowledge/007-pixel-art/002-aseprite/index.md): Set up, draw, animate, and export small sprites and short loops.
+- [Canvas, Palette, and Transparency](notes/008-domain-knowledge/007-pixel-art/002-aseprite/001-canvas-palette-and-transparency.md): Aseprite canvas size, color mode, and transparency for small sprites.
+- [Drawing and Small Previews](notes/008-domain-knowledge/007-pixel-art/002-aseprite/002-drawing-and-small-previews.md): Pixel drawing in Aseprite and small previews that catch issues before export.
+- [Layers, Cels, and Pose Variants](notes/008-domain-knowledge/007-pixel-art/002-aseprite/003-layers-cels-and-pose-variants.md): Using Aseprite layers and cels to share artwork across aligned poses.
+- [Frames, Tags, and Timing](notes/008-domain-knowledge/007-pixel-art/002-aseprite/004-frames-tags-and-timing.md): Creating seamless Aseprite loops with frames, tags, and timing.
+- [Editable Masters and Exports](notes/008-domain-knowledge/007-pixel-art/002-aseprite/005-editable-masters-and-exports.md): Keeping editable Aseprite masters and exporting still sprites and animations.
+
+## DevTools
+
+- [DevTools](notes/009-devtools/index.md): Desktop apps for everyday work: editor, terminal, database client, notes, tasks and publishing.
+- [Kitty Terminal](notes/009-devtools/001-kitty-terminal.md): Setting up the Kitty terminal and customizing its settings and keybindings.
+- [Visual Studio Code](notes/009-devtools/002-vs-code.md): VS Code settings precedence and tracing diagnostics to the language server or extension that produced them.
+- [DBeaver](notes/009-devtools/003-dbeaver.md): Setting a private key file for a Snowflake connection in DBeaver.
+- [Obsidian](notes/009-devtools/004-obsidian.md): Obsidian as a tool for keeping notes.
+- [Todoist](notes/009-devtools/005-todoist.md): Todoist as a tool for managing tasks.
+- [Raycast](notes/009-devtools/006-raycast.md): Raycast as a macOS launcher, with community extensions for additional workflows.
+- [Discord](notes/009-devtools/007-discord.md): Discord as a tool for communication.
+- [Marimo](notes/009-devtools/008-marimo.md): Using marimo’s watch mode to pick up changes from an external editor.
+- [Quarto](notes/009-devtools/009-quarto/index.md): Publishing a website from markdown with Quarto: configuration, theming, navigation and filters.
+- [Project Config](notes/009-devtools/009-quarto/001-project-config.md): Quarto project configuration for inputs, resources, execution, and overrides.
+- [Format and Dialect](notes/009-devtools/009-quarto/002-format-and-dialect.md): Quarto output formats, Markdown dialect, HTML options, and dates.
+- [Theming](notes/009-devtools/009-quarto/003-theming.md): Quarto theming with Bootstrap, layered SCSS, icons, and page-specific styles.
+- [Navigation](notes/009-devtools/009-quarto/004-navigation.md): Navbar and sidebar configuration for Quarto websites.
+- [Listings](notes/009-devtools/009-quarto/005-listings.md): Quarto document listings with tables, grids, and custom templates.
+- [Lua Filters](notes/009-devtools/009-quarto/006-lua-filters.md): Writing and ordering Lua filters to transform Quarto documents before rendering.
+- [Diagrams](notes/009-devtools/009-quarto/007-diagrams.md): Rendering and configuring Mermaid and Graphviz diagrams in Quarto.
+- [Directory Metadata](notes/009-devtools/009-quarto/008-directory-metadata.md): Shared directory metadata in Quarto and how it merges with project and page frontmatter.
+- [Publishing](notes/009-devtools/009-quarto/009-publishing.md): Local Quarto publishing, GitHub Pages deployment, and skipping deployments with unchanged output.
+- [Apps Script](notes/009-devtools/010-apps-script/index.md): Small personal web apps served by Google Apps Script, with Google Sheets as the database, built locally and pushed with clasp.
+- [Setup](notes/009-devtools/010-apps-script/001-setup.md): Local Apps Script setup with clasp, an application manifest, and explicit scopes.
+- [Project Structure](notes/009-devtools/010-apps-script/002-project-structure.md): Apps Script web app file structure and the bridge between the HTML page and server functions.
+- [Environments and Deploys](notes/009-devtools/010-apps-script/003-environments-and-deploys.md): Deploying one Apps Script build to separate dev and prod URLs and testing the release path.
+- [Sheets as a Database](notes/009-devtools/010-apps-script/004-sheets-as-a-database.md): Using Sheets as an Apps Script datastore with header-based reads and writes.
+- [Writes from the Page](notes/009-devtools/010-apps-script/005-writes-from-the-page.md): Responsive Apps Script page writes that handle failures and out-of-order replies.
+- [herdr](notes/009-devtools/011-herdr/index.md): The Herdr desktop app and herdr-core, the server that keeps its agents running: install, run and customize them.
+- [Setup](notes/009-devtools/011-herdr/001-setup.md): Installing and getting started with the Herdr desktop app.
+- [App and Core](notes/009-devtools/011-herdr/002-app-and-core.md): The roles of the Herdr desktop app and herdr-core, including versions and agent status.
+- [Customizing](notes/009-devtools/011-herdr/003-customizing.md): Customizing Herdr layouts, mods, appearance, and keybindings without editing shipped defaults.
+
+## Homelab
+
+- [Homelab](notes/010-homelab/index.md): A personal server for self-hosting services and trying out new technology: hardware, software and setup.
+- [Preface](notes/010-homelab/001-preface.md): An introduction to self-hosting services on a spare computer.
+- [Hardware Requirements](notes/010-homelab/002-hardware-requirements.md): Hardware considerations for turning a spare computer into a homelab server, with the specs of a reference machine.
+- [Software Requirements](notes/010-homelab/003-software-requirements.md): Software requirements for an Ubuntu Server homelab running k3s, with the versions the setup was verified against.
+- [Setup](notes/010-homelab/004-setup.md): Installing Ubuntu Server for headless administration over SSH.
+- [Docker](notes/010-homelab/005-docker.md): Installing Docker Engine and the Compose plugin on the homelab server from Docker’s APT repository, and what to decide before the first service.
+
+## Web Development
+
+- [Web Development](notes/011-web-development/index.md): Conventions for building, reviewing, and shipping small web apps.
+- [marimo UI](notes/011-web-development/001-marimo-ui/index.md): Conventions for building and shipping small Python-first web apps with marimo.
+- [Project Structure](notes/011-web-development/001-marimo-ui/001-project-structure.md): Splitting a marimo app between its notebook and reusable Python modules.
+- [Refresh and State](notes/011-web-development/001-marimo-ui/002-refresh-and-state.md): Expected refresh behavior and what users see when a refresh fails.
+- [Branding and Icons](notes/011-web-development/001-marimo-ui/003-branding-and-icons.md): Reusing one app mark in the header, browser tab, and home-screen icon.
+- [Preview and Deployment](notes/011-web-development/001-marimo-ui/004-preview-and-deployment.md): Previewing a marimo app away from production and verifying the deployed build.
+
+## Navigation
+
+- [Roberto Park](index.md)
+- [Roberto Park](portfolio.md): 📍 Seoul, South Korea 💼 Data Engineer\
+- [Notes](notes/index.md)

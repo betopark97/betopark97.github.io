@@ -1,115 +1,26 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<html>
+<head>
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="quarto-rust-2.0.50">
+<meta name="description" content="Installing Ubuntu Server for headless administration over SSH.">
 <title>Setup – Roberto Park</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-</style>
-
-
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<link rel="stylesheet" href="../../site_libs/bootstrap/bootstrap-icons.css">
+<link rel="stylesheet" href="../../site_libs/quarto/quarto-theme-30c9c9731def02fa.css">
 <meta name="quarto:offset" content="../../">
-<link href="../../notes/010-homelab/003-software-requirements.html" rel="prev">
-<link href="../../assets/img/logos/logo.svg" rel="icon" type="image/svg+xml">
-<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6288ef87881d3479a395bedf400db7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
+<script id="quarto-search-options" type="application/json">{"bundle":"site_libs/quarto-search/pagefind/","collapse-after":3,"copy-button":false,"federate":[],"keyboard-shortcut":["f","/","s"],"language":{"search-clear-button-title":"Clear","search-copy-link-title":"Copy link to search","search-detached-cancel-button-title":"Cancel","search-hide-matches-text":"Hide additional matches","search-label":"Search","search-matching-documents-text":"matching documents","search-more-match-text":"more match in this document","search-more-matches-text":"more matches in this document","search-no-results-text":"No results","search-submit-button-title":"Submit","search-text-placeholder":""},"limit":50,"location":"navbar","panel-placement":"end","show-item-context":false,"type":"overlay"}</script>
+<script src="../../site_libs/anchor/anchor.min.js"></script>
+<script src="../../site_libs/quarto/bootstrap.bundle.min.js"></script>
+<script src="../../site_libs/quarto/clipboard.min.js"></script>
+<script src="../../site_libs/quarto/code-annotations.js"></script>
+<script src="../../site_libs/quarto/code-copy-init.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-toc/quarto-toc.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<script src="../../site_libs/quarto/tabsets.js"></script>
 <!-- The Iconify web component used to be loaded here for the gallery cards and
      sidebar. Both now render artwork baked in at sync time (see
      assets/js/sidebar-icons.js), so nothing on the site constructs an
@@ -128,7 +39,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
      The `?hash` must match the one in site_libs/bootstrap/bootstrap-icons.css
      or the browser fetches the font twice; re-check it after a Quarto upgrade
      (a "preloaded but not used" console warning is the tell). -->
-<link rel="preload" as="font" type="font/woff" crossorigin="" href="../../site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
+<link rel="preload" as="font" type="font/woff" crossorigin
+      href="/site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
 
 <!-- Sidebar icon artwork, baked in by scripts/sync_notes.py and injected by
      custom_body.html. Deliberately a blocking <script> in the head rather than
@@ -136,7 +48,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
      before the injector runs (and before first paint) or the icons pop in late
      and shove every label sideways. One file, fetched and HTTP-cached once,
      instead of ~35KB repeated in every rendered page. -->
-<script src="../../assets/js/sidebar-icons.js"></script>
+<script src="/assets/js/sidebar-icons.js"></script>
 
 <!-- Analytics -- production host only.
 
@@ -179,181 +91,290 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     window.gtag('config', 'G-VL4M0BGJWE');
   })();
 </script>
-
-
+<link rel="icon" href="../../assets/img/logos/logo.svg" type="image/svg+xml">
 </head>
-
 <body class="nav-sidebar floating nav-fixed quarto-light">
-
+<a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">bp-pkm</span>
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/betopark97"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Portfolio</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/projects.html"> 
-<span class="menu-text">Projects</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../../notes/index.html" aria-current="page"> 
-<span class="menu-text">Notes</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog/index.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-</div>
-      </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/010-homelab/004-setup.html">Setup</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
+<header id="quarto-header" class="headroom fixed-top">
+<nav class="navbar navbar-expand-lg bg-light" data-bs-theme="light" aria-label="Site">
+  <div class="navbar-container container-fluid">
+    <div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../"><span class="navbar-title">bp-pkm</span></a></div>
+    <div id="quarto-search" class="" title="Search"></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a href="../../index.html" class="nav-link"><span class="menu-text">Home</span></a></li>
+    <li class="nav-item"><a href="../../portfolio.html" class="nav-link"><span class="menu-text">Portfolio</span></a></li>
+    <li class="nav-item"><a href="../../projects/projects.html" class="nav-link"><span class="menu-text">Projects</span></a></li>
+    <li class="nav-item"><a href="../index.html" class="nav-link"><span class="menu-text">Notes</span></a></li>
+    <li class="nav-item"><a href="../../blog/index.html" class="nav-link"><span class="menu-text">Blog</span></a></li>
+      </ul>
     </div>
-  </nav>
+  </div>
+</nav>
+<nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <div class="container-fluid d-flex">
+    <button type="button" class="quarto-btn-toggle btn" role="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation">
+      <i class="bi bi-layout-text-sidebar-reverse"></i>
+    </button>
+    <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="004-setup.html">Setup</a></li></ol></nav>
+    <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }"></a>
+  </div>
+</nav>
 </header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-        <div class="sidebar-tools-main">
-    <a href="../../notes/index.html" title="Notes" class="quarto-navigation-tool px-1" aria-label="Notes"><i class="bi bi-arrow-left-circle"></i></a>
-</div>
-    <div class="sidebar-menu-container"> 
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation sidebar-floating overflow-auto" aria-label="Section">
+
+      <div class="sidebar-tools-main">
+        <a href="../index.html" title="Notes" aria-label="Notes" class="quarto-navigation-tool px-1"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i></a>
+      </div>
+      <div class="sidebar-menu-container">
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/010-homelab/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Homelab</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/010-homelab/001-preface.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/010-homelab/002-hardware-requirements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Hardware Requirements</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/010-homelab/003-software-requirements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Software Requirements</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/010-homelab/004-setup.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Setup</span></a>
-  </div>
-</li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Homelab</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="001-preface.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Preface</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="002-hardware-requirements.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Hardware Requirements</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="003-software-requirements.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Software Requirements</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="004-setup.html" class="sidebar-item-text sidebar-link active"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="005-docker.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Docker</span></a>
+        </div>
+      </li>
     </ul>
-    </div>
+  </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#intro" id="toc-intro" class="nav-link active" data-scroll-target="#intro">Intro</a></li>
-  <li><a href="#hardware-checklist" id="toc-hardware-checklist" class="nav-link" data-scroll-target="#hardware-checklist">Hardware Checklist</a></li>
-  <li><a href="#what-is-flashing-and-why" id="toc-what-is-flashing-and-why" class="nav-link" data-scroll-target="#what-is-flashing-and-why">What is Flashing and Why</a></li>
-  <li><a href="#pick-a-flashing-tool" id="toc-pick-a-flashing-tool" class="nav-link" data-scroll-target="#pick-a-flashing-tool">Pick a Flashing Tool</a></li>
-  <li><a href="#download-and-verify-the-image" id="toc-download-and-verify-the-image" class="nav-link" data-scroll-target="#download-and-verify-the-image">Download and Verify the Image</a>
-  <ul class="collapse">
-  <li><a href="#step-1-check-the-checksum" id="toc-step-1-check-the-checksum" class="nav-link" data-scroll-target="#step-1-check-the-checksum">Step 1: Check the Checksum</a></li>
-  <li><a href="#step-2-check-the-signature-optional-but-cheap" id="toc-step-2-check-the-signature-optional-but-cheap" class="nav-link" data-scroll-target="#step-2-check-the-signature-optional-but-cheap">Step 2: Check the Signature (Optional but Cheap)</a></li>
-  </ul></li>
-  <li><a href="#flash-the-stick" id="toc-flash-the-stick" class="nav-link" data-scroll-target="#flash-the-stick">Flash the Stick</a>
-  <ul class="collapse">
-  <li><a href="#rufus-windows" id="toc-rufus-windows" class="nav-link" data-scroll-target="#rufus-windows">Rufus (Windows)</a></li>
-  <li><a href="#balenaetcher-any-os" id="toc-balenaetcher-any-os" class="nav-link" data-scroll-target="#balenaetcher-any-os">balenaEtcher (any OS)</a></li>
-  <li><a href="#raspberry-pi-imager-sd-cards-arm-images" id="toc-raspberry-pi-imager-sd-cards-arm-images" class="nav-link" data-scroll-target="#raspberry-pi-imager-sd-cards-arm-images">Raspberry Pi Imager (SD cards, ARM images)</a></li>
-  <li><a href="#dd-macos" id="toc-dd-macos" class="nav-link" data-scroll-target="#dd-macos">dd (macOS)</a></li>
-  <li><a href="#dd-linux" id="toc-dd-linux" class="nav-link" data-scroll-target="#dd-linux">dd (Linux)</a></li>
-  </ul></li>
-  <li><a href="#prepare-biosuefi-on-the-server" id="toc-prepare-biosuefi-on-the-server" class="nav-link" data-scroll-target="#prepare-biosuefi-on-the-server">Prepare BIOS/UEFI on the Server</a></li>
-  <li><a href="#run-the-installer" id="toc-run-the-installer" class="nav-link" data-scroll-target="#run-the-installer">Run the Installer</a></li>
-  <li><a href="#first-login" id="toc-first-login" class="nav-link" data-scroll-target="#first-login">First Login</a></li>
-  <li><a href="#baseline-hardening-and-housekeeping" id="toc-baseline-hardening-and-housekeeping" class="nav-link" data-scroll-target="#baseline-hardening-and-housekeeping">Baseline Hardening and Housekeeping</a>
-  <ul class="collapse">
-  <li><a href="#patch-everything" id="toc-patch-everything" class="nav-link" data-scroll-target="#patch-everything">Patch Everything</a></li>
-  <li><a href="#hostname-and-timezone" id="toc-hostname-and-timezone" class="nav-link" data-scroll-target="#hostname-and-timezone">Hostname and Timezone</a></li>
-  <li><a href="#static-ip-with-netplan" id="toc-static-ip-with-netplan" class="nav-link" data-scroll-target="#static-ip-with-netplan">Static IP with Netplan</a></li>
-  <li><a href="#lock-down-ssh" id="toc-lock-down-ssh" class="nav-link" data-scroll-target="#lock-down-ssh">Lock Down SSH</a></li>
-  <li><a href="#firewall" id="toc-firewall" class="nav-link" data-scroll-target="#firewall">Firewall</a></li>
-  <li><a href="#automatic-security-updates" id="toc-automatic-security-updates" class="nav-link" data-scroll-target="#automatic-security-updates">Automatic Security Updates</a></li>
-  <li><a href="#attach-ubuntu-pro-free" id="toc-attach-ubuntu-pro-free" class="nav-link" data-scroll-target="#attach-ubuntu-pro-free">Attach Ubuntu Pro (Free)</a></li>
-  </ul></li>
-  <li><a href="#laptop-and-power-behaviour" id="toc-laptop-and-power-behaviour" class="nav-link" data-scroll-target="#laptop-and-power-behaviour">Laptop and Power Behaviour</a></li>
-  <li><a href="#lts-specifics-worth-knowing" id="toc-lts-specifics-worth-knowing" class="nav-link" data-scroll-target="#lts-specifics-worth-knowing">26.04 LTS Specifics Worth Knowing</a></li>
-  <li><a href="#where-to-go-next" id="toc-where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next">Where to Go Next</a></li>
-  <li><a href="#repeatable-installs-optional" id="toc-repeatable-installs-optional" class="nav-link" data-scroll-target="#repeatable-installs-optional">Repeatable Installs (Optional)</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  </ul>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<nav id="TOC" role="doc-toc" class="toc-active" aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li>
+<a href="#intro" class="nav-link active" data-scroll-target="#intro">
+Intro
+</a>
+</li>
+<li>
+<a href="#hardware-checklist" class="nav-link" data-scroll-target="#hardware-checklist">
+Hardware Checklist
+</a>
+</li>
+<li>
+<a href="#what-is-flashing-and-why" class="nav-link" data-scroll-target="#what-is-flashing-and-why">
+What is Flashing and Why
+</a>
+</li>
+<li>
+<a href="#pick-a-flashing-tool" class="nav-link" data-scroll-target="#pick-a-flashing-tool">
+Pick a Flashing Tool
+</a>
+</li>
+<li>
+<a href="#download-and-verify-the-image" class="nav-link" data-scroll-target="#download-and-verify-the-image">
+Download and Verify the Image
+</a>
+<ul>
+<li>
+<a href="#step-1-check-the-checksum" class="nav-link" data-scroll-target="#step-1-check-the-checksum">
+Step 1: Check the Checksum
+</a>
+</li>
+<li>
+<a href="#step-2-check-the-signature-optional-but-cheap" class="nav-link" data-scroll-target="#step-2-check-the-signature-optional-but-cheap">
+Step 2: Check the Signature (Optional but Cheap)
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#flash-the-stick" class="nav-link" data-scroll-target="#flash-the-stick">
+Flash the Stick
+</a>
+<ul>
+<li>
+<a href="#rufus-windows" class="nav-link" data-scroll-target="#rufus-windows">
+Rufus (Windows)
+</a>
+</li>
+<li>
+<a href="#balenaetcher-any-os" class="nav-link" data-scroll-target="#balenaetcher-any-os">
+balenaEtcher (any OS)
+</a>
+</li>
+<li>
+<a href="#raspberry-pi-imager-sd-cards-arm-images" class="nav-link" data-scroll-target="#raspberry-pi-imager-sd-cards-arm-images">
+Raspberry Pi Imager (SD cards, ARM images)
+</a>
+</li>
+<li>
+<a href="#dd-macos" class="nav-link" data-scroll-target="#dd-macos">
+dd (macOS)
+</a>
+</li>
+<li>
+<a href="#dd-linux" class="nav-link" data-scroll-target="#dd-linux">
+dd (Linux)
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#prepare-biosuefi-on-the-server" class="nav-link" data-scroll-target="#prepare-biosuefi-on-the-server">
+Prepare BIOS/UEFI on the Server
+</a>
+</li>
+<li>
+<a href="#run-the-installer" class="nav-link" data-scroll-target="#run-the-installer">
+Run the Installer
+</a>
+</li>
+<li>
+<a href="#first-login" class="nav-link" data-scroll-target="#first-login">
+First Login
+</a>
+<ul>
+<li>
+<a href="#verify-the-host-key" class="nav-link" data-scroll-target="#verify-the-host-key">
+Verify the host key
+</a>
+</li>
+<li>
+<a href="#install-your-public-key" class="nav-link" data-scroll-target="#install-your-public-key">
+Install your public key
+</a>
+</li>
+<li>
+<a href="#add-an-ssh-alias" class="nav-link" data-scroll-target="#add-an-ssh-alias">
+Add an SSH alias
+</a>
+</li>
+<li>
+<a href="#reboot-once-before-going-headless" class="nav-link" data-scroll-target="#reboot-once-before-going-headless">
+Reboot once before going headless
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#baseline-hardening-and-housekeeping" class="nav-link" data-scroll-target="#baseline-hardening-and-housekeeping">
+Baseline Hardening and Housekeeping
+</a>
+<ul>
+<li>
+<a href="#patch-everything" class="nav-link" data-scroll-target="#patch-everything">
+Patch Everything
+</a>
+</li>
+<li>
+<a href="#hostname-and-timezone" class="nav-link" data-scroll-target="#hostname-and-timezone">
+Hostname and Timezone
+</a>
+</li>
+<li>
+<a href="#static-ip-with-netplan" class="nav-link" data-scroll-target="#static-ip-with-netplan">
+Static IP with Netplan
+</a>
+</li>
+<li>
+<a href="#lock-down-ssh" class="nav-link" data-scroll-target="#lock-down-ssh">
+Lock Down SSH
+</a>
+</li>
+<li>
+<a href="#firewall" class="nav-link" data-scroll-target="#firewall">
+Firewall
+</a>
+</li>
+<li>
+<a href="#automatic-security-updates" class="nav-link" data-scroll-target="#automatic-security-updates">
+Automatic Security Updates
+</a>
+</li>
+<li>
+<a href="#attach-ubuntu-pro-free" class="nav-link" data-scroll-target="#attach-ubuntu-pro-free">
+Attach Ubuntu Pro (Free)
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#laptop-and-power-behaviour" class="nav-link" data-scroll-target="#laptop-and-power-behaviour">
+Laptop and Power Behaviour
+</a>
+</li>
+<li>
+<a href="#lts-specifics-worth-knowing" class="nav-link" data-scroll-target="#lts-specifics-worth-knowing">
+26.04 LTS Specifics Worth Knowing
+</a>
+</li>
+<li>
+<a href="#prove-the-server-runs-headless" class="nav-link" data-scroll-target="#prove-the-server-runs-headless">
+Prove the Server Runs Headless
+</a>
+</li>
+<li>
+<a href="#where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next">
+Where to Go Next
+</a>
+</li>
+<li>
+<a href="#repeatable-installs-optional" class="nav-link" data-scroll-target="#repeatable-installs-optional">
+Repeatable Installs (Optional)
+</a>
+</li>
+<li>
+<a href="#references" class="nav-link" data-scroll-target="#references">
+References
+</a>
+</li>
+</ul>
 </nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
+</div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Setup</h1>
 </div>
-
-
-
+<div>
+<div class="description">
+Installing Ubuntu Server for headless administration over SSH.
+</div>
+</div>
 <div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
+</div>
 
 </header>
 
 
-<section id="intro" class="level2">
+<section id="intro" class="section level2">
 <h2 class="anchored" data-anchor-id="intro">Intro</h2>
 <p>This note walks through turning a spare machine into a headless Ubuntu Server LTS box you administer over SSH. The hardware does not matter much — an x86 mini PC, an old laptop, a tower with a dead GPU, or an ARM board like a Raspberry Pi all end up in the same place. Only the flashing step and the image file differ.</p>
 <p>Target state at the end of this note:</p>
@@ -363,13 +384,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Firewalled, patching itself, with a clock that is correct.</li>
 <li>Clean base ready for Docker or Kubernetes(k3s).</li>
 </ul>
-<div class="callout callout-style-default callout-titled" data-callout="note">
+<div class="callout callout-style-default callout-note callout-titled" data-callout="note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -377,47 +398,11 @@ Note
 </div>
 </div>
 </section>
-<section id="hardware-checklist" class="level2">
+<section id="hardware-checklist" class="section level2">
 <h2 class="anchored" data-anchor-id="hardware-checklist">Hardware Checklist</h2>
-<div class="table-responsive">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Item</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Server machine</td>
-<td>Any 64-bit x86 (amd64) or ARM (arm64) box. 2 GB RAM / 5 GB disk is the official minimum; 8 GB RAM and a 128 GB SSD is a comfortable floor for containers.</td>
-</tr>
-<tr class="even">
-<td>USB stick</td>
-<td>4 GB or larger. <strong>Everything on it gets destroyed.</strong></td>
-</tr>
-<tr class="odd">
-<td>Second computer</td>
-<td>To download and flash the image, and to SSH in afterwards.</td>
-</tr>
-<tr class="even">
-<td>Keyboard + monitor</td>
-<td>Needed for the BIOS/UEFI menu and the installer only. Unplug both after setup.</td>
-</tr>
-<tr class="odd">
-<td>Wired ethernet</td>
-<td>Strongly preferred. Wi-Fi on a server means a flaky, disappearing SSH target.</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Old laptops make good first servers: built-in UPS (the battery), quiet, low power. Their catch is the lid switch, handled in <a href="#laptop-and-power-behaviour">Laptop and Power Behaviour</a>.</p>
+<p>The bench checklist, the target-disk check and the reference machine are in <a href="002-hardware-requirements.html">Hardware Requirements</a>. Versions are in <a href="003-software-requirements.html">Software Requirements</a>.</p>
 </section>
-<section id="what-is-flashing-and-why" class="level2">
+<section id="what-is-flashing-and-why" class="section level2">
 <h2 class="anchored" data-anchor-id="what-is-flashing-and-why">What is Flashing and Why</h2>
 <p>An <code>.iso</code> is not a normal file you copy — it is a <strong>byte-for-byte image of a whole disk</strong>, including its partition table and bootloader. Flashing means writing those bytes to the USB stick starting at sector 0, so the stick becomes a clone of that disk.</p>
 <p>Why a plain copy fails:</p>
@@ -427,13 +412,13 @@ Note
 <li><strong>Raw writes are destructive and privileged.</strong> Flashing overwrites the partition table, so the stick’s old contents are gone, and the OS requires admin rights to write a block device directly. That is why every tool below asks for a password and shows a scary confirmation.</li>
 </ul>
 <p>The same logic applies to <code>.img.xz</code> images for ARM boards; those are pre-installed system images rather than installers, so the flashed card <em>is</em> the finished system.</p>
-<div class="callout callout-style-default callout-titled" data-callout="warning">
+<div class="callout callout-style-default callout-warning callout-titled" data-callout="warning">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -441,55 +426,79 @@ Warning
 </div>
 </div>
 </section>
-<section id="pick-a-flashing-tool" class="level2">
+<section id="pick-a-flashing-tool" class="section level2">
 <h2 class="anchored" data-anchor-id="pick-a-flashing-tool">Pick a Flashing Tool</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Tool</th>
-<th>Version</th>
-<th>Platform</th>
-<th>Use it when</th>
+<th>Tool
+</th>
+<th>Version
+</th>
+<th>Platform
+</th>
+<th>Use it when
+</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://rufus.ie/">Rufus</a></td>
-<td>4.15</td>
-<td>Windows</td>
-<td>Default on Windows. Fastest, handles ISO quirks, portable single <code>.exe</code>.</td>
+<td><a href="https://rufus.ie/">Rufus</a>
+</td>
+<td>4.15
+</td>
+<td>Windows
+</td>
+<td>Default on Windows. Fastest, handles ISO quirks, portable single <code>.exe</code>.
+</td>
 </tr>
 <tr class="even">
-<td><a href="https://etcher.balena.io/">balenaEtcher</a></td>
-<td>2.1.6</td>
-<td>Windows / macOS / Linux</td>
-<td>You want one simple GUI everywhere: pick image, pick drive, flash.</td>
+<td><a href="https://etcher.balena.io/">balenaEtcher</a>
+</td>
+<td>2.1.6
+</td>
+<td>Windows / macOS / Linux
+</td>
+<td>You want one simple GUI everywhere: pick image, pick drive, flash.
+</td>
 </tr>
 <tr class="odd">
-<td><a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a></td>
-<td>2.0.10</td>
-<td>Windows / macOS / Linux</td>
-<td>Flashing SD cards or ARM <code>.img.xz</code> images. 2.0 adds a setup wizard that pre-seeds cloud-init (hostname, user, SSH key, Wi-Fi) before first boot.</td>
+<td><a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>
+</td>
+<td>2.0.10
+</td>
+<td>Windows / macOS / Linux
+</td>
+<td>Flashing SD cards or ARM <code>.img.xz</code> images. 2.0 adds a setup wizard that pre-seeds cloud-init (hostname, user, SSH key, Wi-Fi) before first boot.
+</td>
 </tr>
 <tr class="even">
-<td><a href="https://www.ventoy.net/">Ventoy</a></td>
-<td>1.1.17</td>
-<td>Windows / Linux</td>
-<td>You install OSes often. Installed once to the stick, then you just copy <code>.iso</code> files onto it and choose at boot — no reflashing per image.</td>
+<td><a href="https://www.ventoy.net/">Ventoy</a>
+</td>
+<td>1.1.17
+</td>
+<td>Windows / Linux
+</td>
+<td>You install OSes often. Installed once to the stick, then you just copy <code>.iso</code> files onto it and choose at boot — no reflashing per image.
+</td>
 </tr>
 <tr class="odd">
-<td><code>dd</code></td>
-<td>built in</td>
-<td>macOS / Linux</td>
-<td>You are already in a terminal and want no extra software.</td>
+<td><code>dd</code>
+</td>
+<td>built in
+</td>
+<td>macOS / Linux
+</td>
+<td>You are already in a terminal and want no extra software.
+</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Any of them produce the same bootable stick. Rufus for Windows, <code>dd</code> or Etcher for macOS, Pi Imager for cards.</p>
 </section>
-<section id="download-and-verify-the-image" class="level2">
+<section id="download-and-verify-the-image" class="section level2">
 <h2 class="anchored" data-anchor-id="download-and-verify-the-image">Download and Verify the Image</h2>
 <p>Grab the server image for your architecture:</p>
 <ul>
@@ -497,42 +506,54 @@ Warning
 <li>ARM boards / SBC: <code>ubuntu-26.04-preinstalled-server-arm64+raspi.img.xz</code> from <a href="https://cdimage.ubuntu.com/ubuntu/releases/26.04/release/">cdimage</a> — no installer, boots straight into a running system.</li>
 </ul>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>cd ~/Downloads</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>curl -O https://releases.ubuntu.com/26.04/ubuntu-26.04-live-server-amd64.iso</span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>curl -O https://releases.ubuntu.com/26.04/SHA256SUMS</span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>curl -O https://releases.ubuntu.com/26.04/SHA256SUMS.gpg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb1"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb1-1"><a href="#cb1-1"></a>cd ~/Downloads</span>
+<span id="cb1-2"><a href="#cb1-2"></a>curl -O https://releases.ubuntu.com/26.04/ubuntu-26.04-live-server-amd64.iso</span>
+<span id="cb1-3"><a href="#cb1-3"></a>curl -O https://releases.ubuntu.com/26.04/SHA256SUMS</span>
+<span id="cb1-4"><a href="#cb1-4"></a>curl -O https://releases.ubuntu.com/26.04/SHA256SUMS.gpg</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<section id="step-1-check-the-checksum" class="level3">
+</div>
+<section id="step-1-check-the-checksum" class="section level3">
 <h3 class="anchored" data-anchor-id="step-1-check-the-checksum">Step 1: Check the Checksum</h3>
 <p>A truncated or corrupted download produces an installer that fails halfway, usually with a confusing error. Comparing hashes takes ten seconds.</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a># macOS</span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>shasum -a 256 --ignore-missing -c SHA256SUMS</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a># Linux</span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>sha256sum --ignore-missing -c SHA256SUMS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb2"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb2-1"><a href="#cb2-1"></a># macOS</span>
+<span id="cb2-2"><a href="#cb2-2"></a>shasum -a 256 --ignore-missing -c SHA256SUMS</span>
+<span id="cb2-3"><a href="#cb2-3"></a></span>
+<span id="cb2-4"><a href="#cb2-4"></a># Linux</span>
+<span id="cb2-5"><a href="#cb2-5"></a>sha256sum --ignore-missing -c SHA256SUMS</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Expected output:</p>
 <div class="term" data-title="text">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>ubuntu-26.04-live-server-amd64.iso: OK</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb3"><pre class="sourceCode numberSource text"><code class="sourceCode text"><span id="cb3-1"><a href="#cb3-1"></a>ubuntu-26.04-live-server-amd64.iso: OK</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
-<section id="step-2-check-the-signature-optional-but-cheap" class="level3">
+<section id="step-2-check-the-signature-optional-but-cheap" class="section level3">
 <h3 class="anchored" data-anchor-id="step-2-check-the-signature-optional-but-cheap">Step 2: Check the Signature (Optional but Cheap)</h3>
 <p>The checksum only proves the file matches <code>SHA256SUMS</code>. Verifying the GPG signature proves <code>SHA256SUMS</code> itself came from Canonical, which matters when you download from a random mirror.</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>gpg --keyid-format long --keyserver hkp://keyserver.ubuntu.com \</span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  --recv-keys 0x46181433FBB75451 0xD94AA3F0EFE21092</span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb4"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb4-1"><a href="#cb4-1"></a>gpg --keyid-format long --keyserver hkp://keyserver.ubuntu.com \</span>
+<span id="cb4-2"><a href="#cb4-2"></a>  --recv-keys 0x46181433FBB75451 0xD94AA3F0EFE21092</span>
+<span id="cb4-3"><a href="#cb4-3"></a>gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>Look for <code>Good signature from "Ubuntu CD Image Automatic Signing Key"</code> with fingerprint <code>8439 38DF 228D 22F7 B374 2BC0 D94A A3F0 EFE2 1092</code>.</p>
-<div class="callout callout-style-default callout-titled" data-callout="note">
+</div>
+<p>Look for <code>Good signature from &quot;Ubuntu CD Image Automatic Signing Key&quot;</code> with fingerprint <code>8439 38DF 228D 22F7 B374 2BC0 D94A A3F0 EFE2 1092</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled" data-callout="note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -541,9 +562,9 @@ Note
 </div>
 </section>
 </section>
-<section id="flash-the-stick" class="level2">
+<section id="flash-the-stick" class="section level2">
 <h2 class="anchored" data-anchor-id="flash-the-stick">Flash the Stick</h2>
-<section id="rufus-windows" class="level3">
+<section id="rufus-windows" class="section level3">
 <h3 class="anchored" data-anchor-id="rufus-windows">Rufus (Windows)</h3>
 <ol type="1">
 <li>Insert the USB stick and run <code>rufus-4.15.exe</code>.</li>
@@ -554,15 +575,29 @@ Note
 <li>Wait for <code>READY</code>, then <code>CLOSE</code> and eject.</li>
 </ol>
 </section>
-<section id="balenaetcher-any-os" class="level3">
+<section id="balenaetcher-any-os" class="section level3">
 <h3 class="anchored" data-anchor-id="balenaetcher-any-os">balenaEtcher (any OS)</h3>
 <ol type="1">
+<li>Download the build for your CPU: <strong>Etcher for macOS (arm64)</strong> on Apple Silicon, x64 only on an Intel Mac. On macOS, drag it from the <code>.dmg</code> into <strong>Applications</strong> and approve the security prompt on first launch.</li>
 <li><code>Flash from file</code> → the ISO.</li>
-<li><code>Select target</code> → the stick. Etcher hides system disks by default, which is the main reason to prefer it if <code>dd</code> makes you nervous.</li>
+<li><code>Select target</code> → the stick, identified by capacity. Etcher hides system disks by default, which is the main reason to prefer it if <code>dd</code> makes you nervous.</li>
 <li><code>Flash!</code>, enter your password, wait for validation to finish.</li>
 </ol>
+<div class="callout callout-style-default callout-warning callout-titled" data-callout="warning">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After flashing, macOS may say the disk is not readable. Click <strong>Eject</strong>, never <strong>Initialize</strong>: the stick now holds Linux partitions macOS cannot read, and initializing erases the installer.</p>
+</div>
+</div>
 </section>
-<section id="raspberry-pi-imager-sd-cards-arm-images" class="level3">
+<section id="raspberry-pi-imager-sd-cards-arm-images" class="section level3">
 <h3 class="anchored" data-anchor-id="raspberry-pi-imager-sd-cards-arm-images">Raspberry Pi Imager (SD cards, ARM images)</h3>
 <ol type="1">
 <li><code>CHOOSE DEVICE</code> → your board, or <code>No filtering</code> for the generic <code>.img.xz</code>.</li>
@@ -572,28 +607,31 @@ Note
 <li><code>WRITE</code>.</li>
 </ol>
 </section>
-<section id="dd-macos" class="level3">
+<section id="dd-macos" class="section level3">
 <h3 class="anchored" data-anchor-id="dd-macos">dd (macOS)</h3>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a># 1. Identify the stick — note the disk number, e.g. disk4</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>diskutil list</span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a># 2. Unmount it (but do not eject it)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>diskutil unmountDisk /dev/disk4</span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a># 3. Write the image to the RAW device (/dev/rdiskN is much faster than /dev/diskN)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>sudo dd if=ubuntu-26.04-live-server-amd64.iso of=/dev/rdisk4 bs=4m</span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a># 4. Eject</span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>diskutil eject /dev/disk4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb5"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb5-1"><a href="#cb5-1"></a># 1. Identify the stick — note the disk number, e.g. disk4</span>
+<span id="cb5-2"><a href="#cb5-2"></a>diskutil list</span>
+<span id="cb5-3"><a href="#cb5-3"></a></span>
+<span id="cb5-4"><a href="#cb5-4"></a># 2. Unmount it (but do not eject it)</span>
+<span id="cb5-5"><a href="#cb5-5"></a>diskutil unmountDisk /dev/disk4</span>
+<span id="cb5-6"><a href="#cb5-6"></a></span>
+<span id="cb5-7"><a href="#cb5-7"></a># 3. Write the image to the RAW device (/dev/rdiskN is much faster than /dev/diskN)</span>
+<span id="cb5-8"><a href="#cb5-8"></a>sudo dd if=ubuntu-26.04-live-server-amd64.iso of=/dev/rdisk4 bs=4m</span>
+<span id="cb5-9"><a href="#cb5-9"></a></span>
+<span id="cb5-10"><a href="#cb5-10"></a># 4. Eject</span>
+<span id="cb5-11"><a href="#cb5-11"></a>diskutil eject /dev/disk4</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<div class="callout callout-style-default callout-titled" data-callout="note">
+</div>
+<div class="callout callout-style-default callout-note callout-titled" data-callout="note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -601,20 +639,23 @@ Note
 </div>
 </div>
 </section>
-<section id="dd-linux" class="level3">
+<section id="dd-linux" class="section level3">
 <h3 class="anchored" data-anchor-id="dd-linux">dd (Linux)</h3>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a># 1. Identify the stick by size and model</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>lsblk -o NAME,SIZE,MODEL,MOUNTPOINTS</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a># 2. Write, then flush kernel buffers before unplugging</span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>sudo dd if=ubuntu-26.04-live-server-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>sync</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb6"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb6-1"><a href="#cb6-1"></a># 1. Identify the stick by size and model</span>
+<span id="cb6-2"><a href="#cb6-2"></a>lsblk -o NAME,SIZE,MODEL,MOUNTPOINTS</span>
+<span id="cb6-3"><a href="#cb6-3"></a></span>
+<span id="cb6-4"><a href="#cb6-4"></a># 2. Write, then flush kernel buffers before unplugging</span>
+<span id="cb6-5"><a href="#cb6-5"></a>sudo dd if=ubuntu-26.04-live-server-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</span>
+<span id="cb6-6"><a href="#cb6-6"></a>sync</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Replace <code>sdX</code> with the whole device (<code>sdb</code>), never a partition (<code>sdb1</code>).</p>
 </section>
 </section>
-<section id="prepare-biosuefi-on-the-server" class="level2">
+<section id="prepare-biosuefi-on-the-server" class="section level2">
 <h2 class="anchored" data-anchor-id="prepare-biosuefi-on-the-server">Prepare BIOS/UEFI on the Server</h2>
 <p>Reboot the target machine and hold the setup key during power-on — <code>F2</code>, <code>F10</code>, <code>F12</code>, <code>Del</code>, or <code>Esc</code> depending on vendor. Then:</p>
 <ul>
@@ -626,15 +667,16 @@ Note
 <li><strong>Wake-on-LAN</strong>: enable if you want to power the box up remotely later.</li>
 </ul>
 <p>Save, exit, and boot the stick. After a few seconds you land on the installer’s language screen.</p>
+<p>To boot the stick once without changing the boot order, power on with the stick already inserted and tap the boot-menu key (<code>F11</code>, <code>F12</code>, <code>F8</code> or <code>Esc</code>, depending on the motherboard). Pick the entry named after the stick, such as <code>UEFI: SanDisk</code>. If it is missing, check the firmware settings above rather than picking an unfamiliar disk.</p>
 </section>
-<section id="run-the-installer" class="level2">
+<section id="run-the-installer" class="section level2">
 <h2 class="anchored" data-anchor-id="run-the-installer">Run the Installer</h2>
 <p>The installer is <code>subiquity</code>, a text UI driven with arrow keys, <code>Tab</code>, <code>Space</code>, and <code>Enter</code>. Screens in order:</p>
 <ol type="1">
 <li><strong>Language</strong> — English keeps log messages searchable.</li>
 <li><strong>Installer update</strong> — accept if offered; it pulls bug fixes for the installer itself.</li>
-<li><strong>Keyboard layout</strong> — set it correctly now or the password you type at first login will not be the one you set.</li>
-<li><strong>Type of install</strong> — <code>Ubuntu Server</code> (full). The <code>minimized</code> variant strips tooling meant for interactive administration, which is the opposite of what a homelab wants.</li>
+<li><strong>Keyboard layout</strong> — set it correctly now or the password you type at first login will not be the one you set. Pick the layout printed on the physical keys, not the one for your country: a US QWERTY keyboard in Korea is <code>English (US)</code>. Test symbol keys if the screen offers a test field.</li>
+<li><strong>Type of install</strong> — <code>Ubuntu Server</code> (full). The <code>minimized</code> variant strips tooling meant for interactive administration, which is the opposite of what a homelab wants. Leave <strong>Search for third-party drivers</strong> unchecked; install GPU drivers deliberately once SSH works.</li>
 <li><strong>Network</strong> — the installer tries DHCP on wired interfaces. Let it, and pin a static address after first boot (below); doing it here works too but is fiddlier in a text UI. Note the assigned IP shown on this screen.</li>
 <li><strong>Proxy</strong> — leave empty unless your network requires one.</li>
 <li><strong>Mirror</strong> — geolocated automatically. Leave as-is; a wrong mirror only slows downloads.</li>
@@ -642,106 +684,221 @@ Note
 <ul>
 <li><strong>Set up this disk as an LVM group</strong>: yes. LVM lets you grow, shrink, and snapshot volumes later without reinstalling.</li>
 <li><strong>Encrypt the LVM group with LUKS</strong>: only if the machine could be stolen. An encrypted server cannot boot unattended — it waits at a passphrase prompt after every power cut, which defeats a headless box.</li>
-</ul></li>
-<li><strong>Confirm destructive action</strong> — the last exit before the disk is wiped. Re-read the device name.</li>
-<li><strong>Profile</strong> — your name, a <strong>server hostname</strong> (used everywhere afterwards: <code>nas</code>, <code>lab01</code>), username, password. This user is an administrator with <code>sudo</code>.</li>
+<li><strong>Grow the root volume to <code>max</code>.</strong> The installer creates a 2G <code>/boot</code> partition and a volume group <code>ubuntu-vg</code>, but sizes the root volume <code>ubuntu-lv</code> at only <code>100G</code>. Under <strong>USED DEVICES</strong>, select <code>ubuntu-lv</code> → <strong>Edit</strong>, keep <code>ext4</code> and mount point <code>/</code>, set <strong>Size</strong> to <code>max</code>, then <strong>Save</strong>. Otherwise the rest of the disk sits unallocated inside the volume group.</li>
+</ul>
+</li>
+<li><strong>Confirm destructive action</strong> — the last exit before the disk is wiped. Re-read the device name, and check the summary lists the target disk by model and capacity, not the installer stick.</li>
+<li><strong>Profile</strong> — your name, a <strong>server hostname</strong> (used everywhere afterwards: <code>nas</code>, <code>lab01</code>), username, password. This user is an administrator with <code>sudo</code>. Keep the password in a password manager; after SSH hardening it is still needed for <code>sudo</code> and the local console.</li>
 <li><strong>Ubuntu Pro</strong> — skip here, attach later in one command.</li>
 <li><strong>SSH</strong> — check <code>Install OpenSSH server</code>. Then set <code>Import SSH identity</code> to <code>from GitHub</code> and enter your GitHub username to pull your public keys. Importing a key disables password authentication automatically.</li>
 <li><strong>Featured snaps</strong> — select nothing. Install what you need later, from the repo you actually want it from.</li>
 <li><strong>Install log</strong> — wait for <code>Reboot Now</code>, then pull the USB stick when prompted.</li>
 </ol>
-<div class="callout callout-style-default callout-titled" data-callout="note">
+<div class="callout callout-style-default callout-note callout-titled" data-callout="note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>No SSH keys on GitHub yet? Generate a pair on your laptop first — see <a href="../../notes/002-devops/001-git-github/001-setup.html#ssh-key-authentication">Git &amp; GitHub Setup</a> — and push the public key there before you reach this screen. Otherwise you fall back to password login and have to run <code>ssh-copy-id</code> afterwards.</p>
+<p>No SSH keys on GitHub yet? Generate a pair on your laptop first — see <a href="../002-devops/001-git-github/001-setup.html#ssh-key-authentication">Git &amp; GitHub Setup</a> — and push the public key there before you reach this screen. Otherwise you fall back to password login and have to run <code>ssh-copy-id</code> afterwards.</p>
 </div>
 </div>
 </section>
-<section id="first-login" class="level2">
+<section id="first-login" class="section level2">
 <h2 class="anchored" data-anchor-id="first-login">First Login</h2>
 <p>On the server console, log in and find its address:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>ip -brief address</span>
-<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>hostnamectl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb7"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb7-1"><a href="#cb7-1"></a>ip -brief address</span>
+<span id="cb7-2"><a href="#cb7-2"></a>hostnamectl</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
+</div>
+<section id="verify-the-host-key" class="section level3">
+<h3 class="anchored" data-anchor-id="verify-the-host-key">Verify the host key</h3>
 <p>From your laptop:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>ssh &lt;username&gt;@&lt;ip-address&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb8"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb8-1"><a href="#cb8-1"></a>ssh &lt;username&gt;@&lt;ip-address&gt;</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>If you skipped the key import, copy your key over now and never type that password again:</p>
+</div>
+<p>The first connection prints <code>The authenticity of host ... can&#39;t be established</code> with an ED25519 <code>SHA256:</code> fingerprint. Compare it with the server’s own, read on the local console:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>ssh-copy-id &lt;username&gt;@&lt;ip-address&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb9"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb9-1"><a href="#cb9-1"></a>sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>Unplug the monitor and keyboard. Everything below is over SSH.</p>
+</div>
+<ul>
+<li><strong>Type <code>yes</code> only if the fingerprints match.</strong> The laptop then records the key in <code>~/.ssh/known_hosts</code> and warns if it ever changes.</li>
+</ul>
 </section>
-<section id="baseline-hardening-and-housekeeping" class="level2">
+<section id="install-your-public-key" class="section level3">
+<h3 class="anchored" data-anchor-id="install-your-public-key">Install your public key</h3>
+<p>If you skipped the key import, copy your existing public key over now. Reuse a key you already have; never copy a private key to the server.</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb10"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb10-1"><a href="#cb10-1"></a>ssh-copy-id -i ~/.ssh/id_ed25519.pub &lt;username&gt;@&lt;ip-address&gt;</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>Prove the key works on its own, with password fallback switched off:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb11"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb11-1"><a href="#cb11-1"></a>ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no \</span>
+<span id="cb11-2"><a href="#cb11-2"></a>  -i ~/.ssh/id_ed25519 &lt;username&gt;@&lt;ip-address&gt;</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>A passphrase prompt here is the key’s own passphrase, which is fine.</p>
+</section>
+<section id="add-an-ssh-alias" class="section level3">
+<h3 class="anchored" data-anchor-id="add-an-ssh-alias">Add an SSH alias</h3>
+<p>Append to <code>~/.ssh/config</code> on the laptop, keeping existing entries:</p>
+<div class="term" data-title="text">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb12"><pre class="sourceCode numberSource text"><code class="sourceCode text"><span id="cb12-1"><a href="#cb12-1"></a># ~/.ssh/config</span>
+<span id="cb12-2"><a href="#cb12-2"></a>Host &lt;hostname&gt;</span>
+<span id="cb12-3"><a href="#cb12-3"></a>    HostName &lt;ip-address&gt;</span>
+<span id="cb12-4"><a href="#cb12-4"></a>    User &lt;username&gt;</span>
+<span id="cb12-5"><a href="#cb12-5"></a>    IdentityFile ~/.ssh/id_ed25519</span>
+<span id="cb12-6"><a href="#cb12-6"></a>    IdentitiesOnly yes</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>Now <code>ssh &lt;hostname&gt;</code> connects. The alias is client-side only, not DNS: if the server’s IP changes, update <code>HostName</code>. <code>IdentitiesOnly yes</code> stops SSH offering every key in the agent, which matters when you hold several (personal and work).</p>
+</section>
+<section id="reboot-once-before-going-headless" class="section level3">
+<h3 class="anchored" data-anchor-id="reboot-once-before-going-headless">Reboot once before going headless</h3>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb13"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb13-1"><a href="#cb13-1"></a>sudo apt update &amp;&amp; sudo apt upgrade</span>
+<span id="cb13-2"><a href="#cb13-2"></a>whoami; hostname; hostname -I; df -h /</span>
+<span id="cb13-3"><a href="#cb13-3"></a>sudo reboot</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p><code>df -h /</code> shows slightly less than the volume size because of filesystem overhead. Reconnect with <code>ssh &lt;hostname&gt;</code> after the reboot. Keep the monitor and keyboard attached until this reconnect works; everything below is over SSH.</p>
+</section>
+</section>
+<section id="baseline-hardening-and-housekeeping" class="section level2">
 <h2 class="anchored" data-anchor-id="baseline-hardening-and-housekeeping">Baseline Hardening and Housekeeping</h2>
 <p>Run these once, in order. Each is small and independently useful.</p>
-<section id="patch-everything" class="level3">
+<section id="patch-everything" class="section level3">
 <h3 class="anchored" data-anchor-id="patch-everything">Patch Everything</h3>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>sudo apt update &amp;&amp; sudo apt full-upgrade -y</span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>sudo reboot        # only if /var/run/reboot-required exists</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb14"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb14-1"><a href="#cb14-1"></a>sudo apt update &amp;&amp; sudo apt full-upgrade -y</span>
+<span id="cb14-2"><a href="#cb14-2"></a>sudo reboot        # only if /var/run/reboot-required exists</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Check whether a reboot is actually needed:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>ls /var/run/reboot-required 2&gt;/dev/null &amp;&amp; cat /var/run/reboot-required.pkgs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb15"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb15-1"><a href="#cb15-1"></a>ls /var/run/reboot-required 2&gt;/dev/null &amp;&amp; cat /var/run/reboot-required.pkgs</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
-<section id="hostname-and-timezone" class="level3">
+<section id="hostname-and-timezone" class="section level3">
 <h3 class="anchored" data-anchor-id="hostname-and-timezone">Hostname and Timezone</h3>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>sudo hostnamectl set-hostname lab01</span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>sudo timedatectl set-timezone Asia/Seoul</span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>timedatectl status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb16"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb16-1"><a href="#cb16-1"></a>sudo hostnamectl set-hostname lab01</span>
+<span id="cb16-2"><a href="#cb16-2"></a>sudo timedatectl set-timezone Asia/Seoul</span>
+<span id="cb16-3"><a href="#cb16-3"></a>timedatectl status</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>26.04 uses <strong>chrony</strong> as the time daemon (it replaced <code>systemd-timesyncd</code> for new installs) with authenticated NTP against Canonical’s servers. Confirm sync:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>chronyc tracking</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb17"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb17-1"><a href="#cb17-1"></a>chronyc tracking</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
-<section id="static-ip-with-netplan" class="level3">
+<section id="static-ip-with-netplan" class="section level3">
 <h3 class="anchored" data-anchor-id="static-ip-with-netplan">Static IP with Netplan</h3>
-<p>A server whose address moves is a server you cannot find. Either reserve a DHCP lease on your router (simplest, keeps config in one place) or pin it on the host. For the latter, find the interface name and write a new Netplan file — do not edit the cloud-init one:</p>
+<p>A server whose address moves is a server you cannot find. Either reserve a DHCP lease on your router (simplest, keeps config in one place) or pin it on the host. Do one, never both: a host static IP inside the router’s DHCP pool can collide with another device.</p>
+<section id="check-the-server-is-on-the-private-lan-first" class="section level4">
+<h4 class="anchored" data-anchor-id="check-the-server-is-on-the-private-lan-first">Check the server is on the private LAN first</h4>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a>ip -brief link</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb18"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb18-1"><a href="#cb18-1"></a>ip -br link</span>
+<span id="cb18-2"><a href="#cb18-2"></a>ip -4 -br addr show &lt;interface&gt;</span>
+<span id="cb18-3"><a href="#cb18-3"></a>ip -4 route show default</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<ul>
+<li><strong>Compare the server’s gateway with the laptop’s.</strong> Both should be on the same private range (<code>192.168.x.x</code>, <code>172.16–31.x.x</code>, <code>10.x.x.x</code>).</li>
+<li><strong>A public IP means the cable is in the wrong box.</strong> Some ISP setups pair a modem or wall switch with a separate Wi-Fi router. A port on the modem hands out a public address with no router firewall in front.</li>
+<li><strong>Move the server’s cable to a LAN port on the router, not WAN.</strong> Then reconnect at the new IP and update <code>HostName</code> in <code>~/.ssh/config</code>.</li>
+</ul>
+</section>
+<section id="reserve-the-address-on-the-router" class="section level4">
+<h4 class="anchored" data-anchor-id="reserve-the-address-on-the-router">Reserve the address on the router</h4>
+<ol type="1">
+<li>Note the wired interface’s MAC address from <code>ip -br link</code>.</li>
+<li>Open the router’s admin page at its gateway address (<code>http://&lt;gateway-ip&gt;</code>). If it does not load, test <code>nc -vz -G 3 &lt;gateway-ip&gt; 80</code> and <code>443</code>; a ping reply alone does not prove the web UI is there.</li>
+<li>Log in with the router admin account, not the server’s. If prompted to change a default login, set a unique one and store it in a password manager.</li>
+<li>Find the DHCP reservation screen. Labels vary by firmware: <code>DHCP reservation</code>, <code>Static lease</code>, <code>Address reservation</code>; on Korean ISP routers <code>수동 IP 할당 설정</code>, <code>DHCP 고정 할당</code> or <code>IP 주소 고정 할당</code>. For example, <code>장치설정</code> → <code>네트워크 관리</code> → <code>LAN 연결 설정</code>.</li>
+<li>Add the server’s MAC, its current private IP and a description, then save or apply. Leave any “this PC” shortcut unchecked; it fills in the laptop’s MAC, not the server’s.</li>
+<li>Confirm the entry is listed, <code>sudo reboot</code>, and check <code>ip -4 -br addr show &lt;interface&gt;</code> returns the same address.</li>
+</ol>
+<p>Leave the server on DHCP; the router now always hands it the same address.</p>
+</section>
+<section id="or-pin-it-on-the-host-with-netplan" class="section level4">
+<h4 class="anchored" data-anchor-id="or-pin-it-on-the-host-with-netplan">Or pin it on the host with Netplan</h4>
+<p>Find the interface name and write a new Netplan file — do not edit the cloud-init one:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb19"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb19-1"><a href="#cb19-1"></a>ip -brief link</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>sudo tee /etc/netplan/99-homelab.yaml &gt; /dev/null &lt;&lt;'EOF'</span>
-<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>network:</span>
-<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>  version: 2</span>
-<span id="cb15-4"><a href="#cb15-4" aria-label="4"></a>  renderer: networkd</span>
-<span id="cb15-5"><a href="#cb15-5" aria-label="5"></a>  ethernets:</span>
-<span id="cb15-6"><a href="#cb15-6" aria-label="6"></a>    enp1s0:</span>
-<span id="cb15-7"><a href="#cb15-7" aria-label="7"></a>      dhcp4: false</span>
-<span id="cb15-8"><a href="#cb15-8" aria-label="8"></a>      addresses:</span>
-<span id="cb15-9"><a href="#cb15-9" aria-label="9"></a>        - 192.168.0.50/24</span>
-<span id="cb15-10"><a href="#cb15-10" aria-label="10"></a>      routes:</span>
-<span id="cb15-11"><a href="#cb15-11" aria-label="11"></a>        - to: default</span>
-<span id="cb15-12"><a href="#cb15-12" aria-label="12"></a>          via: 192.168.0.1</span>
-<span id="cb15-13"><a href="#cb15-13" aria-label="13"></a>      nameservers:</span>
-<span id="cb15-14"><a href="#cb15-14" aria-label="14"></a>        addresses: [192.168.0.1, 1.1.1.1]</span>
-<span id="cb15-15"><a href="#cb15-15" aria-label="15"></a>EOF</span>
-<span id="cb15-16"><a href="#cb15-16" aria-label="16"></a>sudo chmod 600 /etc/netplan/99-homelab.yaml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb20"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb20-1"><a href="#cb20-1"></a>sudo tee /etc/netplan/99-homelab.yaml &gt; /dev/null &lt;&lt;&#39;EOF&#39;</span>
+<span id="cb20-2"><a href="#cb20-2"></a>network:</span>
+<span id="cb20-3"><a href="#cb20-3"></a>  version: 2</span>
+<span id="cb20-4"><a href="#cb20-4"></a>  renderer: networkd</span>
+<span id="cb20-5"><a href="#cb20-5"></a>  ethernets:</span>
+<span id="cb20-6"><a href="#cb20-6"></a>    enp1s0:</span>
+<span id="cb20-7"><a href="#cb20-7"></a>      dhcp4: false</span>
+<span id="cb20-8"><a href="#cb20-8"></a>      addresses:</span>
+<span id="cb20-9"><a href="#cb20-9"></a>        - 192.168.0.50/24</span>
+<span id="cb20-10"><a href="#cb20-10"></a>      routes:</span>
+<span id="cb20-11"><a href="#cb20-11"></a>        - to: default</span>
+<span id="cb20-12"><a href="#cb20-12"></a>          via: 192.168.0.1</span>
+<span id="cb20-13"><a href="#cb20-13"></a>      nameservers:</span>
+<span id="cb20-14"><a href="#cb20-14"></a>        addresses: [192.168.0.1, 1.1.1.1]</span>
+<span id="cb20-15"><a href="#cb20-15"></a>EOF</span>
+<span id="cb20-16"><a href="#cb20-16"></a>sudo chmod 600 /etc/netplan/99-homelab.yaml</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Apply with the safety net — <code>netplan try</code> reverts automatically after 120 seconds if you do not confirm, so a typo cannot lock you out:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a>sudo netplan try</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb21"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb21-1"><a href="#cb21-1"></a>sudo netplan try</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<div class="callout callout-style-default callout-titled" data-callout="note">
+</div>
+<div class="callout callout-style-default callout-note callout-titled" data-callout="note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -749,25 +906,54 @@ Note
 </div>
 </div>
 </section>
-<section id="lock-down-ssh" class="level3">
+</section>
+<section id="lock-down-ssh" class="section level3">
 <h3 class="anchored" data-anchor-id="lock-down-ssh">Lock Down SSH</h3>
-<p>Never edit <code>/etc/ssh/sshd_config</code> directly; drop a file into the include directory so package upgrades stay conflict-free.</p>
+<p>Never edit <code>/etc/ssh/sshd_config</code> directly; drop a file into the include directory so package upgrades stay conflict-free. Name it with a <strong>low</strong> number:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>sudo tee /etc/ssh/sshd_config.d/99-homelab.conf &gt; /dev/null &lt;&lt;'EOF'</span>
-<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>PermitRootLogin no</span>
-<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>PasswordAuthentication no</span>
-<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>KbdInteractiveAuthentication no</span>
-<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>EOF</span>
-<span id="cb17-6"><a href="#cb17-6" aria-label="6"></a>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb22"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb22-1"><a href="#cb22-1"></a>sudo tee /etc/ssh/sshd_config.d/01-homelab.conf &gt; /dev/null &lt;&lt;&#39;EOF&#39;</span>
+<span id="cb22-2"><a href="#cb22-2"></a>PermitRootLogin no</span>
+<span id="cb22-3"><a href="#cb22-3"></a>PasswordAuthentication no</span>
+<span id="cb22-4"><a href="#cb22-4"></a>PubkeyAuthentication yes</span>
+<span id="cb22-5"><a href="#cb22-5"></a>KbdInteractiveAuthentication no</span>
+<span id="cb22-6"><a href="#cb22-6"></a>EOF</span>
+<span id="cb22-7"><a href="#cb22-7"></a>sudo sshd -t</span>
+<span id="cb22-8"><a href="#cb22-8"></a>sudo sshd -T | grep -E &#39;^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin) &#39;</span>
+<span id="cb22-9"><a href="#cb22-9"></a>sudo systemctl reload ssh</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p><code>sshd -t</code> validates the config first — reloading a broken config is how people lose access to headless machines.</p>
-<div class="callout callout-style-default callout-titled" data-callout="warning">
+</div>
+<ul>
+<li><strong>Prefix the file <code>01-</code>, not <code>99-</code>.</strong> For these directives sshd keeps the <strong>first</strong> value it reads, and include files load in lexical order. The installer’s <code>50-cloud-init.conf</code> sets <code>PasswordAuthentication yes</code>, so a <code>99-</code> file loses to it silently.</li>
+<li><strong>Check effective values with <code>sshd -T</code>, not the file.</strong> <code>sshd -t</code> only validates syntax — reloading a broken config is how people lose access to headless machines. <code>sshd -T</code> shows what sshd will actually enforce; expect <code>passwordauthentication no</code>.</li>
+<li><strong>Leave <code>50-cloud-init.conf</code> alone.</strong> It is generated provisioning config; override it from your own file instead.</li>
+</ul>
+<p>To see which file sets what:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb23"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb23-1"><a href="#cb23-1"></a>sudo grep -RnE &#39;^[[:space:]]*(Include|PasswordAuthentication|PubkeyAuthentication|KbdInteractiveAuthentication)&#39; \</span>
+<span id="cb23-2"><a href="#cb23-2"></a>  /etc/ssh/sshd_config /etc/ssh/sshd_config.d/</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p><code>Match</code> blocks apply per connection; check those with <code>sshd -T -C user=&lt;username&gt;,host=&lt;host&gt;,addr=&lt;ip&gt;</code>.</p>
+<p>From a second terminal, prove a password-only login is now refused:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb24"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb24-1"><a href="#cb24-1"></a>ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password \</span>
+<span id="cb24-2"><a href="#cb24-2"></a>  -o KbdInteractiveAuthentication=no &lt;hostname&gt;</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>Expect <code>Permission denied (publickey)</code>, then confirm a normal <code>ssh &lt;hostname&gt;</code> still works.</p>
+<div class="callout callout-style-default callout-warning callout-titled" data-callout="warning">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -776,128 +962,242 @@ Warning
 </div>
 <p>26.04 ships OpenSSH 10.2, which drops DSA keys entirely and negotiates post-quantum key exchange (<code>mlkem768x25519-sha256</code>) by default. <code>PerSourcePenalties</code> is also on by default, temporarily blocking addresses that keep failing authentication — useful, and one reason <code>fail2ban</code> is now optional rather than essential.</p>
 </section>
-<section id="firewall" class="level3">
+<section id="firewall" class="section level3">
 <h3 class="anchored" data-anchor-id="firewall">Firewall</h3>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a>sudo ufw allow OpenSSH</span>
-<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a>sudo ufw enable</span>
-<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>sudo ufw status verbose</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb25"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb25-1"><a href="#cb25-1"></a>sudo ufw allow OpenSSH</span>
+<span id="cb25-2"><a href="#cb25-2"></a>sudo ufw enable</span>
+<span id="cb25-3"><a href="#cb25-3"></a>sudo ufw status verbose</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p>Order matters: allow SSH <em>before</em> enabling, or you cut your own connection.</p>
+</div>
+<p>Order matters: allow SSH <em>before</em> enabling, or you cut your own connection. Keep the current session open and open a fresh <code>ssh &lt;hostname&gt;</code> in a second terminal before trusting it. Expected status:</p>
+<div class="term" data-title="text">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb26"><pre class="sourceCode numberSource text"><code class="sourceCode text"><span id="cb26-1"><a href="#cb26-1"></a>Status: active</span>
+<span id="cb26-2"><a href="#cb26-2"></a>Logging: on (low)</span>
+<span id="cb26-3"><a href="#cb26-3"></a>Default: deny (incoming), allow (outgoing), disabled (routed)</span>
+<span id="cb26-4"><a href="#cb26-4"></a>22/tcp (OpenSSH)           ALLOW IN    Anywhere</span>
+<span id="cb26-5"><a href="#cb26-5"></a>22/tcp (OpenSSH (v6))      ALLOW IN    Anywhere (v6)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<ul>
+<li><strong>Open application ports only when a service needs them.</strong> Docker-published ports bypass UFW; see <a href="005-docker.html#decide-exposure-before-publishing-a-port">Docker</a>.</li>
+<li><strong>Keep SSH off the public internet.</strong> Port-forwarding 22 on the router is not a remote-access plan; pick one deliberately (VPN, Tailscale) when you need it.</li>
+</ul>
 </section>
-<section id="automatic-security-updates" class="level3">
+<section id="automatic-security-updates" class="section level3">
 <h3 class="anchored" data-anchor-id="automatic-security-updates">Automatic Security Updates</h3>
+<p>26.04 Server ships <code>unattended-upgrades</code> installed and enabled. Check before changing anything:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a>sudo apt install -y unattended-upgrades</span>
-<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a>sudo dpkg-reconfigure --priority=low unattended-upgrades</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb27"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb27-1"><a href="#cb27-1"></a>dpkg-query -W -f=&#39;${Status}\n&#39; unattended-upgrades</span>
+<span id="cb27-2"><a href="#cb27-2"></a>cat /etc/apt/apt.conf.d/20auto-upgrades</span>
+<span id="cb27-3"><a href="#cb27-3"></a>systemctl status apt-daily-upgrade.timer --no-pager</span>
+<span id="cb27-4"><a href="#cb27-4"></a>sudo sed -n &#39;1,100p&#39; /etc/apt/apt.conf.d/50unattended-upgrades</span>
+<span id="cb27-5"><a href="#cb27-5"></a>apt-config shell AutoReboot Unattended-Upgrade::Automatic-Reboot</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<p>Defaults on a fresh 26.04.1 install:</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Check
+</th>
+<th>Default
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>package
+</td>
+<td><code>install ok installed</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>20auto-upgrades</code>
+</td>
+<td><code>Update-Package-Lists &quot;1&quot;</code>, <code>Unattended-Upgrade &quot;1&quot;</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>apt-daily-upgrade.timer</code>
+</td>
+<td><code>enabled</code>, <code>active (waiting)</code>
+</td>
+</tr>
+<tr class="even">
+<td>allowed origins
+</td>
+<td>release, <code>-security</code>, ESM apps/infra security
+</td>
+</tr>
+<tr class="odd">
+<td><code>-updates</code>, <code>-proposed</code>, <code>-backports</code>
+</td>
+<td>commented out
+</td>
+</tr>
+<tr class="even">
+<td>automatic reboot
+</td>
+<td>off (<code>apt-config</code> prints nothing)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Expect security fixes only.</strong> Ordinary bug-fix updates still need a manual <code>apt upgrade</code>. The ESM origins do nothing until Ubuntu Pro is attached.</li>
+</ul>
+<p>If the package is missing:</p>
+<div class="term" data-title="shell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb28"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb28-1"><a href="#cb28-1"></a>sudo apt install -y unattended-upgrades</span>
+<span id="cb28-2"><a href="#cb28-2"></a>sudo dpkg-reconfigure --priority=low unattended-upgrades</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Optionally let it reboot itself in the small hours when a kernel update requires it:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>sudo tee /etc/apt/apt.conf.d/52homelab-reboot &gt; /dev/null &lt;&lt;'EOF'</span>
-<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>Unattended-Upgrade::Automatic-Reboot "true";</span>
-<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>Unattended-Upgrade::Automatic-Reboot-Time "04:30";</span>
-<span id="cb20-4"><a href="#cb20-4" aria-label="4"></a>EOF</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb29"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb29-1"><a href="#cb29-1"></a>sudo tee /etc/apt/apt.conf.d/52homelab-reboot &gt; /dev/null &lt;&lt;&#39;EOF&#39;</span>
+<span id="cb29-2"><a href="#cb29-2"></a>Unattended-Upgrade::Automatic-Reboot &quot;true&quot;;</span>
+<span id="cb29-3"><a href="#cb29-3"></a>Unattended-Upgrade::Automatic-Reboot-Time &quot;04:30&quot;;</span>
+<span id="cb29-4"><a href="#cb29-4"></a>EOF</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Dry-run to see what it would do:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a>sudo unattended-upgrade --dry-run --debug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb30"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb30-1"><a href="#cb30-1"></a>sudo unattended-upgrade --dry-run --debug</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
-<section id="attach-ubuntu-pro-free" class="level3">
+<section id="attach-ubuntu-pro-free" class="section level3">
 <h3 class="anchored" data-anchor-id="attach-ubuntu-pro-free">Attach Ubuntu Pro (Free)</h3>
 <p>Free for personal use on up to 5 machines. It extends security coverage from 5 to 10 years, adds ESM for the much larger <code>universe</code> repository, and enables Livepatch (kernel patches without reboots — now on ARM64 too). Get a token from <a href="https://ubuntu.com/pro/dashboard">ubuntu.com/pro/dashboard</a>:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>sudo pro attach &lt;your-token&gt;</span>
-<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>sudo pro status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb31"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb31-1"><a href="#cb31-1"></a>sudo pro attach &lt;your-token&gt;</span>
+<span id="cb31-2"><a href="#cb31-2"></a>sudo pro status</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
 </section>
-<section id="laptop-and-power-behaviour" class="level2">
+<section id="laptop-and-power-behaviour" class="section level2">
 <h2 class="anchored" data-anchor-id="laptop-and-power-behaviour">Laptop and Power Behaviour</h2>
 <p>If the server is a laptop, it will suspend when you close the lid and vanish from the network. Tell <code>logind</code> to ignore the lid:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a>sudo mkdir -p /etc/systemd/logind.conf.d</span>
-<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>sudo tee /etc/systemd/logind.conf.d/99-homelab.conf &gt; /dev/null &lt;&lt;'EOF'</span>
-<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>[Login]</span>
-<span id="cb23-4"><a href="#cb23-4" aria-label="4"></a>HandleLidSwitch=ignore</span>
-<span id="cb23-5"><a href="#cb23-5" aria-label="5"></a>HandleLidSwitchDocked=ignore</span>
-<span id="cb23-6"><a href="#cb23-6" aria-label="6"></a>HandleLidSwitchExternalPower=ignore</span>
-<span id="cb23-7"><a href="#cb23-7" aria-label="7"></a>EOF</span>
-<span id="cb23-8"><a href="#cb23-8" aria-label="8"></a>sudo systemctl restart systemd-logind</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb32"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb32-1"><a href="#cb32-1"></a>sudo mkdir -p /etc/systemd/logind.conf.d</span>
+<span id="cb32-2"><a href="#cb32-2"></a>sudo tee /etc/systemd/logind.conf.d/99-homelab.conf &gt; /dev/null &lt;&lt;&#39;EOF&#39;</span>
+<span id="cb32-3"><a href="#cb32-3"></a>[Login]</span>
+<span id="cb32-4"><a href="#cb32-4"></a>HandleLidSwitch=ignore</span>
+<span id="cb32-5"><a href="#cb32-5"></a>HandleLidSwitchDocked=ignore</span>
+<span id="cb32-6"><a href="#cb32-6"></a>HandleLidSwitchExternalPower=ignore</span>
+<span id="cb32-7"><a href="#cb32-7"></a>EOF</span>
+<span id="cb32-8"><a href="#cb32-8"></a>sudo systemctl restart systemd-logind</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>For any headless machine, mask sleep outright:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a>sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb33"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb33-1"><a href="#cb33-1"></a>sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 </section>
-<section id="lts-specifics-worth-knowing" class="level2">
+<section id="lts-specifics-worth-knowing" class="section level2">
 <h2 class="anchored" data-anchor-id="lts-specifics-worth-knowing">26.04 LTS Specifics Worth Knowing</h2>
 <p>Coming from 24.04 or from older tutorials, these changes bite:</p>
 <ul>
-<li><p><strong><code>sudo</code> is now <code>sudo-rs</code></strong>, a Rust reimplementation. It reads the same <code>/etc/sudoers</code> and <code>/etc/sudoers.d/</code>, so ordinary use is identical. Exotic options may be unsupported; the original is still installed as <code>sudo.ws</code>.</p></li>
-<li><p><strong>Core utilities come from <code>rust-coreutils</code></strong> (uutils). GNU versions remain available with a <code>gnu</code> prefix, e.g.&nbsp;<code>gnuls</code>, <code>gnusort</code>. Scripts relying on GNU-only flags may need it. To switch the whole system:</p>
+<li><p><strong><code>sudo</code> is now <code>sudo-rs</code></strong>, a Rust reimplementation. It reads the same <code>/etc/sudoers</code> and <code>/etc/sudoers.d/</code>, so ordinary use is identical. Exotic options may be unsupported; the original is still installed as <code>sudo.ws</code>.</p>
+</li>
+<li><p><strong>Core utilities come from <code>rust-coreutils</code></strong> (uutils). GNU versions remain available with a <code>gnu</code> prefix, e.g. <code>gnuls</code>, <code>gnusort</code>. Scripts relying on GNU-only flags may need it. To switch the whole system:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a># GNU</span>
-<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>sudo apt install coreutils-from-gnu --allow-remove-essential</span>
-<span id="cb25-3"><a href="#cb25-3" aria-label="3"></a># back to Rust</span>
-<span id="cb25-4"><a href="#cb25-4" aria-label="4"></a>sudo apt install coreutils-from-uutils --allow-remove-essential</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb34"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb34-1"><a href="#cb34-1"></a># GNU</span>
+<span id="cb34-2"><a href="#cb34-2"></a>sudo apt install coreutils-from-gnu --allow-remove-essential</span>
+<span id="cb34-3"><a href="#cb34-3"></a># back to Rust</span>
+<span id="cb34-4"><a href="#cb34-4"></a>sudo apt install coreutils-from-uutils --allow-remove-essential</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
-<p><code>cp</code>, <code>mv</code>, and <code>rm</code> are still GNU implementations regardless.</p></li>
-<li><p><strong>cgroup v1 is gone</strong> (systemd 259). Any container runtime or tooling still expecting the legacy hierarchy will not start. Current Docker and k3s are fine.</p></li>
-<li><p><strong><code>/tmp</code> is a tmpfs</strong>, so it lives in RAM and is wiped on reboot. Do not stage a 40 GB restore there.</p></li>
-<li><p><strong>APT 3</strong> removed <code>apt-key</code>. Third-party repos must place their key in <code>/etc/apt/keyrings/</code> and reference it with <code>signed-by=</code>.</p></li>
-<li><p><strong>System V init script support is deprecated</strong> — this is the last LTS that honours it. Write systemd units.</p></li>
+</div>
+<p><code>cp</code>, <code>mv</code>, and <code>rm</code> are still GNU implementations regardless.</p>
+</li>
+<li><p><strong>cgroup v1 is gone</strong> (systemd 259). Any container runtime or tooling still expecting the legacy hierarchy will not start. Current Docker and k3s are fine.</p>
+</li>
+<li><p><strong><code>/tmp</code> is a tmpfs</strong>, so it lives in RAM and is wiped on reboot. Do not stage a 40 GB restore there.</p>
+</li>
+<li><p><strong>APT 3</strong> removed <code>apt-key</code>. Third-party repos must place their key in <code>/etc/apt/keyrings/</code> and reference it with <code>signed-by=</code>.</p>
+</li>
+<li><p><strong>System V init script support is deprecated</strong> — this is the last LTS that honours it. Write systemd units.</p>
+</li>
 <li><p><strong><code>amd64v3</code> packages are opt-in</strong> and build for the <code>x86-64-v3</code> microarchitecture (roughly any AMD64 CPU from the last decade). Free performance if your hardware qualifies:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>echo 'APT::Architecture-Variants "amd64v3";' | sudo tee /etc/apt/apt.conf.d/99enable-amd64v3</span>
-<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>sudo apt update &amp;&amp; sudo apt upgrade</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></li>
-<li><p><strong>The real-time kernel is free</strong> in 26.04, outside Ubuntu Pro. Irrelevant for most homelabs, handy for audio or industrial I/O.</p></li>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb35"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb35-1"><a href="#cb35-1"></a>echo &#39;APT::Architecture-Variants &quot;amd64v3&quot;;&#39; | sudo tee /etc/apt/apt.conf.d/99enable-amd64v3</span>
+<span id="cb35-2"><a href="#cb35-2"></a>sudo apt update &amp;&amp; sudo apt upgrade</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+</li>
+<li><p><strong>The real-time kernel is free</strong> in 26.04, outside Ubuntu Pro. Irrelevant for most homelabs, handy for audio or industrial I/O.</p>
+</li>
 </ul>
 </section>
-<section id="where-to-go-next" class="level2">
-<h2 class="anchored" data-anchor-id="where-to-go-next">Where to Go Next</h2>
-<p>Container runtime, from Docker’s own repo (it resolves to the <code>resolute</code> suite for 26.04):</p>
+<section id="prove-the-server-runs-headless" class="section level2">
+<h2 class="anchored" data-anchor-id="prove-the-server-runs-headless">Prove the Server Runs Headless</h2>
+<p>Once key login, the IP reservation, UFW and (if installed) Docker all work, unplug the monitor, keyboard and mouse. Keep power and Ethernet connected.</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a>sudo install -m 0755 -d /etc/apt/keyrings</span>
-<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc</span>
-<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>sudo chmod a+r /etc/apt/keyrings/docker.asc</span>
-<span id="cb27-4"><a href="#cb27-4" aria-label="4"></a>echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \</span>
-<span id="cb27-5"><a href="#cb27-5" aria-label="5"></a>https://download.docker.com/linux/ubuntu $(. /etc/os-release &amp;&amp; echo "$VERSION_CODENAME") stable" \</span>
-<span id="cb27-6"><a href="#cb27-6" aria-label="6"></a>  | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null</span>
-<span id="cb27-7"><a href="#cb27-7" aria-label="7"></a>sudo apt update</span>
-<span id="cb27-8"><a href="#cb27-8" aria-label="8"></a>sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</span>
-<span id="cb27-9"><a href="#cb27-9" aria-label="9"></a>sudo usermod -aG docker $USER   # log out and back in to take effect</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb36"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb36-1"><a href="#cb36-1"></a>ssh &lt;hostname&gt;</span>
+<span id="cb36-2"><a href="#cb36-2"></a>sudo reboot</span>
+<span id="cb36-3"><a href="#cb36-3"></a># wait for boot, then from the laptop</span>
+<span id="cb36-4"><a href="#cb36-4"></a>ssh &lt;hostname&gt;</span>
+<span id="cb36-5"><a href="#cb36-5"></a>hostname</span>
+<span id="cb36-6"><a href="#cb36-6"></a>systemctl is-active ssh docker</span>
+<span id="cb36-7"><a href="#cb36-7"></a>ip -4 -br addr show &lt;interface&gt;</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
+</div>
+<p>Expect the hostname, <code>active</code> for each service and the reserved IP. Only now is the console safe to put away.</p>
+</section>
+<section id="where-to-go-next" class="section level2">
+<h2 class="anchored" data-anchor-id="where-to-go-next">Where to Go Next</h2>
+<p>Container runtime: <a href="005-docker.html">Docker</a>.</p>
 <p>Or skip straight to the orchestrator this section uses:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a>curl -sfL https://get.k3s.io | sh -</span>
-<span id="cb28-2"><a href="#cb28-2" aria-label="2"></a>sudo k3s kubectl get nodes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-titled" data-callout="note">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Adding your user to the <code>docker</code> group is equivalent to giving it root — the daemon runs as root and the socket is the API. Fine on a homelab you own, not fine on a shared host.</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb37"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb37-1"><a href="#cb37-1"></a>curl -sfL https://get.k3s.io | sh -</span>
+<span id="cb37-2"><a href="#cb37-2"></a>sudo k3s kubectl get nodes</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
 </div>
 </div>
 </section>
-<section id="repeatable-installs-optional" class="level2">
+<section id="repeatable-installs-optional" class="section level2">
 <h2 class="anchored" data-anchor-id="repeatable-installs-optional">Repeatable Installs (Optional)</h2>
 <p>Building more than one node? Do not click through the installer repeatedly. Subiquity reads a cloud-init <strong>autoinstall</strong> file, so an identical node can be provisioned unattended: put <code>user-data</code> and an empty <code>meta-data</code> in the root of a second USB stick labelled <code>CIDATA</code>, boot the normal installer stick alongside it, and the install runs with no keyboard input.</p>
 <p>The lazy way to author that file is to install one machine by hand, then copy the config it wrote:</p>
 <div class="term" data-title="shell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a>sudo cat /var/log/installer/autoinstall-user-data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb38"><pre class="sourceCode numberSource shell"><code class="sourceCode shell"><span id="cb38-1"><a href="#cb38-1"></a>sudo cat /var/log/installer/autoinstall-user-data</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
 </div>
 <p>Edit the hostname, user, and SSH keys, and reuse it for the rest of the fleet.</p>
 </section>
-<section id="references" class="level2">
+<section id="references" class="section level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
 <li>Ubuntu Server installation tutorial: <a href="https://documentation.ubuntu.com/server/tutorial/basic-installation/" class="uri">https://documentation.ubuntu.com/server/tutorial/basic-installation/</a></li>
@@ -909,13 +1209,26 @@ Note
 <li>Autoinstall reference: <a href="https://canonical-subiquity.readthedocs-hosted.com/en/latest/reference/autoinstall-reference.html" class="uri">https://canonical-subiquity.readthedocs-hosted.com/en/latest/reference/autoinstall-reference.html</a></li>
 <li>Ubuntu Pro (free for personal use): <a href="https://ubuntu.com/pro" class="uri">https://ubuntu.com/pro</a></li>
 </ul>
-<hr>
-<p><span class="note-modified">Last modified: 2026-08-14</span></p>
-
-
+<hr />
+<p><span class="note-modified">Last modified: 2026-12-04</span></p>
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+    <a href="003-software-requirements.html" class="pagination-link" aria-label="Software Requirements">
+      <i class="bi bi-arrow-left-short"></i>
+      <span class="nav-page-text">Software Requirements</span>
+    </a>
+  </div>
+  <div class="nav-page nav-page-next">
+    <a href="005-docker.html" class="pagination-link" aria-label="Docker">
+      <span class="nav-page-text">Docker</span>
+      <i class="bi bi-arrow-right-short"></i>
+    </a>
+  </div>
+</nav>
+</div>
 <!-- Cmd/Ctrl + Shift + F to open Quarto search -->
 <script>
   document.addEventListener('keydown', function (e) {
@@ -982,7 +1295,7 @@ Note
   (function () {
     var MAP = window.__SIDEBAR_ICONS__ || {};
     var SVGS = window.__ICON_SVGS__ || {};
-    // Gallery cards (assets/ejs/gallery-card.ejs) name their icon in
+    // Gallery cards (assets/filters/listing-cards.lua) name their icon in
     // data-icon and are filled from the same baked artwork, for the same
     // reason: the cards are the whole content of notes/index.md, so a late
     // icon is the most visible thing on the page.
@@ -997,7 +1310,9 @@ Note
         '.sidebar-menu-container .sidebar-item-container > .sidebar-link'
       );
       links.forEach(function (link) {
-        var href = link.getAttribute('href') || '';
+        // Resolved path, not the attribute: q2 writes short relative hrefs
+        // (`001-rbac.html`, `../index.html`) that carry no folder segment.
+        var href = link.pathname || '';
         var li = link.closest('li');
         var isSection = !!(li && li.classList.contains('sidebar-item-section'));
         // A folder key (trailing slash) is the icon for a subsection and must
@@ -1032,6 +1347,25 @@ Note
   })();
 </script>
 
+<!-- Mark the navbar item for the current site section. q2 marks one active
+     only when the page's sidebar links it, and the notes sidebars leave out
+     notes/index.md on purpose (so the gallery renders full-width), so "Notes"
+     never lit up. Longest folder prefix of the item's href wins; root-level
+     items (Home, Portfolio) are left to q2's exact-page match. -->
+<script>
+  (function () {
+    var here = location.pathname, best = null, bestDir = '';
+    document.querySelectorAll('.navbar-nav a.nav-link[href]').forEach(function (a) {
+      if (a.host !== location.host) return;
+      var dir = a.pathname.replace(/[^/]*$/, '');
+      if (dir !== '/' && here.indexOf(dir) === 0 && dir.length > bestDir.length) {
+        best = a; bestDir = dir;
+      }
+    });
+    if (best) { best.classList.add('active'); best.setAttribute('aria-current', 'page'); }
+  })();
+</script>
+
 <!-- Fill <span class="time-since" data-start="YYYY-MM" [data-end="YYYY-MM"]> with "(Xy Ymo)" -->
 <script>
   (function () {
@@ -1057,438 +1391,45 @@ Note
     });
   })();
 </script>
-<script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/betopark97\.github\.io\/");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../../notes/010-homelab/003-software-requirements.html" class="pagination-link" aria-label="Software Requirements">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Software Requirements</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-  </div>
-</nav>
-</div> <!-- /content -->
+
+<!-- Blog post reading time: reading-time.lua emits it first in the body,
+     because q2 rejects extra text in `date`. Move it into the date line, where
+     blog.scss draws "2026-06-27 · 7 min read" as one byline. -->
+<script>
+  (function () {
+    var rt = document.querySelector('main.content > .reading-time');
+    var date = document.querySelector('#title-block-header p.date');
+    if (!rt || !date) return;
+    var span = document.createElement('span');
+    span.className = 'reading-time';
+    span.textContent = rt.textContent.trim();
+    date.append(' ', span);
+    rt.remove();
+  })();
+</script>
+<!-- quarto-anchor-sections -->
+<script>
+window.document.addEventListener("DOMContentLoaded", function (event) {
+const anchorJS = new window.AnchorJS();
+anchorJS.options = {
+placement: 'right',
+icon: '\ue9cb'
+};
+anchorJS.add('.anchored');
+});
+</script>
 <footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>Copyright 2024, Roberto Park</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    </div>
+  <div class="container-fluid">
+    <div class="nav-footer">
+    <div class="nav-footer-left">Copyright 2024, Roberto Park</div>
+    <div class="nav-footer-center"></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/betopark97">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
+        <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+    </div>
     </div>
   </div>
 </footer>
-
-
-
-
-</body></html>
+</body>
+</html>

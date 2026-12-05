@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="quarto-rust-2.0.50">
+<meta name="description" content="Test design that ties a specific behavior to evidence that it works.">
+<title>Test Design – Roberto Park</title>
+<link rel="stylesheet" href="../../../site_libs/bootstrap/bootstrap-icons.css">
+<link rel="stylesheet" href="../../../site_libs/quarto/quarto-theme-30c9c9731def02fa.css">
+<meta name="quarto:offset" content="../../../">
+<script id="quarto-search-options" type="application/json">{"bundle":"site_libs/quarto-search/pagefind/","collapse-after":3,"copy-button":false,"federate":[],"keyboard-shortcut":["f","/","s"],"language":{"search-clear-button-title":"Clear","search-copy-link-title":"Copy link to search","search-detached-cancel-button-title":"Cancel","search-hide-matches-text":"Hide additional matches","search-label":"Search","search-matching-documents-text":"matching documents","search-more-match-text":"more match in this document","search-more-matches-text":"more matches in this document","search-no-results-text":"No results","search-submit-button-title":"Submit","search-text-placeholder":""},"limit":50,"location":"navbar","panel-placement":"end","show-item-context":false,"type":"overlay"}</script>
+<script src="../../../site_libs/anchor/anchor.min.js"></script>
+<script src="../../../site_libs/quarto/bootstrap.bundle.min.js"></script>
+<script src="../../../site_libs/quarto/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto/code-annotations.js"></script>
+<script src="../../../site_libs/quarto/code-copy-init.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-toc/quarto-toc.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<script src="../../../site_libs/quarto/tabsets.js"></script>
+<!-- The Iconify web component used to be loaded here for the gallery cards and
+     sidebar. Both now render artwork baked in at sync time (see
+     assets/js/sidebar-icons.js), so nothing on the site constructs an
+     <iconify-icon> any more and the CDN script — render-blocking, third-party,
+     on every page — was removed. Iconify is still where the artwork comes
+     from; scripts/sync_notes.py just fetches it once at build instead. -->
+
+<!-- Bootstrap Icons webfont, fetched up front. Every `bi` glyph on the site --
+     the navbar's GitHub mark, the sidebar's collapse chevrons and "back to
+     Notes" arrow, code-block copy buttons -- is a character in this font, and
+     it ships `font-display: block`, meaning those glyphs render as *nothing*
+     until it arrives. The browser only discovers it midway through parsing
+     bootstrap-icons.css, so it starts ~200ms in and the icons blink into
+     existence afterwards. Preloading moves the fetch to the head of the queue.
+
+     The `?hash` must match the one in site_libs/bootstrap/bootstrap-icons.css
+     or the browser fetches the font twice; re-check it after a Quarto upgrade
+     (a "preloaded but not used" console warning is the tell). -->
+<link rel="preload" as="font" type="font/woff" crossorigin
+      href="/site_libs/bootstrap/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a">
+
+<!-- Sidebar icon artwork, baked in by scripts/sync_notes.py and injected by
+     custom_body.html. Deliberately a blocking <script> in the head rather than
+     inline or deferred: the sidebar is above the fold, so the map has to exist
+     before the injector runs (and before first paint) or the icons pop in late
+     and shove every label sideways. One file, fetched and HTTP-cached once,
+     instead of ~35KB repeated in every rendered page. -->
+<script src="/assets/js/sidebar-icons.js"></script>
+
+<!-- Analytics -- production host only.
+
+     The tag is gated on the hostname because `make preview` serves the very
+     same rendered pages from localhost, and an ungated tag counts every dev
+     session as a real visit. The check is deliberately at run time rather than
+     build time: CI publishes the identical `_site/` output that gets built
+     locally, so a build-time flag would require the two builds to differ. One
+     artifact, correct in both places.
+
+     SCOPE -- this excludes *dev* traffic only. Browsing the live site from my
+     own phone or laptop still registers, since the hostname matches there.
+     Accepted deliberately: that reads as one returning user rather than as
+     inflated traffic, so the reports still answer "does anyone else read this".
+
+     A GTM container (GTM-5J63Z9M7) used to load alongside this. Its published
+     config -- readable at googletagmanager.com/gtm.js?id=GTM-5J63Z9M7 -- held
+     zero tags and zero triggers, so it shipped 116KB gzipped on every pageview
+     to run nothing. Removed. If tag-management without a redeploy is ever
+     wanted, paste the snippet back from the GTM console. -->
+<script>
+  (function () {
+    if (location.hostname !== 'betopark97.github.io') return;
+
+    // Google tag (gtag.js). `gtag` is assigned onto window rather than declared
+    // as a bare `function gtag()`: a function declaration nested inside a block
+    // has inconsistent scoping across engines, and GA's own code looks the
+    // helper up as a global. Called back as `window.gtag` for the same reason --
+    // the unqualified name only resolves because `window` happens to be the
+    // global object, which is true but not worth depending on.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-VL4M0BGJWE';
+    document.head.appendChild(tag);
+
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-VL4M0BGJWE');
+  })();
+</script>
+<link rel="icon" href="../../../assets/img/logos/logo.svg" type="image/svg+xml">
+</head>
+<body class="nav-sidebar floating nav-fixed quarto-light">
+<a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<header id="quarto-header" class="headroom fixed-top">
+<nav class="navbar navbar-expand-lg bg-light" data-bs-theme="light" aria-label="Site">
+  <div class="navbar-container container-fluid">
+    <div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../../"><span class="navbar-title">bp-pkm</span></a></div>
+    <div id="quarto-search" class="" title="Search"></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a href="../../../index.html" class="nav-link"><span class="menu-text">Home</span></a></li>
+    <li class="nav-item"><a href="../../../portfolio.html" class="nav-link"><span class="menu-text">Portfolio</span></a></li>
+    <li class="nav-item"><a href="../../../projects/projects.html" class="nav-link"><span class="menu-text">Projects</span></a></li>
+    <li class="nav-item"><a href="../../index.html" class="nav-link"><span class="menu-text">Notes</span></a></li>
+    <li class="nav-item"><a href="../../../blog/index.html" class="nav-link"><span class="menu-text">Blog</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <div class="container-fluid d-flex">
+    <button type="button" class="quarto-btn-toggle btn" role="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation">
+      <i class="bi bi-layout-text-sidebar-reverse"></i>
+    </button>
+    <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Testing and Release Verification</a></li><li class="breadcrumb-item"><a href="002-test-design.html">Test Design</a></li></ol></nav>
+    <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }"></a>
+  </div>
+</nav>
+</header>
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation sidebar-floating overflow-auto" aria-label="Section">
+
+      <div class="sidebar-tools-main">
+        <a href="../../index.html" title="Notes" aria-label="Notes" class="quarto-navigation-tool px-1"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i></a>
+      </div>
+      <div class="sidebar-menu-container">
+    <ul class="list-unstyled mt-1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">DevOps</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-1-label">Git &amp; GitHub</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Git &amp; GitHub">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/002-workflow.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Workflow</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/003-merge-strategies.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Merge Strategies</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/004-ci-cd.html" class="sidebar-item-text sidebar-link"><span class="menu-text">CI/CD</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/005-conventions.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Conventions</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/006-multiple-accounts.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Multiple Accounts</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../001-git-github/007-agent-identity.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Agent Identity</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../002-project-init/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-2-label">Project Init</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Project Init">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../002-project-init/001-setup.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../003-observability-monitoring/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Observability &amp; Monitoring</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-4-label">Testing and Release Verification</span></a>
+          <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Testing and Release Verification">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="001-test-types.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Test Types</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="002-test-design.html" class="sidebar-item-text sidebar-link active"><span class="menu-text">Test Design</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="003-quality-assurance-and-acceptance.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Quality Assurance &amp; Acceptance</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="004-ci-cd.html" class="sidebar-item-text sidebar-link"><span class="menu-text">CI/CD</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="005-release-verification.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Release Verification</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="006-backup-restore-and-rollback.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Backup, Restore &amp; Rollback</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+      <li class="sidebar-item sidebar-item-section">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text" id="quarto-sidebar-section-5-label">Application Environments</span></a>
+          <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Application Environments">
+            <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1">
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/001-environment-roles.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Environment Roles</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/002-resource-isolation.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Resource Isolation</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/003-testing-boundaries.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Testing Boundaries</span></a>
+        </div>
+      </li>
+      <li class="sidebar-item">
+        <div class="sidebar-item-container">
+          <a href="../006-application-environments/004-release-promotion.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Release Promotion</span></a>
+        </div>
+      </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<nav id="TOC" role="doc-toc" class="toc-active" aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li>
+<a href="#write-the-check-as-arrange-act-assert" class="nav-link active" data-scroll-target="#write-the-check-as-arrange-act-assert">
+Write the check as arrange, act, assert
+</a>
+</li>
+<li>
+<a href="#use-synthetic-inputs-never-private-data" class="nav-link" data-scroll-target="#use-synthetic-inputs-never-private-data">
+Use synthetic inputs, never private data
+</a>
+</li>
+<li>
+<a href="#make-it-fail-for-the-right-reason" class="nav-link" data-scroll-target="#make-it-fail-for-the-right-reason">
+Make it fail for the right reason
+</a>
+</li>
+</ul>
+</nav>
+</div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Testing and Release Verification</a></li><li class="breadcrumb-item"><a href="002-test-design.html">Test Design</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Test Design</h1>
+</div>
+<div>
+<div class="description">
+Test design that ties a specific behavior to evidence that it works.
+</div>
+</div>
+<div class="quarto-title-meta">
+</div>
+
+</header>
+
+
+<p>How to turn a risk into a check: name the failure, then the observation that shows it did not happen. Which boundary to test at is in <a href="001-test-types.html">Test Types</a>.</p>
+<section id="write-the-check-as-arrange-act-assert" class="section level2">
+<h2 class="anchored" data-anchor-id="write-the-check-as-arrange-act-assert">Write the check as arrange, act, assert</h2>
+<div class="term" data-title="text">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode number-lines code-with-copy" id="cb1"><pre class="sourceCode numberSource text"><code class="sourceCode text"><span id="cb1-1"><a href="#cb1-1"></a>Risk: an invalid save partially changes a work item.</span>
+<span id="cb1-2"><a href="#cb1-2"></a>Arrange: seed one made-up item with a known status and timestamp.</span>
+<span id="cb1-3"><a href="#cb1-3"></a>Act: send a save that must be rejected.</span>
+<span id="cb1-4"><a href="#cb1-4"></a>Assert: the response says why it was rejected; a fresh read shows both values unchanged.</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button" aria-label="Copy code"><i class="bi"></i></button>
+</div>
+</div>
+<ul>
+<li><strong>Keep the setup small.</strong> Every extra fixture is another way for the check to fail for the wrong reason.</li>
+<li><strong>Assert where users depend on the result.</strong> An HTTP <code>200</code> does not show persistence: read from a fresh session, or after a restart when restart persistence is the claim.</li>
+<li><strong>Read state back after a rejection.</strong> A rejected request alone does not show there was no side effect.</li>
+</ul>
+</section>
+<section id="use-synthetic-inputs-never-private-data" class="section level2">
+<h2 class="anchored" data-anchor-id="use-synthetic-inputs-never-private-data">Use synthetic inputs, never private data</h2>
+<ul>
+<li><strong>Use small fixtures with stable IDs, known timestamps and explicit expected values.</strong> A failure then points at one value.</li>
+<li><strong>Give each run a fresh database or directory.</strong> Tests then pass in any order.</li>
+<li><strong>Cover the edge cases the feature has.</strong> Missing, empty and zero values; valid and invalid transitions; duplicate submissions or concurrent edits when that is a risk.</li>
+<li><strong>Stub an external service to test your handling of its response.</strong> Test the real dependency in a separate, bounded check when compatibility is the question; a passing mock does not show the provider behaves that way.</li>
+<li><strong>Keep enough failure output to find the failed assertion.</strong> Never print secrets or private data in it.</li>
+</ul>
+</section>
+<section id="make-it-fail-for-the-right-reason" class="section level2">
+<h2 class="anchored" data-anchor-id="make-it-fail-for-the-right-reason">Make it fail for the right reason</h2>
+<p>For a bug fix:</p>
+<ol type="1">
+<li>Run the new test against the old behavior. It must fail on the defect.</li>
+<li>Apply the smallest fix. The test must now pass.</li>
+<li>If it passed both times, or failed only because setup broke, it does not guard the bug. Rewrite it.</li>
+</ol>
+<hr />
+<p><span class="note-modified">Last modified: 2026-12-04</span></p>
+</section>
+
+</main>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+    <a href="001-test-types.html" class="pagination-link" aria-label="Test Types">
+      <i class="bi bi-arrow-left-short"></i>
+      <span class="nav-page-text">Test Types</span>
+    </a>
+  </div>
+  <div class="nav-page nav-page-next">
+    <a href="003-quality-assurance-and-acceptance.html" class="pagination-link" aria-label="Quality Assurance &amp; Acceptance">
+      <span class="nav-page-text">Quality Assurance &amp; Acceptance</span>
+      <i class="bi bi-arrow-right-short"></i>
+    </a>
+  </div>
+</nav>
+</div>
+<!-- Cmd/Ctrl + Shift + F to open Quarto search -->
+<script>
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'F' || e.key === 'f')) {
+      var btn = document.querySelector('#quarto-search .aa-DetachedSearchButton')
+             || document.querySelector('#quarto-search button')
+             || document.querySelector('#quarto-search');
+      if (btn) {
+        e.preventDefault();
+        btn.click();
+      }
+    }
+  });
+</script>
+
+<!-- Content-tab switcher for .doc-tabs blocks (assets/filters/obsidian-tabs.lua) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.doc-tabs').forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('.doc-tabs__tab'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.doc-tabs__panel'));
+      function activate(i) {
+        tabs.forEach(function (t, j) {
+          var on = j === i;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].classList.toggle('is-active', on);
+          panels[j].hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { activate(i); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var n = (i + d + tabs.length) % tabs.length;
+          tabs[n].focus();
+          activate(n);
+        });
+      });
+    });
+  });
+</script>
+
+<!-- Sidebar item icons. The map (URL path segment -> inline SVG markup) lives
+     in assets/js/sidebar-icons.js, regenerated by scripts/sync_notes.py from
+     each item's `icon:` frontmatter (subsection folders via their index.md,
+     leaf notes via their own) with the artwork baked in; the injector below is
+     static. Quarto's auto-sidebar has no per-item template hook, so we inject
+     the SVG into each matching item. Matching is by path segment (present in
+     the href both before and after Quarto's on-load href rewrite); when
+     several keys match one href — e.g. a note nested in an iconed subsection —
+     the longest (most specific) key wins.
+
+     Timing matters here: the map is loaded by a blocking <script> in the head
+     and this injector runs synchronously (the sidebar markup precedes it in
+     the document), so the icons are in place before the first paint. The
+     previous <iconify-icon> version resolved its artwork over the network
+     ~400ms after insertion, which shifted every iconed label sideways once it
+     landed. -->
+<script>
+  (function () {
+    var MAP = window.__SIDEBAR_ICONS__ || {};
+    var SVGS = window.__ICON_SVGS__ || {};
+    // Gallery cards (assets/filters/listing-cards.lua) name their icon in
+    // data-icon and are filled from the same baked artwork, for the same
+    // reason: the cards are the whole content of notes/index.md, so a late
+    // icon is the most visible thing on the page.
+    function injectCards() {
+      document.querySelectorAll('.gallery-card-icon[data-icon]').forEach(function (slot) {
+        var svg = SVGS[slot.getAttribute('data-icon')];
+        if (svg && !slot.firstChild) slot.innerHTML = svg;
+      });
+    }
+    function inject() {
+      var links = document.querySelectorAll(
+        '.sidebar-menu-container .sidebar-item-container > .sidebar-link'
+      );
+      links.forEach(function (link) {
+        // Resolved path, not the attribute: q2 writes short relative hrefs
+        // (`001-rbac.html`, `../index.html`) that carry no folder segment.
+        var href = link.pathname || '';
+        var li = link.closest('li');
+        var isSection = !!(li && li.classList.contains('sidebar-item-section'));
+        // A folder key (trailing slash) is the icon for a subsection and must
+        // land ONLY on that subsection's collapsible header row — its slash-
+        // terminated segment is also a substring of every child note's href,
+        // so without this gate the folder icon would leak onto every file in
+        // it. A leaf key (no trailing slash) is a single note's own icon and
+        // must land ONLY on a plain (non-section) row. The one exception is a
+        // folder holding nothing but its index.md: Quarto draws it as a plain
+        // row linking to the folder itself, so its folder key applies there.
+        var best = null;
+        for (var seg in MAP) {
+          var isFolderKey = seg.charAt(seg.length - 1) === '/';
+          var isOwnFolder = isFolderKey && !isSection &&
+            /\/(index\.html)?$/.test(href) && href.replace(/index\.html$/, '').slice(-seg.length) === seg;
+          if (isFolderKey !== isSection && !isOwnFolder) continue;
+          if (href.indexOf(seg) !== -1 && (best === null || seg.length > best.length)) {
+            best = seg;
+          }
+        }
+        if (best === null) return;
+        var svg = SVGS[MAP[best]];
+        var menu = link.querySelector('.menu-text');
+        if (svg && menu && !menu.querySelector('svg.sidebar-section-icon')) {
+          menu.insertAdjacentHTML('afterbegin', svg);
+          menu.firstElementChild.setAttribute('class', 'sidebar-section-icon');
+        }
+      });
+    }
+    inject();
+    injectCards();
+  })();
+</script>
+
+<!-- Mark the navbar item for the current site section. q2 marks one active
+     only when the page's sidebar links it, and the notes sidebars leave out
+     notes/index.md on purpose (so the gallery renders full-width), so "Notes"
+     never lit up. Longest folder prefix of the item's href wins; root-level
+     items (Home, Portfolio) are left to q2's exact-page match. -->
+<script>
+  (function () {
+    var here = location.pathname, best = null, bestDir = '';
+    document.querySelectorAll('.navbar-nav a.nav-link[href]').forEach(function (a) {
+      if (a.host !== location.host) return;
+      var dir = a.pathname.replace(/[^/]*$/, '');
+      if (dir !== '/' && here.indexOf(dir) === 0 && dir.length > bestDir.length) {
+        best = a; bestDir = dir;
+      }
+    });
+    if (best) { best.classList.add('active'); best.setAttribute('aria-current', 'page'); }
+  })();
+</script>
+
+<!-- Fill <span class="time-since" data-start="YYYY-MM" [data-end="YYYY-MM"]> with "(Xy Ymo)" -->
+<script>
+  (function () {
+    function parseYM(s) {
+      if (!s) return null;
+      var parts = s.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, 1);
+    }
+    function fmt(years, months) {
+      if (years === 0 && months === 0) return '(<1mo)';
+      if (years === 0) return '(' + months + 'mo)';
+      if (months === 0) return '(' + years + 'y)';
+      return '(' + years + 'y ' + months + 'mo)';
+    }
+    document.querySelectorAll('.time-since').forEach(function (el) {
+      var start = parseYM(el.dataset.start);
+      if (!start) return;
+      var end = parseYM(el.dataset.end) || new Date();
+      var months = (end.getFullYear() - start.getFullYear()) * 12
+                 + (end.getMonth() - start.getMonth());
+      if (months < 0) months = 0;
+      el.textContent = fmt(Math.floor(months / 12), months % 12);
+    });
+  })();
+</script>
+
+<!-- Blog post reading time: reading-time.lua emits it first in the body,
+     because q2 rejects extra text in `date`. Move it into the date line, where
+     blog.scss draws "2026-06-27 · 7 min read" as one byline. -->
+<script>
+  (function () {
+    var rt = document.querySelector('main.content > .reading-time');
+    var date = document.querySelector('#title-block-header p.date');
+    if (!rt || !date) return;
+    var span = document.createElement('span');
+    span.className = 'reading-time';
+    span.textContent = rt.textContent.trim();
+    date.append(' ', span);
+    rt.remove();
+  })();
+</script>
+<!-- quarto-anchor-sections -->
+<script>
+window.document.addEventListener("DOMContentLoaded", function (event) {
+const anchorJS = new window.AnchorJS();
+anchorJS.options = {
+placement: 'right',
+icon: '\ue9cb'
+};
+anchorJS.add('.anchored');
+});
+</script>
+<footer class="footer">
+  <div class="container-fluid">
+    <div class="nav-footer">
+    <div class="nav-footer-left">Copyright 2024, Roberto Park</div>
+    <div class="nav-footer-center"></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+        <li class="nav-item"><a href="https://github.com/betopark97" class="nav-link"><i class="bi bi-github"></i></a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
