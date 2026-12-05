@@ -1,5 +1,6 @@
 ---
 title: HTTP to HTTPS
+description: "Serving a Dockerized app through an HTTPS reverse proxy with renewable TLS certificates."
 ---
 ## What HTTPS Actually Is
 
@@ -351,4 +352,4 @@ The proxy must send the forwarding headers (Caddy and Traefik do it by default; 
 
 ***
 
-[Last modified: 2026-08-28]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

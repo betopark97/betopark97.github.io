@@ -1,5 +1,6 @@
 ---
 title: Styling
+description: "SQL, Jinja, and YAML style conventions across dbt models."
 ---
 Style rules taken from dbt Labs' [how we style our dbt projects](https://docs.getdbt.com/best-practices/how-we-style/0-how-we-style-our-dbt-projects) guide. These apply to every layer, not just staging. Python model styling is left out since we don't use Python models.
 
@@ -21,7 +22,7 @@ Style rules taken from dbt Labs' [how we style our dbt projects](https://docs.ge
 	- our project is KST so we use the `_kst` suffix
 - dates named `{event}_date`
 - event dates and times in past tense: `created`, `updated`, `deleted`
-- price and revenue fields in decimal currency (`19.99` for $19.99). if kept as integer cents, suffix it as `price_in_cents`
+- price and revenue fields in decimal currency (`19.99` for \$19.99). if kept as integer cents, suffix it as `price_in_cents`
 - schema, table, and column names in `snake_case`
 - names based on business terminology, not source terminology. if the source says `user_id` but the business says customer, use `customer_id`
 - model versions use a `_v1`, `_v2` suffix
@@ -304,4 +305,4 @@ models:
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

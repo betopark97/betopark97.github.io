@@ -1,5 +1,6 @@
 ---
 title: Excluding Your Own Traffic
+description: "Filtering development and personal traffic from GA4 while retaining real visitor data."
 ---
 Analytics on a site you built are answering the wrong question until your own visits are out of them. Development traffic is the worst offender: every local reload counts as a fresh visit, so the numbers report how often you rebuilt the site rather than whether anyone reads it.
 
@@ -75,4 +76,4 @@ Step 2 is the one people skip and the only one that proves anything. An empty Re
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Setup
+description: "Initializing, starting, and connecting to PostgreSQL on Ubuntu without sudo."
 ---
 ## Installation
 
@@ -74,4 +75,4 @@ psql -p 5432 -d postgres
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

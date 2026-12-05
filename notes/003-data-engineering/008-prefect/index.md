@@ -3,26 +3,30 @@ title: Prefect
 description: Orchestrating and monitoring Python data pipelines.
 icon: simple-icons:prefect
 ---
-Why use Prefect? and best practices.
+This Prefect guide follows the self-hosted open-source server, so it does not cover Prefect
+Cloud or its paid features (automations, workspaces, SSO).
 
-### 1. Key Components of Data Pipeline Monitoring
+Current version: Prefect 3.9.0
 
-* **Instrumentation:** Generating logs to capture errors and emitting metrics to measure performance.
-* **Collection & Storage:** Aggregating logs and metrics from various sources (using agents, log trawling, or APIs like OpenTelemetry).
-* **Observability:** Centralizing data into a dashboard to track trends, inspect logs, and identify root causes quickly.
-* **Alerting & Remediation:** Setting metric thresholds that trigger manual notifications (e.g., to on-call staff) or automated fixes (e.g., auto-scaling clusters).
+These pages cover how I schedule, alert on and watch the dlt pipelines in
+[dlt](../004-dlt/index.md): one flow per feed, a notification per run, and a check for the run
+that never happened. Transformation runs are out of scope.
 
----
+## Reading Path
 
-### 2. Best Practices
+| Page | What it answers |
+| --- | --- |
+| [Principles](001-principles.md) | what does monitoring a pipeline have to cover |
+| [Setup](002-setup.md) | how do I run the server, database and worker, and what happens to runs missed while it is down |
+| [Project Structure](003-project-structure.md) | what goes where, and what a flow looks like |
+| [Naming](004-naming.md) | what do I call this flow, deployment, schedule, or limit |
+| [Deployments](005-deployments.md) | how do I schedule a feed, chain two, or share a login |
+| [Flow Defaults](006-flow-defaults.md) | what timeout and retries does a run get, how do its steps show in the UI, and when is a success a failure |
+| [Notifications](007-notifications.md) | when do I post a run, and what does the message say |
+| [Stale Feeds](008-stale-feeds.md) | how do I notice a run that never started |
+| [Tests](009-tests.md) | how do I test flows and deployments without the stack |
+| [Workflow](010-workflow.md) | which command do I run, and what to settle before adding a feed |
 
-* **Avoid Monolithic Architecture:** Modularize your pipeline into separate components (ingestion, transformation, storage, reporting). Monitoring each part independently isolates failures and prevents cascading errors.
-* **Make Dependencies Explicit:** Define and document precise inputs/outputs for each step. Use tools like Pydantic to validate data types before processing to catch errors early with clear messages.
-* **Define Clear Metrics & Thresholds:**
-* **Consistency:** Track completion success rates and allowable downtime between successful runs.
-* **Timeliness:** Monitor pipeline duration and latency to detect unusual slowdowns or premature stops.
-* **Validity:** Classify error types (e.g., expected API downtime vs. unexpected malformed data).
-
-
-* **Centralize Logging and Alerting:** Ship all logs and metrics to a single platform and tag runs (e.g., with UUIDs) to trace requests across multi-cloud or hybrid environments.
-* **Use Reliable Monitoring Infrastructure:** Avoid building complex custom monitoring tools that create additional single points of failure; leverage dedicated workflow orchestration platforms (like Prefect) instead.
+If you are scheduling a feed right now, the short path is the checklist in
+[Workflow](010-workflow.md#adding-a-feed), with [Naming](004-naming.md) and
+[Deployments](005-deployments.md) open alongside.

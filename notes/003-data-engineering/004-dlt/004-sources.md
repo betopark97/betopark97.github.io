@@ -1,5 +1,6 @@
 ---
 title: Sources
+description: "Connecting Google Sheets as a data source in dlt."
 ---
 This section is so that I don't spend too much time trying to re-read the official documentation as sometimes it's cluttered with a lot of different ways to connect to source providers. It will hold sources that I have to connect to frequently either for my personal projects or work (but it will still be biased for work).
 
@@ -34,4 +35,4 @@ private_key = "" # add the private key as is with the \n escapes!!!
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

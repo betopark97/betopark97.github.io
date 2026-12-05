@@ -1,5 +1,6 @@
 ---
 title: Layers
+description: "Responsibilities and boundaries of the staging, intermediate, and mart layers in dbt."
 ---
 We follow Kimball's three layered data warehouse: staging, intermediate, marts. The medallion names for the same three are bronze, silver, gold. The modeling theory behind this sits in the [Data Modeling](../002-data-modeling/index.md) section — this page is only about how the layers land in dbt.
 
@@ -26,4 +27,4 @@ Contracts sit on the two boundaries that other people depend on: staging, becaus
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

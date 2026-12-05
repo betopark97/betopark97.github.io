@@ -1,10 +1,11 @@
 ---
 title: Setup
+description: "Installing and verifying dbt Core, choosing an adapter, and adding useful packages."
 ---
 ## Installation
 
 
-~~~~tabs
+````tabs
 
 tab: dbt core
 
@@ -29,7 +30,8 @@ curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh | sh -s -- --upda
 brew install dbt
 ```
 
-~~~~
+````
+
 
 ## Check installation
 
@@ -47,7 +49,7 @@ dbt init --skip-profile-setup
 
 ## Useful dbt related python packages
 
-1. dbt-{database adapter} (e.g., dbt-postgres, dbt-snowflake)
+1. dbt-\{database adapter\} (e.g., dbt-postgres, dbt-snowflake)
 	- adds support for a specific database.
 2. dbt-autofix
 	- official command-line utility designed to automate the refactoring and updating of dbt projects.
@@ -60,4 +62,4 @@ dbt init --skip-profile-setup
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

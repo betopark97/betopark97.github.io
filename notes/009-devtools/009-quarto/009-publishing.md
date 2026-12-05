@@ -1,5 +1,6 @@
 ---
 title: Publishing
+description: "Local Quarto publishing, GitHub Pages deployment, and skipping deployments with unchanged output."
 ---
 ## Local
 
@@ -39,4 +40,4 @@ Because `render` is the expensive step, a scheduled workflow can compare the cur
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

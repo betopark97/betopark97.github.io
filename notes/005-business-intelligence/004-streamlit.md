@@ -1,6 +1,7 @@
 ---
 title: Streamlit
 icon: devicon:streamlit
+description: "Multipage Streamlit dashboard structure, access checks, filters, and caching."
 ---
 ## Installation
 
@@ -133,4 +134,4 @@ Clear `cache_resource` too if a database connection is cached there; the same bu
 
 ***
 
-[Last modified: 2026-09-03]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

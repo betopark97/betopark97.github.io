@@ -1,5 +1,6 @@
 ---
 title: Normalization
+description: "How dlt flattens nested objects, splits arrays into linked tables, and limits nesting."
 ---
 dlt normalizes API responses by default. **Two rules:**
 
@@ -29,7 +30,7 @@ Say a resource named `foo` yields this one record:
 
 ### Root table: `foo`
 
-| id | name | bar__x | bar__y__z | _dlt_id | _dlt_load_id |
+| id | name | `bar__x` | `bar__y__z` | `_dlt_id` | `_dlt_load_id` |
 |----|------|--------|-----------|---------|--------------|
 | 1 | alpha | 10 | 99 | `a1b2…` | `17840…` |
 
@@ -39,7 +40,7 @@ Say a resource named `foo` yields this one record:
 
 ### Child table: `foo__baz` (list of scalars)
 
-| value | _dlt_id | _dlt_parent_id | _dlt_list_idx |
+| value | `_dlt_id` | `_dlt_parent_id` | `_dlt_list_idx` |
 |-------|---------|----------------|---------------|
 | p | `c3…` | `a1b2…` | 0 |
 | q | `c4…` | `a1b2…` | 1 |
@@ -48,7 +49,7 @@ A list of plain values becomes a table with a single `value` column, one row per
 
 ### Child table: `foo__qux` (list of objects)
 
-| k | n | _dlt_id | _dlt_parent_id | _dlt_list_idx |
+| k | n | `_dlt_id` | `_dlt_parent_id` | `_dlt_list_idx` |
 |---|---|---------|----------------|---------------|
 | a | 1 | `d5…` | `a1b2…` | 0 |
 | b | 2 | `d6…` | `a1b2…` | 1 |
@@ -80,13 +81,13 @@ The pattern recurses. A list inside `qux` (e.g. `qux[].items`) creates `foo__qux
 
 ## Name handling
 
-dlt sanitizes names to be SQL-safe: lowercased, camelCase/spaces/hyphens → `snake_case` (`itemEquipment` → `item_equipment`). Set resource `name` explicitly so table names are predictable rather than derived.
+dlt sanitizes names to be SQL-safe: lowercased, camelCase/spaces/hyphens → `snake_case` (`orderItems` → `order_items`). Set resource `name` explicitly so table names are predictable rather than derived.
 
 ## `max_table_nesting = 0` — the default I use
 
 The same input produces **one** table, no children — every nested object *and* list is stored as a single `jsonb` column:
 
-| id | name | bar | baz | qux | _dlt_id | _dlt_load_id |
+| id | name | bar | baz | qux | `_dlt_id` | `_dlt_load_id` |
 |----|------|-----|-----|-----|---------|--------------|
 | 1 | alpha | `{"x":10,"y":{"z":99}}` | `["p","q"]` | `[{"k":"a","n":1},…]` | `a1b2…` | `17840…` |
 
@@ -96,4 +97,4 @@ Top-level scalars stay columns; `bar`/`baz`/`qux` are left as raw `jsonb`, unnes
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

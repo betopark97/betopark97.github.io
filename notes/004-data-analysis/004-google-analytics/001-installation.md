@@ -1,5 +1,6 @@
 ---
 title: Installation
+description: "Installing GA4 directly or through Google Tag Manager without counting pageviews twice."
 ---
 There are two ways to put GA4 on a site, they look almost identical, and the difference matters.
 
@@ -59,4 +60,4 @@ The unqualified `gtag(...)` resolves only because `window` happens to be the glo
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Create Snippets
+description: "Snowflake SQL snippets for creating users, service email recipients, roles, and agents."
 ---
 
 ## Create User
@@ -8,11 +9,38 @@ title: Create Snippets
 USE ROLE useradmin;
 CREATE USER {{ user }}
 PASSWORD = '{{ password }}'
+MUST_CHANGE_PASSWORD = TRUE -- user replaces the temp password on first login
 DEFAULT_ROLE = '{{ DEFAULT_ROLE }}'
+DEFAULT_WAREHOUSE = '{{ DEFAULT_WH }}'
 EMAIL = '{{ email }}'; -- Optional
+
+SELECT SYSTEM$START_USER_EMAIL_VERIFICATION('{{ user }}'); -- useradmin owns the user, so it can call this; skip if no EMAIL
 
 USE ROLE securityadmin;
 GRANT ROLE {{ DEFAULT_ROLE }} TO USER {{ user }};
+```
+
+## Create Email Recipient (Service User)
+
+A login-less user whose only job is to receive automated emails (`SYSTEM$SEND_EMAIL` only sends to verified addresses of users in the account).
+
+```sql
+USE ROLE useradmin;
+CREATE USER {{ recipient_user }}
+TYPE = SERVICE -- no password, cannot log in interactively
+EMAIL = '{{ email }}'
+COMMENT = '{{ what this mailbox receives }}';
+
+SELECT SYSTEM$START_USER_EMAIL_VERIFICATION('{{ recipient_user }}'); -- useradmin owns the user, so it can call this
+```
+
+## Check Email Verification
+
+```sql
+SELECT login_name, email, is_email_verified, disabled
+FROM snowflake.account_usage.users -- lags up to ~2h behind CREATE USER
+WHERE login_name = '{{ USER }}' -- login_name is stored uppercase
+  AND deleted_on IS NULL;
 ```
 
 ## Create Role
@@ -44,9 +72,9 @@ GRANTE USAGE ON DATABASE SNOWFLAKE_INTELLIGENCE TO ROLE {{ domain_agent_user_rol
 ```
 
 - give grants on underlying tables that the semantic view/model is using
-- [TODO: add link to having a dbt_project.yml and how to manage the SELECT and REFERENCES in dbt for all tables that are needed for the agent]
+- \[TODO: add link to having a dbt_project.yml and how to manage the SELECT and REFERENCES in dbt for all tables that are needed for the agent\]
 - remember that views need all underlying tables
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

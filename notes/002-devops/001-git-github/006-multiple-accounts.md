@@ -1,5 +1,6 @@
 ---
 title: Multiple Accounts
+description: "Separate SSH keys and commit identities for multiple GitHub accounts on one machine."
 ---
 [Setup](001-setup.md) gets one GitHub account working on a machine. This page is
 for when a machine needs two or more — typically a work account and a personal
@@ -135,4 +136,4 @@ git config user.email "you@example.com"
 
 ***
 
-[Last modified: 2026-09-25]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

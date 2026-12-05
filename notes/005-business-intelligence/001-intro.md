@@ -1,5 +1,6 @@
 ---
 title: Intro
+description: "The decisions a BI dashboard should support and the role of Streamlit in delivering it."
 ---
 Business intelligence is not about making flashy and cool graphs. It's about delivering data insights for data driven decisions.
 
@@ -7,4 +8,4 @@ There are various tools to consider when making dashboards. The one that I like 
 
 ***
 
-[Last modified: 2026-07-07]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

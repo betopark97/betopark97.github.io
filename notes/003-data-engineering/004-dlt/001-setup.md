@@ -1,5 +1,6 @@
 ---
 title: Setup
+description: "Installing dlt and the dependencies needed for a destination."
 ---
 ## Installation
 
@@ -15,4 +16,4 @@ uv add --dev "dlt[hub]" marimo pyarrow ibis-framework numpy
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

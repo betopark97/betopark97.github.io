@@ -1,5 +1,6 @@
 ---
 title: Format and Dialect
+description: "Quarto output formats, Markdown dialect, HTML options, and dates."
 ---
 `format:` selects the output and its options. A project-level `format` applies to every document; a document can override it in its own frontmatter.
 
@@ -57,4 +58,4 @@ Set at project level it applies site-wide, which keeps listing cards and title b
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

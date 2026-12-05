@@ -1,5 +1,6 @@
 ---
 title: REST APIs
+description: "REST API ingestion in dlt, including authentication and requests that depend on another endpoint."
 ---
 dlt gives you two ways to pull a REST API. **Default to the low-level one.**
 
@@ -16,7 +17,7 @@ The declarative `rest_api` source reads nicely in a demo and fights you the mome
 Two different things, easy to conflate:
 
 - **Auth** — shared by every request, so it lives on the client once.
-- **Query params** (`ocid`, `date`, `world_name`, …) — per-request, so they live in the resource that makes the call.
+- **Query params** (`user_id`, `date`, `region`, …) — per-request, so they live in the resource that makes the call.
 
 ```python
 client = RESTClient(
@@ -32,20 +33,20 @@ A new query param never touches `auth`.
 The common shape: a list endpoint returns ids, then a detail endpoint must be called once per id. Model it as `@dlt.resource` (parent) + `@dlt.transformer` (child).
 
 ```python
-@dlt.resource(name="character_list", write_disposition="replace")
-def character_list():
-    yield client.get(path=ENDPOINTS["character_list"]["path"]).json()
+@dlt.resource(name="team_list", write_disposition="replace")
+def team_list():
+    yield client.get(path=ENDPOINTS["team_list"]["path"]).json()
 
 # selected=False: this is a fan-out helper, not a table of its own.
-@dlt.transformer(data_from=character_list, selected=False)
-def filter_characters(character_list):
-    for account in character_list["account_list"]:
-        for character in account["character_list"]:
-            yield character
+@dlt.transformer(data_from=team_list, selected=False)
+def filter_members(team_list):
+    for team in team_list["teams"]:
+        for member in team["members"]:
+            yield member
 
-@dlt.transformer(data_from=filter_characters, name="character_basic")
-def character_basic(character):
-    identity = {"ocid": character["ocid"]}
+@dlt.transformer(data_from=filter_members, name="user_profile")
+def user_profile(member):
+    identity = {"user_id": member["user_id"]}
     yield {**identity, **client.get(path=..., params=identity).json()}
 ```
 
@@ -53,7 +54,7 @@ Points worth keeping:
 
 - **Storage and extraction are separate.** The parent resource stores the raw payload verbatim; the intermediate transformer reshapes the stream *in memory* to one record per child. Without the split, drilling into the nested list to get the ids would also change what the parent's table stores. `selected=False` is what keeps the helper out of the destination.
 - **Stamp the query params onto each row.** The response usually does not echo what you asked for. Without the stamp, a detail row is unattributable — you cannot tell which id or date produced it, and it cannot be a merge key.
-- **Re-stamp after merging the response.** If the API echoes a param back in a different shape (a KST timestamp where you sent a `YYYY-MM-DD`), dlt normalizes *its* value, not yours, and the merge key drifts. `row.update(identity)` after the spread wins, and keeps the identity columns at the front of the row.
+- **Re-stamp after merging the response.** If the API echoes a param back in a different shape (a full timestamp where you sent a `YYYY-MM-DD`), dlt normalizes *its* value, not yours, and the merge key drifts. `row.update(identity)` after the spread wins, and keeps the identity columns at the front of the row.
 - **HTTP 200 is not success.** Check for an error envelope and `return` early, otherwise a maintenance window writes a table of all-null rows.
 - **Rate limits are a `time.sleep` at the top of the transformer body.** One line, no paginator subclass.
 
@@ -103,24 +104,24 @@ config = {
 
 ```python
 {
-    "name": "character_list",
+    "name": "team_list",
     "endpoint": {
-        "path": CHARACTER_LIST,
+        "path": TEAM_LIST,
         # resolve reads a TOP-LEVEL field of each record the parent yields,
-        # so the parent must yield character-level records for `ocid` to be visible.
-        "data_selector": "account_list[*].character_list[*]",
+        # so the parent must yield member-level records for `user_id` to be visible.
+        "data_selector": "teams[*].members[*]",
     },
 },
 {
-    "name": "character_basic",
+    "name": "user_profile",
     "endpoint": {
-        "path": CHARACTER_BASIC,
-        "params": {"ocid": {"type": "resolve", "resource": "character_list", "field": "ocid"}},
+        "path": USER_PROFILE,
+        "params": {"user_id": {"type": "resolve", "resource": "team_list", "field": "user_id"}},
     },
 },
 ```
 
-The tension the transformer chain avoids: that `data_selector` also changes what `character_list` *stores* — character rows instead of the raw account payload. You cannot keep the raw payload and fan out from the same resource.
+The tension the transformer chain avoids: that `data_selector` also changes what `team_list` *stores* — member rows instead of the raw team payload. You cannot keep the raw payload and fan out from the same resource.
 
 ## Docs
 
@@ -132,4 +133,4 @@ Task-oriented pages (read via `defuddle parse <url> --md`):
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

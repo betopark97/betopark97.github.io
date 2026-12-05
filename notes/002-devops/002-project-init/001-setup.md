@@ -1,5 +1,6 @@
 ---
 title: Setup
+description: "Starting a repository locally with uv or from GitHub, and setting up the initial development tools."
 ---
 ## Project Init
 
@@ -14,11 +15,10 @@ When working in data engineering there are some dev packages that are useful.
 - pytest
 - sqlfluff
 ## Pre-commit Hooks
-``
 Built-in
 Formatters
 Linters
 
 ***
 
-[Last modified: 2026-07-02]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Definition
+description: "The scope of supply chain management across planning, sourcing, manufacturing, and logistics."
 ---
 Supply Chain Management consists of different components:
 
@@ -22,4 +23,4 @@ Supply Chain Management consists of different components:
 
 ***
 
-[Last modified: 2026-08-13]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

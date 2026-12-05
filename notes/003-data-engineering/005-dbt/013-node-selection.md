@@ -1,5 +1,6 @@
 ---
 title: Node Selection
+description: "Selecting and previewing dbt nodes with graph operators, saved selectors, state comparison, and defer."
 ---
 The selection language that decides *which* nodes a command touches. The commands themselves are in [Workflow](012-workflow.md).
 
@@ -236,4 +237,4 @@ dbt build --select "source_status:fresher+" --state prod-artifacts/
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

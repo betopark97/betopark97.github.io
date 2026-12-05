@@ -1,5 +1,6 @@
 ---
 title: SCOR DS
+description: "Mapping SCOR DS processes to supply chain data marts and dashboard metrics."
 ---
 ## Intro
 
@@ -138,4 +139,4 @@ When setting up your BI tool (Tableau, Power BI, Looker, etc.), structure it int
 
 ***
 
-[Last modified: 2026-06-16]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

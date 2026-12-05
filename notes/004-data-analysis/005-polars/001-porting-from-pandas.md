@@ -1,5 +1,6 @@
 ---
 title: Porting from pandas
+description: "Porting pandas workflows to Polars while checking that the results still match."
 ---
 The dangerous differences between pandas and polars are not the ones that raise.
 `.empty` → `.is_empty()` and `.tolist()` → `.to_list()` fail loudly the first
@@ -161,4 +162,4 @@ Scalars are worth taking off a LazyFrame too: a min/max for an axis bound is
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

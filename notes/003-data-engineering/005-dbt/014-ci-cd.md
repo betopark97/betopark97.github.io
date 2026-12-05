@@ -1,5 +1,6 @@
 ---
 title: CI/CD
+description: "Slim CI as an approach to checking dbt changes in pull requests."
 ---
 Slim CI (Pull Requests)
 
@@ -8,4 +9,4 @@ Slim CI (Pull Requests)
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

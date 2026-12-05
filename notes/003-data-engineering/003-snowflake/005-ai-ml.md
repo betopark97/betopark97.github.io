@@ -1,5 +1,6 @@
 ---
 title: AI & ML
+description: "An overview of Snowflake’s native AI and ML services and how they fit together."
 ---
 The AI & ML services from Snowflake has been undergoing a lot of changes. That's why the notes for this section might also change frequently.
 
@@ -12,4 +13,4 @@ That's pretty much it. But you also have to configure your agent with other stuf
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

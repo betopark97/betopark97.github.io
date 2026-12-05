@@ -1,5 +1,6 @@
 ---
 title: Chezmoi
+description: "Tracking and syncing dotfiles with chezmoi while preserving local changes."
 ---
 ## Intro
 
@@ -17,8 +18,8 @@ The flow to push and pull your files:
 - `chezmoi apply` pushes source → target
 - `chezmoi add|re-add` pulls target → source
 
-```{mermaid}
-graph LR
+```mermaid
+graph TB
     B["Target<br>$HOME"]
     A["Source<br>~/path/to/your/chezmoi"]
     A -->|chezmoi apply| B
@@ -44,7 +45,7 @@ sourceDir = "~/path/to/your/chezmoi"
 > [!note] 
 > Should we save the `chezmoi.toml` file?
 > 
-> ***Chicken-and-egg problem***
+> **_Chicken-and-egg problem_**
 > This config file can itself be tracked by the repo (at `dot_config/chezmoi/chezmoi.toml`), but you still have to create it by hand the first time, because chezmoi has to read it before it knows where the source directory is. After the initial `chezmoi apply`, chezmoi takes over and any future edits go through the source tree like everything else. However, I wouldn't personally recommend it.
 
 Verify it's wired up:
@@ -159,4 +160,4 @@ https://www.chezmoi.io/
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

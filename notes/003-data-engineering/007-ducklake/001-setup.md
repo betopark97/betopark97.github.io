@@ -1,7 +1,8 @@
 ---
 title: Setup
+description: "Initial setup for DuckLake."
 ---
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

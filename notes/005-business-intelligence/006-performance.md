@@ -1,5 +1,6 @@
 ---
 title: Performance
+description: "Diagnosing dashboard bottlenecks in query, transfer, and rendering time."
 ---
 A dashboard that takes 30 seconds to load does not get used. People go back to asking for a raw extract and doing it in a spreadsheet. Performance is a UI/UX concern, not an infrastructure one.
 
@@ -46,4 +47,4 @@ Once the query is as small as it will get, cache the result so repeated views do
 
 ***
 
-[Last modified: 2026-09-03]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

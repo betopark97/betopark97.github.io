@@ -1,5 +1,6 @@
 ---
 title: Accounting
+description: "Inventory costs that become cost of goods sold versus costs expensed as incurred."
 ---
 
 ## Types of Costs
@@ -27,4 +28,4 @@ These are the costs directly tied to acquiring or producing inventory. After the
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

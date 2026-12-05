@@ -1,5 +1,6 @@
 ---
 title: Auditing a Container
+description: "Auditing the tags fired by a published Google Tag Manager container without console access."
 ---
 A GTM container's published configuration is served **publicly** at its own URL. You do not need console access, or even to own the container, to see exactly which tags it fires. This is the fastest way to answer "what is this thing actually doing" — on your own site or anyone else's.
 
@@ -72,4 +73,4 @@ Delete the snippet if the container is empty. GTM's value is changing tags witho
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

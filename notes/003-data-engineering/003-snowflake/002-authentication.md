@@ -1,5 +1,6 @@
 ---
 title: Authentication
+description: "Snowflake key-pair authentication for automated pipelines and service accounts."
 ---
 There are various ways to authenticate yourself to Snowflake, but when building data pipelines and automation, my recommendation would be to use the key-pair authentication.
 
@@ -62,4 +63,4 @@ MIIBI...
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

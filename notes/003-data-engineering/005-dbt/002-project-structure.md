@@ -1,5 +1,6 @@
 ---
 title: Project Structure
+description: "dbt project layout, configuration files, environment variables, and seeds."
 ---
 This page covers the shape of the project on disk and the three meta files that configure it. Naming rules for the files inside `models/` live in [Naming](003-naming.md).
 
@@ -121,7 +122,7 @@ packages:
 
 ### profiles.yml
 
-~~~~tabs
+````tabs
 
 tab: Postgres
 
@@ -199,7 +200,7 @@ tab: Snowflake
       threads: 16
 ```
 
-~~~~
+````
 
 
 ### generate_schema_name
@@ -267,4 +268,4 @@ The reason I don't like seeds is because it's easy to get stale. Also, it can be
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

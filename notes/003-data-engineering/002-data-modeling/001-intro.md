@@ -1,5 +1,6 @@
 ---
 title: Introduction
+description: "An introduction to Data Vault, dimensional modeling, and normalized relational modeling."
 ---
 Learning data modeling is a long journey.
 
@@ -12,4 +13,4 @@ Learning data modeling is a long journey.
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

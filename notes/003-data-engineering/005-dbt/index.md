@@ -24,7 +24,7 @@ These pages cover the conventions and best practices I've set up when working wi
 | [Marts](008-marts.md) | gold |
 | [Materializations & Build Time](009-materializations.md) | view, table, or incremental, and how to keep builds fast |
 | [Tests](010-tests.md) | what do I test for |
-| [Documentation](011-documentation.md) | catalog, contracts, lineage, access control |
+| [Documentation](011-documentation.md) | catalog, contracts, lineage, access control, where each table states its grain |
 | [Workflow](012-workflow.md) | which command do I run, and where does a flag go |
 | [Node Selection](013-node-selection.md) | which nodes does that command touch |
 | [CI/CD](014-ci-cd.md) | what runs on a pull request |

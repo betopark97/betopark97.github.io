@@ -1,5 +1,6 @@
 ---
 title: Project Config
+description: "Quarto project configuration for inputs, resources, execution, and overrides."
 ---
 `_quarto.yml` at the project root defines the project. Its presence is what makes a directory a Quarto project rather than a set of standalone documents.
 
@@ -62,4 +63,4 @@ Settings resolve from narrowest to widest: keys in a document's own frontmatter 
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

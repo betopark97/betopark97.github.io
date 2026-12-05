@@ -19,6 +19,6 @@ Current version: Quarto 1.9
 | [Navigation](004-navigation.md) | navbar, sidebars, and generating contents from a directory |
 | [Listings](005-listings.md) | how a listing collects documents and renders them through a template |
 | [Lua Filters](006-lua-filters.md) | how to transform the document AST, and when filters run |
-| [Diagrams](007-diagrams.qmd) | why a mermaid block needs a specific fence and file extension |
+| [Diagrams](007-diagrams.md) | why a mermaid block needs a specific fence and file extension |
 | [Directory Metadata](008-directory-metadata.md) | how to apply frontmatter to every file in a folder |
 | [Publishing](009-publishing.md) | render, preview, and deploying to GitHub Pages |

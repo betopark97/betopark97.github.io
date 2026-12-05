@@ -1,5 +1,6 @@
 ---
 title: Documentation
+description: "What dbt documentation captures and how to generate and preview it."
 ---
 ## Types of Documentation
 
@@ -237,6 +238,27 @@ contractCreatedTs: "2025-01-15T10:00:00Z"
 	references: ['ROLES']
 ```
 
+## Grain
+
+Every source table in `_sources.yml` and every model in `_{layer}__models.yml` states its grain as the first line of its `description`: the column combination that makes a row unique. A wide table hides its key among dozens of columns, and the grain line is where a reader finds it without querying.
+
+```yaml
+- name: order_items
+  description: |-
+    Grain: `(order_id, line_number)`.
+    ...
+```
+
+Allowed:
+
+- A model that changes the grain (rollup, dedup) states both: the grain it reads and the grain it outputs.
+- A source with no unique key says so, and names the column the model dedups on.
+
+Not Allowed:
+
+- Leaving the grain to be inferred from the SQL or the uniqueness test.
+- A grain line that disagrees with the test: the composite key in the description and in `dbt_utils.unique_combination_of_columns` ([Tests](010-tests.md)) are the same list.
+
 ## Generate Documentations
 
 ```shell
@@ -260,4 +282,4 @@ dbt docs serve
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

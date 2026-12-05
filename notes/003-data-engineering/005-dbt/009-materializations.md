@@ -1,5 +1,6 @@
 ---
 title: Materializations & Build Time
+description: "dbt materialization choices, incremental models, and ways to keep warehouse builds fast."
 ---
 How a model gets written to the warehouse, and how to keep the build from getting slow as the project grows.
 
@@ -55,4 +56,4 @@ For the free way to do this would be to chain selectors like `state:modified`, `
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}
