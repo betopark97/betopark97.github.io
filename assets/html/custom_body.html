@@ -64,7 +64,7 @@
   (function () {
     var MAP = window.__SIDEBAR_ICONS__ || {};
     var SVGS = window.__ICON_SVGS__ || {};
-    // Gallery cards (assets/ejs/gallery-card.ejs) name their icon in
+    // Gallery cards (assets/filters/listing-cards.lua) name their icon in
     // data-icon and are filled from the same baked artwork, for the same
     // reason: the cards are the whole content of notes/index.md, so a late
     // icon is the most visible thing on the page.
@@ -79,7 +79,9 @@
         '.sidebar-menu-container .sidebar-item-container > .sidebar-link'
       );
       links.forEach(function (link) {
-        var href = link.getAttribute('href') || '';
+        // Resolved path, not the attribute: q2 writes short relative hrefs
+        // (`001-rbac.html`, `../index.html`) that carry no folder segment.
+        var href = link.pathname || '';
         var li = link.closest('li');
         var isSection = !!(li && li.classList.contains('sidebar-item-section'));
         // A folder key (trailing slash) is the icon for a subsection and must
@@ -114,6 +116,25 @@
   })();
 </script>
 
+<!-- Mark the navbar item for the current site section. q2 marks one active
+     only when the page's sidebar links it, and the notes sidebars leave out
+     notes/index.md on purpose (so the gallery renders full-width), so "Notes"
+     never lit up. Longest folder prefix of the item's href wins; root-level
+     items (Home, Portfolio) are left to q2's exact-page match. -->
+<script>
+  (function () {
+    var here = location.pathname, best = null, bestDir = '';
+    document.querySelectorAll('.navbar-nav a.nav-link[href]').forEach(function (a) {
+      if (a.host !== location.host) return;
+      var dir = a.pathname.replace(/[^/]*$/, '');
+      if (dir !== '/' && here.indexOf(dir) === 0 && dir.length > bestDir.length) {
+        best = a; bestDir = dir;
+      }
+    });
+    if (best) { best.classList.add('active'); best.setAttribute('aria-current', 'page'); }
+  })();
+</script>
+
 <!-- Fill <span class="time-since" data-start="YYYY-MM" [data-end="YYYY-MM"]> with "(Xy Ymo)" -->
 <script>
   (function () {
@@ -137,5 +158,21 @@
       if (months < 0) months = 0;
       el.textContent = fmt(Math.floor(months / 12), months % 12);
     });
+  })();
+</script>
+
+<!-- Blog post reading time: reading-time.lua emits it first in the body,
+     because q2 rejects extra text in `date`. Move it into the date line, where
+     blog.scss draws "2026-06-27 · 7 min read" as one byline. -->
+<script>
+  (function () {
+    var rt = document.querySelector('main.content > .reading-time');
+    var date = document.querySelector('#title-block-header p.date');
+    if (!rt || !date) return;
+    var span = document.createElement('span');
+    span.className = 'reading-time';
+    span.textContent = rt.textContent.trim();
+    date.append(' ', span);
+    rt.remove();
   })();
 </script>

@@ -6,21 +6,23 @@ image: ./assets/img/my/background.jpeg
 description: |
   📍 Seoul, South Korea\
   💼 Data Engineer\
-about:
-  template: trestles
-  links:
-    - icon: github
-      text: Github
-      href: https://github.com/betopark97
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/keon-ung-park-077605270/
-    - icon: envelope-at-fill
-      text: Email
-      href: mailto:betopark97@gmail.com
 toc: false
 page-layout: full
 ---
+
+:::::: {.quarto-about-trestles}
+::::: {.about-entity}
+![](assets/img/my/background.jpeg){.about-image .rounded width="20em" fig-alt="Roberto Park"}
+
+# Roberto Park {.title .unlisted}
+
+📍 Seoul, South Korea
+💼 Data Engineer
+
+[[[]{.bi .bi-github} Github](https://github.com/betopark97){.about-link} [[]{.bi .bi-linkedin} LinkedIn](https://www.linkedin.com/in/keon-ung-park-077605270/){.about-link} [[]{.bi .bi-envelope-at-fill} Email](mailto:betopark97@gmail.com){.about-link}]{.about-links}
+:::::
+
+::::: {.about-contents}
 
 # Résumé {.unnumbered}
 
@@ -38,7 +40,7 @@ page-layout: full
 
 ::: {.resume-right}
 Seoul, South Korea
-2025.02 – Present <span class="time-since" data-start="2025-02"></span>
+2025.02 – Present []{.time-since data-start="2025-02"}
 :::
 :::
 
@@ -99,3 +101,5 @@ In my free time...
 
 - 💻 coding, customizing my tools
 - 🧶 crochet
+:::::
+::::::

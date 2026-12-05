@@ -88,14 +88,6 @@ CONTENTS_END = "# <<< auto-contents"
 FOLDER_RE = re.compile(r"^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 FILE_RE = re.compile(r"^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 
-# Obsidian writes mermaid diagrams as ```mermaid fences; Quarto only treats the
-# braced form ```{mermaid} as a diagram cell, and refuses to process diagram
-# cells in a .md file at all ("You must use the .qmd extension for documents
-# with executable code"). So notes containing a mermaid fence (either spelling)
-# are normalised to the braced form and published as .qmd — same output .html,
-# so URLs don't change.
-MERMAID_FENCE_RE = re.compile(r"^```\{?mermaid\}?[ \t]*$", re.MULTILINE)
-
 # Routine progress (per-node skips, per-category syncs, "regenerated …") is only
 # printed in verbose mode — set when `--report` is passed (i.e. `make sync-notes`).
 # On a bare `make preview` / `make render` the sync stays quiet except for a
@@ -186,49 +178,13 @@ def copy_leaf_with_footer(src: Path, dst: Path) -> None:
     CI renders from a fresh git checkout, where every file's mtime is just
     the clone time, so a render-time lookup would be wrong in production.
 
-    A note with mermaid fences is converted to Quarto's dialect and written
-    as .qmd (see MERMAID_FENCE_RE)."""
+    Mermaid fences need no conversion: q2 renders Obsidian's plain ```mermaid
+    fence in a .md file (Quarto 1 needed ```{mermaid} in a .qmd)."""
     stamp = datetime.fromtimestamp(src.stat().st_mtime).strftime("%Y-%m-%d")
     text = src.read_text().rstrip()
-    if MERMAID_FENCE_RE.search(text):
-        text = MERMAID_FENCE_RE.sub("```{mermaid}", text)
-        dst = dst.with_suffix(".qmd")
     # Divider + class-tagged span; .note-modified (styles.scss) renders it
     # smaller and dimmer than body text so it reads as metadata.
     dst.write_text(f"{text}\n\n***\n\n[Last modified: {stamp}]{{.note-modified}}\n")
-
-
-# Links are authored in the vault, where every note really is a .md, so a link
-# to a mermaid-bearing note points at a file that only exists under that name
-# upstream — downstream it was published as .qmd (see copy_leaf_with_footer).
-# Quarto then emits "Unable to resolve link target: …" and drops the link.
-# Repoint those targets after the tree is settled, so authors keep writing
-# plain .md links and never have to know which notes carry a diagram.
-LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
-
-
-def retarget_qmd_links(root: Path) -> int:
-    """Rewrite `](…​.md)` links that now resolve to a published .qmd. Targets
-    are resolved relative to the linking file, so cross-folder links are
-    handled too. Returns the number of files changed."""
-    published_qmd = {p.with_suffix(".md").resolve() for p in root.rglob("*.qmd")}
-    if not published_qmd:
-        return 0
-
-    changed = 0
-    for doc in [*root.rglob("*.md"), *root.rglob("*.qmd")]:
-
-        def repoint(m: re.Match) -> str:
-            if (doc.parent / m.group(1)).resolve() not in published_qmd:
-                return m.group(0)
-            return f"]({m.group(1)[:-3]}.qmd{m.group(2) or ''})"
-
-        text = doc.read_text()
-        rewritten = LINK_RE.sub(repoint, text)
-        if rewritten != text:
-            doc.write_text(rewritten)
-            changed += 1
-    return changed
 
 
 def copy_tree_gated(src: Path, dst: Path, top_level: bool, src_root: Path) -> int:
@@ -303,10 +259,7 @@ def section_entries(slug: str, indent: str) -> list[str]:
     for child in children:
         if child.name == "index.md":
             continue
-        if child.is_dir():
-            contents.append(f'{indent}    - auto: "notes/{slug}/{child.name}/"')
-        elif child.suffix in (".md", ".qmd"):  # .qmd = mermaid-bearing note
-            contents.append(f"{indent}    - notes/{slug}/{child.name}")
+        contents.extend(sidebar_item(child, f"notes/{slug}", indent + "    "))
 
     # A back-to-gallery affordance via Quarto's built-in sidebar `tools` (an
     # internal link, so it works in preview and deployed). Tools live outside
@@ -316,6 +269,9 @@ def section_entries(slug: str, indent: str) -> list[str]:
     return [
         f"{indent}- id: notes-{slug}",
         f'{indent}  title: "{title}"',
+        # Collapse every subsection but the one holding the current page, as
+        # Quarto 1 did by default; q2's default leaves them all expanded.
+        f"{indent}  collapse-level: 1",
         f"{indent}  tools:",
         f"{indent}    - icon: arrow-left-circle",
         f"{indent}      text: Notes",
@@ -323,6 +279,31 @@ def section_entries(slug: str, indent: str) -> list[str]:
         f"{indent}  contents:",
         *contents,
     ]
+
+
+def sidebar_item(path: Path, prefix: str, indent: str) -> list[str]:
+    """One sidebar entry for a note or subsection folder, recursing into
+    folders. Written out explicitly rather than as `auto:`: q2's `auto:` on a
+    nested folder groups by the first path component from the project root,
+    so every subsection came out titled "Notes" with no link, and it orders
+    by title rather than by the NNN filename prefix."""
+    rel = f"{prefix}/{path.name}"
+    if not path.is_dir():
+        return [f"{indent}- {rel}"] if path.suffix in (".md", ".qmd") else []
+    kids = [c for c in sorted(path.iterdir(), key=lambda p: p.name) if c.name != "index.md"]
+    body = [ln for c in kids for ln in sidebar_item(c, rel, indent + "    ")]
+    if not body:  # folder holding only index.md: a plain row, as Quarto 1 drew it
+        return [f"{indent}- {rel}/index.md"]
+    return [
+        f'{indent}- section: "{folder_title(path)}"',
+        f"{indent}  href: {rel}/index.md",
+        f"{indent}  contents:",
+        *body,
+    ]
+
+
+def folder_title(folder: Path) -> str:
+    return read_frontmatter(folder / "index.md").get("title") or re.sub(r"^\d+-", "", folder.name).replace("-", " ").title()
 
 
 def update_quarto_sidebar(slugs: list[str]) -> None:
@@ -533,8 +514,13 @@ def update_gallery_contents(slugs: list[str]) -> None:
     """Regenerate the listing `contents:` in notes/index.md from the synced
     category slugs (sorted), so adding or removing a category in the vault
     updates the gallery cards automatically — mirroring the sidebar block in
-    _quarto.yml. Each entry is the category's index page, relative to the
-    gallery (e.g. `001-terminal/index.md`)."""
+    _quarto.yml. Each entry is a record: the category's index page, relative
+    to the gallery (e.g. `001-terminal/index.md`), plus its `icon:` (q2
+    listings don't expose front-matter keys like `icon` any other way).
+
+    Also pins the listing to `type: metadata`, so assets/filters/listing-cards.lua
+    builds the cards; this front matter is the one part of the gallery shell
+    the sync would otherwise never touch."""
     gallery = NOTES_DIR / "index.md"
     if not gallery.exists():
         return
@@ -549,9 +535,14 @@ def update_gallery_contents(slugs: list[str]) -> None:
         )
         return
 
+    lines = [re.sub(r"^(\s*)template: .*gallery-card.*$", r"\1type: metadata", ln) for ln in lines]
     indent = lines[begin][: len(lines[begin]) - len(lines[begin].lstrip())]
     new_block = [lines[begin]]
-    new_block += [f"{indent}- {slug}/index.md" for slug in sorted(slugs)]
+    for slug in sorted(slugs):
+        new_block.append(f"{indent}- path: {slug}/index.md")
+        icon = read_frontmatter(NOTES_DIR / slug / "index.md").get("icon")
+        if icon:
+            new_block.append(f"{indent}  icon: {json.dumps(icon)}")
     new_block.append(lines[end])
     gallery.write_text("\n".join(lines[:begin] + new_block + lines[end + 1 :]) + "\n")
     log("regenerated gallery listing contents")
@@ -742,10 +733,6 @@ def main() -> int:
             continue
         log(f"removing notes/{existing.name}/ (absent from vault or non-compliant)")
         shutil.rmtree(existing)
-
-    retargeted = retarget_qmd_links(NOTES_DIR)
-    if retargeted:
-        log(f"repointed .md links to .qmd in {retargeted} file(s)")
 
     suffix = "" if _VERBOSE else " — run `make sync-notes` for details"
     print(f"notes: synced {len(synced)} categories, skipped {skipped} node(s){suffix}")

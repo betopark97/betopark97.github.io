@@ -40,15 +40,29 @@ jobs:
             echo "about-me changed; proceeding with render and publish"
           fi
 
-      - name: Set up Quarto
+      # q2 (Quarto 2) is pinned in uv.lock, so CI renders with the exact
+      # version the site was last built with locally.
+      - name: Set up uv
         if: github.event_name != 'schedule' || steps.diff.outputs.changed == 'true'
-        uses: quarto-dev/quarto-actions/setup@v2
+        uses: astral-sh/setup-uv@v6
 
+      - name: Install q2
+        if: github.event_name != 'schedule' || steps.diff.outputs.changed == 'true'
+        run: uv sync --locked
+
+      # q2 publish refuses to commit to gh-pages without a git identity.
+      - name: Set git identity
+        if: github.event_name != 'schedule' || steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # A page that fails to parse does not stop this step: q2 publishes every
+      # page that rendered and leaves the failed one out. Only a fatal error
+      # (e.g. a broken _quarto.yml) stops the push.
       - name: Render and Publish
         if: github.event_name != 'schedule' || steps.diff.outputs.changed == 'true'
-        uses: quarto-dev/quarto-actions/publish@v2
-        with:
-          target: gh-pages
+        run: uv run q2 publish gh-pages --no-prompt --no-browser
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -3,7 +3,7 @@
 // Obsidian-style callouts.
 //
 // The obsidian-callouts.lua filter converts `> [!type] title` blocks into
-// Quarto callout markup and tags the outer div with `data-callout="<type>"`
+// q2 callout Divs (q2 builds the markup) tagged `data-callout="<type>"`
 // (the canonical Obsidian type — aliases already resolved in the filter).
 // The colours and Lucide icons below are lifted verbatim from Obsidian's own
 // stylesheet (dark theme accent values), so a rendered callout matches what
@@ -63,6 +63,13 @@ div.callout[data-callout] {
 
   .callout-body-container {
     padding: 0.5rem 0.75rem 0.4rem;
+  }
+
+  // A title-only callout (e.g. a one-line quote written entirely in the
+  // title) renders as a framed header: q2 still emits an empty body for it,
+  // which would otherwise draw a dangling dashed rule.
+  &.callout-empty-content .callout-body-container {
+    display: none;
   }
 }
 
