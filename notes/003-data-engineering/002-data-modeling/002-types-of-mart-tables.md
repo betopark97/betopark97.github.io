@@ -1,5 +1,6 @@
 ---
 title: Types of Mart Tables
+description: "Fact and dimension table types used in analytics marts."
 ---
 
 
@@ -27,4 +28,4 @@ There are two types of big category tables in the mart layer
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

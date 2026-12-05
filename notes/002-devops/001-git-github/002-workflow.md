@@ -1,5 +1,6 @@
 ---
 title: Workflow
+description: "GitHub Flow from a new branch through a reviewed and merged pull request."
 ---
 
 ## Choose a Flow
@@ -13,7 +14,7 @@ I think the Git Flow is too complex for me so I will go with GitHub Flow. That i
 
 Git Flow looks something like this:
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "init"
     branch develop
@@ -46,7 +47,7 @@ I will not go over the details as I've not used this flow so I'm no expert. Migh
 
 GitHub Flow looks something like this:
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "init"
     commit id: "release"
@@ -78,7 +79,7 @@ commits survive as themselves, get copied, or get collapsed.
 
 I use **rebase**, enforced in repository settings. The reasoning, the trade-offs
 and how to recover the local branch afterwards are in
-[Merge Strategies](003-merge-strategies.qmd).
+[Merge Strategies](003-merge-strategies.md).
 
 ## Workflow Details
 
@@ -110,6 +111,9 @@ Off a fresh `main`, never off yesterday's branch.
 git checkout main && git pull
 git checkout -b feature/short-description
 ```
+
+What `pull` does, and why it should only ever fast-forward here, is in
+[Merge Strategies](003-merge-strategies.md#pulling-the-same-choice-from-the-other-side).
 
 Naming rules live in [Conventions](005-conventions.md).
 
@@ -145,7 +149,7 @@ git branch -d feature/short-description
 > [!WARNING]
 > After a rebase or squash merge the old branch has diverged from `main` even
 > though the content is identical. Delete it, or `reset --hard` it. Never merge
-> `main` back into it — see [Merge Strategies](003-merge-strategies.qmd).
+> `main` back into it — see [Merge Strategies](003-merge-strategies.md).
 
 ### Then start again
 
@@ -154,4 +158,4 @@ the only long-lived thing.
 
 ***
 
-[Last modified: 2026-09-06]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

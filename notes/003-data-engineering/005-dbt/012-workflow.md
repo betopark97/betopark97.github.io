@@ -1,5 +1,6 @@
 ---
 title: Workflow
+description: "dbt command and flag conventions for local development and linting."
 ---
 Which command to run, how to shape it, and where a flag is allowed to live. Which *nodes* the command touches is [Node Selection](013-node-selection.md).
 
@@ -129,4 +130,4 @@ The rules it enforces and the `.sqlfluff` / `.sqlfluffignore` setup live in [Sty
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

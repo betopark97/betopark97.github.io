@@ -1,5 +1,6 @@
 ---
 title: Tests
+description: "Generic and singular dbt tests and where they belong in the workflow."
 ---
 The four kinds of data test and where each one is declared are in [Naming](003-naming.md). This page is about what we actually test for.
 
@@ -26,4 +27,4 @@ Named `assert_{domain}__{condition}.sql`.
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

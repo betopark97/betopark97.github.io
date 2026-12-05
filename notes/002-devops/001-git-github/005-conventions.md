@@ -1,5 +1,6 @@
 ---
 title: Conventions
+description: "Branch naming conventions that make the purpose of a Git change clear."
 ---
 These are some of the conventions I follow and would recommend. This is not an official way to work with git or github, but just a curated guideline that I follow when I work.
 
@@ -19,4 +20,4 @@ These are some of the conventions I follow and would recommend. This is not an o
 
 ***
 
-[Last modified: 2026-08-13]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,6 +1,7 @@
 ---
 title: Visual Studio Code
 icon: logos:visual-studio-code
+description: "VS Code settings precedence and tracing diagnostics to the language server or extension that produced them."
 ---
 ## Workspace and folder configuration
 
@@ -80,4 +81,4 @@ fallback — a hardcoded path that does not exist is worse than none:
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

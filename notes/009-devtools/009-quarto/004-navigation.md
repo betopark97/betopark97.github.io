@@ -1,5 +1,6 @@
 ---
 title: Navigation
+description: "Navbar and sidebar configuration for Quarto websites."
 ---
 A `website` project reads a `website:` block for site-level chrome.
 
@@ -77,4 +78,4 @@ Two page features are derived from it, which makes turning a sidebar off more de
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

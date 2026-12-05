@@ -1,5 +1,6 @@
 ---
 title: Marts
+description: "Business-facing facts and dimensions in dbt marts, with tests and contracts."
 ---
 Gold. Star or snowflake schema, modeled for the business rather than for the pipeline.
 
@@ -33,4 +34,4 @@ Table, moving to incremental once the build time justifies it. BI and semantic m
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

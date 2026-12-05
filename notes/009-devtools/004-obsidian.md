@@ -1,8 +1,9 @@
 ---
 title: Obsidian
 icon: selfhst:obsidian
+description: "Obsidian as a tool for keeping notes."
 ---
 
 ***
 
-[Last modified: 2026-07-19]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

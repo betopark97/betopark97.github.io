@@ -1,5 +1,6 @@
 ---
 title: Theming
+description: "Quarto theming with Bootstrap, layered SCSS, icons, and page-specific styles."
 ---
 Quarto's HTML format builds on Bootstrap. `theme` selects a base theme, custom SCSS, or a list combining both.
 
@@ -63,4 +64,4 @@ Set it in a `_metadata.yml` to apply it to a whole directory, then key the SCSS 
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

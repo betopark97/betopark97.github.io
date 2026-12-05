@@ -1,5 +1,6 @@
 ---
 title: Staging
+description: "Standardizing raw source fields in dbt staging without introducing business logic."
 ---
 Bronze. Maps the raw source onto standard business entities so that nothing downstream has to think about how the source happened to shape its data.
 
@@ -93,4 +94,4 @@ The `source` + `renamed` two-CTE pattern, written out in full in [Styling](004-s
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

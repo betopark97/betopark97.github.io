@@ -1,5 +1,6 @@
 ---
 title: Directory Structure
+description: "FastAPI project layouts organized by technical layer or by domain."
 ---
 The thing with using a tool is to get the grasp of the bigger picture. I like to know how the environment of the tool that I use usually looks like in dev / prod. I'm not well versed with how an actual backend directory structure should look like, but let's start with something very simple. There seems to be two recommended ways: one for small to medium sized apps, and another for large apps. Let's write down both to consider when making or working on projects.
 
@@ -81,4 +82,4 @@ my_fastapi_project/
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

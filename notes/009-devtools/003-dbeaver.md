@@ -1,12 +1,13 @@
 ---
 title: DBeaver
 icon: devicon:dbeaver
+description: "Setting a private key file for a Snowflake connection in DBeaver."
 ---
 
 
 driver properties
 name: private_key_file
-value: $PATH to rsa_key.p8
+value: `$PATH` to rsa_key.p8
 
 
 User Interfaces > Keys:
@@ -17,4 +18,4 @@ User Interfaces > Keys:
 
 ***
 
-[Last modified: 2026-07-22]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

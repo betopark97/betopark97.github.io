@@ -1,5 +1,6 @@
 ---
 title: Systems
+description: "The data held by different supply chain systems and where an ERP alone falls short."
 ---
 
 **TL;DR:** Yes, the core execution platforms (ERP, WMS, TMS, MES) form the operational backbones, but a modern enterprise supply chain relies on several upstream, downstream, and analytical systems to bridge design, planning, procurement, and customer interaction.
@@ -68,4 +69,4 @@ Here is how the systems break down by operational necessity:
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

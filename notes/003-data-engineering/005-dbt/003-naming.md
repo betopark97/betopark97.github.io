@@ -1,5 +1,6 @@
 ---
 title: Naming
+description: "dbt naming conventions for directories, databases, models, metadata, and tests."
 ---
 Every naming rule in the project lives on this page. Field and column naming is a styling concern and lives in [Styling](004-styling.md) instead.
 
@@ -39,12 +40,12 @@ The models yaml file is needed in every layer. It contains models, columns, data
 Note there is no `marts_` prefix. The marts layer is expressed by which of `dim`, `fct`, or `bridge` the model is, so the layer slot already carries it.
 
 ```text
-stg_api__youtube_views.sql            # source = api, not domain
-int_youtube__views.sql                # no grain, no version
-int_youtube__views_daily_v1.sql       # all five slots
-fct_youtube__views_daily.sql
-dim_youtube__channels.sql
-bridge_youtube__videos_playlists.sql  # resolves a many-to-many
+stg_api__shop_orders.sql              # source = api, not domain
+int_sales__orders.sql                 # no grain, no version
+int_sales__orders_daily_v1.sql        # all five slots
+fct_sales__orders_daily.sql
+dim_sales__customers.sql
+bridge_sales__orders_promotions.sql   # resolves a many-to-many
 ```
 
 The double underscore separates the domain (or source) from the entity. Single underscores separate everything else, which is what keeps the two halves readable.
@@ -64,4 +65,4 @@ Singular tests are bespoke SQL for data quality checks that the generic tests ca
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Listings
+description: "Quarto document listings with tables, grids, and custom templates."
 ---
 A listing collects documents and renders them as a table, grid, or custom markup. It is declared in the frontmatter of the page that displays it.
 
@@ -69,4 +70,4 @@ Setting `template` replaces the built-in rendering, which means Quarto's `sort-u
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

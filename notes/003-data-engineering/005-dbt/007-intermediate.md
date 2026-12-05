@@ -1,5 +1,6 @@
 ---
 title: Intermediate
+description: "Transformations, materializations, and checks in dbt’s intermediate layer."
 ---
 Silver. Where all the transformation happens.
 
@@ -32,4 +33,4 @@ Import CTEs at the top, one `ref()` each, then functional CTEs doing one logical
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

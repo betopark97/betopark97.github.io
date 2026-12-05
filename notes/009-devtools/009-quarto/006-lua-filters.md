@@ -1,5 +1,6 @@
 ---
 title: Lua Filters
+description: "Writing and ordering Lua filters to transform Quarto documents before rendering."
 ---
 A Lua filter is a script that rewrites the document's abstract syntax tree between parsing and writing. It is the supported way to add syntax Pandoc does not know, or to transform elements site-wide.
 
@@ -60,4 +61,4 @@ Quarto's Lua API is documented at [quarto.org/docs/extensions/lua-api](https://q
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

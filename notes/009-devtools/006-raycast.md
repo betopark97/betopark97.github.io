@@ -1,12 +1,13 @@
 ---
 title: Raycast
 icon: selfhst:raycast
+description: "Raycast as a macOS launcher, with community extensions for additional workflows."
 ---
 Raycast is a fast, highly customizable productivity launcher for macOS, first, designed to replace Apple's native Spotlight. It lets you search files, launch apps, manage clipboard history, run custom scripts, and execute AI tasks using quick keyboard shortcuts.
 
-The main advantage of using Raycast for me, is that there is a [Store (Raycast)] where you can download extensions that the community has made. 
+The main advantage of using Raycast for me, is that there is a \[Store (Raycast)\] where you can download extensions that the community has made. 
 
-Now one caveat would be that installing an extension brings a lot of clutter to Raycast when you press `command + space`, that's why you have to go to [Extensions (Raycast Settings)] and de-select what seems best for you.
+Now one caveat would be that installing an extension brings a lot of clutter to Raycast when you press `command + space`, that's why you have to go to \[Extensions (Raycast Settings)\] and de-select what seems best for you.
 
 The ones that I use and recommend are:
 
@@ -25,4 +26,4 @@ The ones that I use and recommend are:
 
 ***
 
-[Last modified: 2026-07-24]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

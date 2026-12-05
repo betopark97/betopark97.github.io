@@ -1,5 +1,6 @@
 ---
 title: Directory Metadata
+description: "Shared directory metadata in Quarto and how it merges with project and page frontmatter."
 ---
 A `_metadata.yml` in any directory supplies frontmatter to every document in that directory and below. It is merged into each document's own frontmatter at render time.
 
@@ -30,4 +31,4 @@ Anything that applies to a whole directory but does not belong in the individual
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

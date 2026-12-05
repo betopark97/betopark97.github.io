@@ -1,5 +1,6 @@
 ---
 title: RBAC
+description: "Snowflake’s system, team, and automation roles and the grants that tie them together."
 ---
 ## Snowflake RBAC Best Practices
 
@@ -61,7 +62,7 @@ GRANT ROLE DBT_ROLE TO ROLE SYSADMIN;
 
 ### The Relationship Chain
 
-```{mermaid}
+```mermaid
 graph LR
     AR[Access Roles] --> FR[Functional Roles]
     DBT[DBT_ROLE] --> SA[SYSADMIN]
@@ -82,4 +83,4 @@ graph LR
 
 ***
 
-[Last modified: 2026-10-18]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Visualization
+description: "Chart choices that answer stakeholder questions without cluttering a dashboard."
 ---
 Choosing the appropriate visualization for data is essential.
 
@@ -7,4 +8,4 @@ It depends a lot on what the stakeholder wants to see. Communication is key. Ins
 
 ***
 
-[Last modified: 2026-07-07]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

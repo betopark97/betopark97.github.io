@@ -1,5 +1,6 @@
 ---
 title: Kitty Terminal
+description: "Setting up the Kitty terminal and customizing its settings and keybindings."
 ---
 ## Intro
 
@@ -104,8 +105,8 @@ This section is for managing the tabs that appear in the bottom.
 | Action     | Keybinding           |
 | ---------- | -------------------- |
 | New Tab    | command + T          |
-| Rename Tab | command + I          |
-| Switch Tab | command + shift + [] |
+| Rename Tab | command + shift + I  |
+| Switch Tab | command + shift + `[]` |
 | Close Tab  | command + W          |
 
 ### Windows (Panes)
@@ -116,7 +117,7 @@ This section is for managing the windows (splitting the terminal into multiple p
 | ------------- | -------------------- |
 | New window    | ctrl + shift + enter |
 | Move window   | ctrl + shift + F     |
-| Switch window | ctrl + shift + []    |
+| Switch window | ctrl + shift + `[]`  |
 | Close window  | ctrl + shift + W     |
 
 ---
@@ -132,4 +133,4 @@ This section is for managing the windows (splitting the terminal into multiple p
 
 ***
 
-[Last modified: 2026-07-22]{.note-modified}
+[Last modified: 2026-12-05]{.note-modified}

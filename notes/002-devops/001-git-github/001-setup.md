@@ -1,5 +1,6 @@
 ---
 title: Setup
+description: "Git setup on a new machine, including SSH authentication and a GitHub connection check."
 ---
 ## Git
 
@@ -100,4 +101,4 @@ Hi {username}! You've successfully authenticated, but GitHub does not provide sh
 
 ***
 
-[Last modified: 2026-09-25]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

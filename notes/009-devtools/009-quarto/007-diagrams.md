@@ -1,5 +1,6 @@
 ---
 title: Diagrams
+description: "Rendering and configuring Mermaid and Graphviz diagrams in Quarto."
 ---
 Quarto renders [Mermaid](https://mermaid.js.org/) and Graphviz diagrams natively, treating them as executable cells rather than code blocks.
 
@@ -46,4 +47,4 @@ graph LR
 
 ***
 
-[Last modified: 2026-08-30]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

@@ -1,5 +1,6 @@
 ---
 title: Setup
+description: "Installing Ubuntu Server for headless administration over SSH."
 ---
 ## Intro
 
@@ -17,15 +18,7 @@ Target state at the end of this note:
 
 ## Hardware Checklist
 
-| Item | Notes |
-| --- | --- |
-| Server machine | Any 64-bit x86 (amd64) or ARM (arm64) box. 2 GB RAM / 5 GB disk is the official minimum; 8 GB RAM and a 128 GB SSD is a comfortable floor for containers. |
-| USB stick | 4 GB or larger. **Everything on it gets destroyed.** |
-| Second computer | To download and flash the image, and to SSH in afterwards. |
-| Keyboard + monitor | Needed for the BIOS/UEFI menu and the installer only. Unplug both after setup. |
-| Wired ethernet | Strongly preferred. Wi-Fi on a server means a flaky, disappearing SSH target. |
-
-Old laptops make good first servers: built-in UPS (the battery), quiet, low power. Their catch is the lid switch, handled in [Laptop and Power Behaviour](#laptop-and-power-behaviour).
+The bench checklist, the target-disk check and the reference machine are in [Hardware Requirements](002-hardware-requirements.md). Versions are in [Software Requirements](003-software-requirements.md).
 
 ## What is Flashing and Why
 
@@ -114,9 +107,13 @@ Look for `Good signature from "Ubuntu CD Image Automatic Signing Key"` with fing
 
 ### balenaEtcher (any OS)
 
-1. `Flash from file` → the ISO.
-2. `Select target` → the stick. Etcher hides system disks by default, which is the main reason to prefer it if `dd` makes you nervous.
-3. `Flash!`, enter your password, wait for validation to finish.
+1. Download the build for your CPU: **Etcher for macOS (arm64)** on Apple Silicon, x64 only on an Intel Mac. On macOS, drag it from the `.dmg` into **Applications** and approve the security prompt on first launch.
+2. `Flash from file` → the ISO.
+3. `Select target` → the stick, identified by capacity. Etcher hides system disks by default, which is the main reason to prefer it if `dd` makes you nervous.
+4. `Flash!`, enter your password, wait for validation to finish.
+
+> [!WARNING]
+> After flashing, macOS may say the disk is not readable. Click **Eject**, never **Initialize**: the stick now holds Linux partitions macOS cannot read, and initializing erases the installer.
 
 ### Raspberry Pi Imager (SD cards, ARM images)
 
@@ -171,22 +168,25 @@ Reboot the target machine and hold the setup key during power-on — `F2`, `F10`
 
 Save, exit, and boot the stick. After a few seconds you land on the installer's language screen.
 
+To boot the stick once without changing the boot order, power on with the stick already inserted and tap the boot-menu key (`F11`, `F12`, `F8` or `Esc`, depending on the motherboard). Pick the entry named after the stick, such as `UEFI: SanDisk`. If it is missing, check the firmware settings above rather than picking an unfamiliar disk.
+
 ## Run the Installer
 
 The installer is `subiquity`, a text UI driven with arrow keys, `Tab`, `Space`, and `Enter`. Screens in order:
 
 1. **Language** — English keeps log messages searchable.
 2. **Installer update** — accept if offered; it pulls bug fixes for the installer itself.
-3. **Keyboard layout** — set it correctly now or the password you type at first login will not be the one you set.
-4. **Type of install** — `Ubuntu Server` (full). The `minimized` variant strips tooling meant for interactive administration, which is the opposite of what a homelab wants.
+3. **Keyboard layout** — set it correctly now or the password you type at first login will not be the one you set. Pick the layout printed on the physical keys, not the one for your country: a US QWERTY keyboard in Korea is `English (US)`. Test symbol keys if the screen offers a test field.
+4. **Type of install** — `Ubuntu Server` (full). The `minimized` variant strips tooling meant for interactive administration, which is the opposite of what a homelab wants. Leave **Search for third-party drivers** unchecked; install GPU drivers deliberately once SSH works.
 5. **Network** — the installer tries DHCP on wired interfaces. Let it, and pin a static address after first boot (below); doing it here works too but is fiddlier in a text UI. Note the assigned IP shown on this screen.
 6. **Proxy** — leave empty unless your network requires one.
 7. **Mirror** — geolocated automatically. Leave as-is; a wrong mirror only slows downloads.
 8. **Storage** — `Use an entire disk`. Two decisions:
    - **Set up this disk as an LVM group**: yes. LVM lets you grow, shrink, and snapshot volumes later without reinstalling.
    - **Encrypt the LVM group with LUKS**: only if the machine could be stolen. An encrypted server cannot boot unattended — it waits at a passphrase prompt after every power cut, which defeats a headless box.
-9. **Confirm destructive action** — the last exit before the disk is wiped. Re-read the device name.
-10. **Profile** — your name, a **server hostname** (used everywhere afterwards: `nas`, `lab01`), username, password. This user is an administrator with `sudo`.
+   - **Grow the root volume to `max`.** The installer creates a 2G `/boot` partition and a volume group `ubuntu-vg`, but sizes the root volume `ubuntu-lv` at only `100G`. Under **USED DEVICES**, select `ubuntu-lv` → **Edit**, keep `ext4` and mount point `/`, set **Size** to `max`, then **Save**. Otherwise the rest of the disk sits unallocated inside the volume group.
+9. **Confirm destructive action** — the last exit before the disk is wiped. Re-read the device name, and check the summary lists the target disk by model and capacity, not the installer stick.
+10. **Profile** — your name, a **server hostname** (used everywhere afterwards: `nas`, `lab01`), username, password. This user is an administrator with `sudo`. Keep the password in a password manager; after SSH hardening it is still needed for `sudo` and the local console.
 11. **Ubuntu Pro** — skip here, attach later in one command.
 12. **SSH** — check `Install OpenSSH server`. Then set `Import SSH identity` to `from GitHub` and enter your GitHub username to pull your public keys. Importing a key disables password authentication automatically.
 13. **Featured snaps** — select nothing. Install what you need later, from the repo you actually want it from.
@@ -204,19 +204,63 @@ ip -brief address
 hostnamectl
 ```
 
+### Verify the host key
+
 From your laptop:
 
 ```shell
 ssh <username>@<ip-address>
 ```
 
-If you skipped the key import, copy your key over now and never type that password again:
+The first connection prints `The authenticity of host ... can't be established` with an ED25519 `SHA256:` fingerprint. Compare it with the server's own, read on the local console:
 
 ```shell
-ssh-copy-id <username>@<ip-address>
+sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-Unplug the monitor and keyboard. Everything below is over SSH.
+- **Type `yes` only if the fingerprints match.** The laptop then records the key in `~/.ssh/known_hosts` and warns if it ever changes.
+
+### Install your public key
+
+If you skipped the key import, copy your existing public key over now. Reuse a key you already have; never copy a private key to the server.
+
+```shell
+ssh-copy-id -i ~/.ssh/id_ed25519.pub <username>@<ip-address>
+```
+
+Prove the key works on its own, with password fallback switched off:
+
+```shell
+ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no \
+  -i ~/.ssh/id_ed25519 <username>@<ip-address>
+```
+
+A passphrase prompt here is the key's own passphrase, which is fine.
+
+### Add an SSH alias
+
+Append to `~/.ssh/config` on the laptop, keeping existing entries:
+
+```text
+# ~/.ssh/config
+Host <hostname>
+    HostName <ip-address>
+    User <username>
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+```
+
+Now `ssh <hostname>` connects. The alias is client-side only, not DNS: if the server's IP changes, update `HostName`. `IdentitiesOnly yes` stops SSH offering every key in the agent, which matters when you hold several (personal and work).
+
+### Reboot once before going headless
+
+```shell
+sudo apt update && sudo apt upgrade
+whoami; hostname; hostname -I; df -h /
+sudo reboot
+```
+
+`df -h /` shows slightly less than the volume size because of filesystem overhead. Reconnect with `ssh <hostname>` after the reboot. Keep the monitor and keyboard attached until this reconnect works; everything below is over SSH.
 
 ## Baseline Hardening and Housekeeping
 
@@ -251,7 +295,34 @@ chronyc tracking
 
 ### Static IP with Netplan
 
-A server whose address moves is a server you cannot find. Either reserve a DHCP lease on your router (simplest, keeps config in one place) or pin it on the host. For the latter, find the interface name and write a new Netplan file — do not edit the cloud-init one:
+A server whose address moves is a server you cannot find. Either reserve a DHCP lease on your router (simplest, keeps config in one place) or pin it on the host. Do one, never both: a host static IP inside the router's DHCP pool can collide with another device.
+
+#### Check the server is on the private LAN first
+
+```shell
+ip -br link
+ip -4 -br addr show <interface>
+ip -4 route show default
+```
+
+- **Compare the server's gateway with the laptop's.** Both should be on the same private range (`192.168.x.x`, `172.16–31.x.x`, `10.x.x.x`).
+- **A public IP means the cable is in the wrong box.** Some ISP setups pair a modem or wall switch with a separate Wi-Fi router. A port on the modem hands out a public address with no router firewall in front.
+- **Move the server's cable to a LAN port on the router, not WAN.** Then reconnect at the new IP and update `HostName` in `~/.ssh/config`.
+
+#### Reserve the address on the router
+
+1. Note the wired interface's MAC address from `ip -br link`.
+2. Open the router's admin page at its gateway address (`http://<gateway-ip>`). If it does not load, test `nc -vz -G 3 <gateway-ip> 80` and `443`; a ping reply alone does not prove the web UI is there.
+3. Log in with the router admin account, not the server's. If prompted to change a default login, set a unique one and store it in a password manager.
+4. Find the DHCP reservation screen. Labels vary by firmware: `DHCP reservation`, `Static lease`, `Address reservation`; on Korean ISP routers `수동 IP 할당 설정`, `DHCP 고정 할당` or `IP 주소 고정 할당`. For example, `장치설정` → `네트워크 관리` → `LAN 연결 설정`.
+5. Add the server's MAC, its current private IP and a description, then save or apply. Leave any "this PC" shortcut unchecked; it fills in the laptop's MAC, not the server's.
+6. Confirm the entry is listed, `sudo reboot`, and check `ip -4 -br addr show <interface>` returns the same address.
+
+Leave the server on DHCP; the router now always hands it the same address.
+
+#### Or pin it on the host with Netplan
+
+Find the interface name and write a new Netplan file — do not edit the cloud-init one:
 
 ```shell
 ip -brief link
@@ -287,18 +358,41 @@ sudo netplan try
 
 ### Lock Down SSH
 
-Never edit `/etc/ssh/sshd_config` directly; drop a file into the include directory so package upgrades stay conflict-free.
+Never edit `/etc/ssh/sshd_config` directly; drop a file into the include directory so package upgrades stay conflict-free. Name it with a **low** number:
 
 ```shell
-sudo tee /etc/ssh/sshd_config.d/99-homelab.conf > /dev/null <<'EOF'
+sudo tee /etc/ssh/sshd_config.d/01-homelab.conf > /dev/null <<'EOF'
 PermitRootLogin no
 PasswordAuthentication no
+PubkeyAuthentication yes
 KbdInteractiveAuthentication no
 EOF
-sudo sshd -t && sudo systemctl reload ssh
+sudo sshd -t
+sudo sshd -T | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin) '
+sudo systemctl reload ssh
 ```
 
-`sshd -t` validates the config first — reloading a broken config is how people lose access to headless machines.
+- **Prefix the file `01-`, not `99-`.** For these directives sshd keeps the **first** value it reads, and include files load in lexical order. The installer's `50-cloud-init.conf` sets `PasswordAuthentication yes`, so a `99-` file loses to it silently.
+- **Check effective values with `sshd -T`, not the file.** `sshd -t` only validates syntax — reloading a broken config is how people lose access to headless machines. `sshd -T` shows what sshd will actually enforce; expect `passwordauthentication no`.
+- **Leave `50-cloud-init.conf` alone.** It is generated provisioning config; override it from your own file instead.
+
+To see which file sets what:
+
+```shell
+sudo grep -RnE '^[[:space:]]*(Include|PasswordAuthentication|PubkeyAuthentication|KbdInteractiveAuthentication)' \
+  /etc/ssh/sshd_config /etc/ssh/sshd_config.d/
+```
+
+`Match` blocks apply per connection; check those with `sshd -T -C user=<username>,host=<host>,addr=<ip>`.
+
+From a second terminal, prove a password-only login is now refused:
+
+```shell
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password \
+  -o KbdInteractiveAuthentication=no <hostname>
+```
+
+Expect `Permission denied (publickey)`, then confirm a normal `ssh <hostname>` still works.
 
 > [!WARNING]
 > Confirm key-based login works in a **second** terminal before closing your current session. With `PasswordAuthentication no` and no working key, your only way back in is a physical keyboard.
@@ -313,9 +407,45 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-Order matters: allow SSH *before* enabling, or you cut your own connection.
+Order matters: allow SSH *before* enabling, or you cut your own connection. Keep the current session open and open a fresh `ssh <hostname>` in a second terminal before trusting it. Expected status:
+
+```text
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+22/tcp (OpenSSH)           ALLOW IN    Anywhere
+22/tcp (OpenSSH (v6))      ALLOW IN    Anywhere (v6)
+```
+
+- **Open application ports only when a service needs them.** Docker-published ports bypass UFW; see [Docker](005-docker.md#decide-exposure-before-publishing-a-port).
+- **Keep SSH off the public internet.** Port-forwarding 22 on the router is not a remote-access plan; pick one deliberately (VPN, Tailscale) when you need it.
 
 ### Automatic Security Updates
+
+26.04 Server ships `unattended-upgrades` installed and enabled. Check before changing anything:
+
+```shell
+dpkg-query -W -f='${Status}\n' unattended-upgrades
+cat /etc/apt/apt.conf.d/20auto-upgrades
+systemctl status apt-daily-upgrade.timer --no-pager
+sudo sed -n '1,100p' /etc/apt/apt.conf.d/50unattended-upgrades
+apt-config shell AutoReboot Unattended-Upgrade::Automatic-Reboot
+```
+
+Defaults on a fresh 26.04.1 install:
+
+| Check | Default |
+| --- | --- |
+| package | `install ok installed` |
+| `20auto-upgrades` | `Update-Package-Lists "1"`, `Unattended-Upgrade "1"` |
+| `apt-daily-upgrade.timer` | `enabled`, `active (waiting)` |
+| allowed origins | release, `-security`, ESM apps/infra security |
+| `-updates`, `-proposed`, `-backports` | commented out |
+| automatic reboot | off (`apt-config` prints nothing) |
+
+- **Expect security fixes only.** Ordinary bug-fix updates still need a manual `apt upgrade`. The ESM origins do nothing until Ubuntu Pro is attached.
+
+If the package is missing:
 
 ```shell
 sudo apt install -y unattended-upgrades
@@ -395,21 +525,25 @@ Coming from 24.04 or from older tutorials, these changes bite:
 
 - **The real-time kernel is free** in 26.04, outside Ubuntu Pro. Irrelevant for most homelabs, handy for audio or industrial I/O.
 
-## Where to Go Next
+## Prove the Server Runs Headless
 
-Container runtime, from Docker's own repo (it resolves to the `resolute` suite for 26.04):
+Once key login, the IP reservation, UFW and (if installed) Docker all work, unplug the monitor, keyboard and mouse. Keep power and Ethernet connected.
 
 ```shell
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
-https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt update
-sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo usermod -aG docker $USER   # log out and back in to take effect
+ssh <hostname>
+sudo reboot
+# wait for boot, then from the laptop
+ssh <hostname>
+hostname
+systemctl is-active ssh docker
+ip -4 -br addr show <interface>
 ```
+
+Expect the hostname, `active` for each service and the reserved IP. Only now is the console safe to put away.
+
+## Where to Go Next
+
+Container runtime: [Docker](005-docker.md).
 
 Or skip straight to the orchestrator this section uses:
 
@@ -417,9 +551,6 @@ Or skip straight to the orchestrator this section uses:
 curl -sfL https://get.k3s.io | sh -
 sudo k3s kubectl get nodes
 ```
-
-> [!NOTE]
-> Adding your user to the `docker` group is equivalent to giving it root — the daemon runs as root and the socket is the API. Fine on a homelab you own, not fine on a shared host.
 
 ## Repeatable Installs (Optional)
 
@@ -446,4 +577,4 @@ Edit the hostname, user, and SSH keys, and reuse it for the rest of the fleet.
 
 ***
 
-[Last modified: 2026-08-14]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}

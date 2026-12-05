@@ -1,5 +1,6 @@
 ---
 title: Merge Strategies
+description: "Git and GitHub merge strategies, their effects on commit history, and why local branches diverge."
 ---
 Three buttons sit on a GitHub pull request, and they do genuinely different
 things to history. Picking one is a decision you make once per repository, so it
@@ -11,7 +12,7 @@ A **fast-forward** creates nothing. `main` is just a pointer, and if every commi
 on `main` is already an ancestor of the branch, merging means sliding that
 pointer forward.
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "A"
     commit id: "B"
@@ -37,13 +38,54 @@ feature.
 > merge`. A true fast-forward can only be done locally and pushed. Every GitHub
 > merge strategy creates new commits.
 
+## Pulling: the same choice, from the other side
+
+`git pull` is two steps: `git fetch` downloads the remote's commits, then git
+joins them into your branch. That join is the same choice as above, made in the
+other direction. You are not putting your work into `main`; you are bringing
+`origin/main` into your local copy.
+
+| Your side | Their side | What the join does | Name for it |
+| --- | --- | --- | --- |
+| No new commits | New commits | Slides the pointer forward | **fast-forward** |
+| New commits | New commits | Replays yours on top of theirs | **rebase** |
+| New commits | New commits | Ties both together with a new commit | **merge** |
+
+On a local `main` that only ever receives work through pull requests, the first
+row is the only one that should happen. Say **"pull main"** for it. Say
+**"rebase onto main"** when a feature branch needs the latest `main`
+underneath it.
+
+Out of the box, plain `git pull` on a split branch falls back to a merge commit.
+Make it refuse instead:
+
+```shell
+git config --global pull.ff only
+```
+
+**Allowed**
+
+```shell
+git checkout main && git pull                  # fast-forward, or refuse
+git checkout feature && git pull --rebase origin main
+```
+
+**Not allowed**
+
+```shell
+git pull --no-rebase                           # merge commit on your side
+```
+
+A refused `pull` on `main` means you committed to `main` directly. Move those
+commits to a branch, then `git reset --hard origin/main`.
+
 ## The three GitHub offers
 
 ### Merge commit
 
 Keeps every commit and adds one more that joins the two lines.
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "A"
     branch feature
@@ -63,7 +105,7 @@ older repositories and on release-branch models.
 
 Collapses the whole branch into one new commit on `main`.
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "A"
     commit id: "B"
@@ -83,7 +125,7 @@ record.
 
 Replays each commit from the branch onto the tip of `main`, one at a time.
 
-```{mermaid}
+```mermaid
 gitGraph
     commit id: "A"
     commit id: "B"
@@ -202,4 +244,4 @@ gh api -X PATCH repos/OWNER/REPO \
 
 ***
 
-[Last modified: 2026-09-06]{.note-modified}
+[Last modified: 2026-12-04]{.note-modified}
